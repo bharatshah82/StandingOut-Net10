@@ -1,0 +1,156 @@
+﻿ <!-- Header Start -->
+<div class="_2u_header">
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light">
+            <a asp-controller="Home" asp-action="Index" class="navbar-brand">
+                <img src="~/images/2utoring-logo.svg" height="47" alt="2utouring Logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+                    aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav mx-auto mt-21 mt-lg-0">
+                    <li class="nav-item text-lg-center mx-lg-14">
+                        <a asp-route="MyTimetable" class="nav-link cl-dark d-lg-flex flex-column">
+                            <i class="fs-21 d-none d-lg-block my-lg-7 mx-lg-auto fal fa-calendar-alt"></i>
+                            <span class="fw-700">Timetable</span>
+                        </a>
+                    </li>
+                    <li class="nav-item text-lg-center mx-lg-14">
+                        <a asp-route="MySafeguarding" class="nav-link cl-dark d-lg-flex flex-column">
+                            <i class="fs-21 d-none d-lg-block my-lg-7 mx-lg-auto fal fa-life-ring"></i>
+                            <span class="fw-700">Safeguarding</span>
+                        </a>
+                    </li>
+                    <li class="nav-item text-lg-center mx-lg-14">
+                        <a asp-route="MyLms" class="nav-link cl-dark d-lg-flex flex-column">
+                            <img src="~/images/lms.svg" style="padding: 3px; width: 35px;" />
+                            <span class="fw-700">LMS</span>
+                        </a>
+                    </li>
+                    <li class="nav-item text-lg-center mx-lg-14">
+                        <a asp-route="MyReceipts" class="nav-link cl-dark d-lg-flex flex-column">
+                            <i class="fs-21 d-none d-lg-block my-lg-7 mx-lg-auto fal fa-file-invoice"></i>
+                            <span class="fw-700">Receipts</span>
+                        </a>
+                    </li>
+                    <li class="nav-item text-lg-center mx-lg-14">
+                        <a asp-route="MySettings" class="nav-link cl-dark d-lg-flex flex-column">
+                            <i class="fs-21 d-none d-lg-block my-lg-7 mx-lg-auto fal fa-cog"></i>
+                            <span class="fw-700">Settings</span>
+                        </a>
+                    </li>
+                    <li class="nav-item text-lg-center mx-lg-14">
+                        <a href="/" class="nav-link cl-dark d-lg-flex flex-column">
+                            <i class="fs-21 d-none d-lg-block my-lg-7 mx-lg-auto fal fa-arrow-left"></i>
+                            <span class="fw-700">Back to site</span>
+                        </a>
+                    </li>
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <li class="nav-item my-7 my-lg-0 mx-lg-14  d-block d-lg-none">
+                            <form method="post" asp-route-controller="Account" asp-route-action="Logout" asp-route="default">
+                                <button type="submit" class="SignOutBtn btn--removeApperance nav-link fs-18 fw-600 cl-dark">Sign out</button>
+                            </form>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item my-7 my-lg-0 mx-lg-14 d-block d-lg-none">
+                            <a asp-route="SignIn" class="btn btn-accent btn-lg fs-15 fw-700 py-7 d-lg-none d-inline-block cl-white">Sign in</a>
+                        </li>
+                    }
+                </ul>
+
+                @if (!User.Identity.IsAuthenticated)
+                {
+                    <a asp-route="SignIn" class="btn btn-accent btn-lg fs-15 fw-700 py-7 cl-white d-none d-lg-inline-block">Sign in</a>
+                }
+            </div>
+            @await Component.InvokeAsync("Profile", new { layotType = "Inner" })
+        </nav>
+    </header>
+    <!--<div class="_2u_wrapper-1">
+    <div data-collapse="medium" data-animation="default" data-duration="400" role="banner" class="_2u_navbar">
+        <a asp-controller="Home" asp-action="Index" class="navbar-brand"><img src="~/images/2utoring-logo.svg" height="47" alt="2utouring Logo" /></a>
+        <nav role="navigation" class="_2u_nav-menu-2 w-nav-menu navbar-expand-lg navbar-light">
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav mx-auto mt-21 mt-lg-0">
+                    <li class="nav-item text-lg-center mx-lg-14">
+                        <a asp-route="MyTimetable" class="nav-link cl-dark d-lg-flex flex-column">
+                            <i class="fs-21 d-none d-lg-block my-lg-7 mx-lg-auto fal fa-calendar-alt"></i>
+                            <span class="fw-700">Timetable</span>
+                        </a>
+                    </li>
+                    <li class="nav-item text-lg-center mx-lg-14">
+                        <a asp-route="MySafeguarding" class="nav-link cl-dark d-lg-flex flex-column">
+                            <i class="fs-21 d-none d-lg-block my-lg-7 mx-lg-auto fal fa-life-ring"></i>
+                            <span class="fw-700">Safeguarding</span>
+                        </a>
+                    </li>
+                    <li class="nav-item text-lg-center mx-lg-14">
+                        <a asp-route="MyReceipts" class="nav-link cl-dark d-lg-flex flex-column">
+                            <i class="fs-21 d-none d-lg-block my-lg-7 mx-lg-auto fal fa-file-invoice"></i>
+                            <span class="fw-700">Receipts</span>
+                        </a>
+                    </li>
+                    <li class="nav-item text-lg-center mx-lg-14">
+                        <a asp-route="MySettings" class="nav-link cl-dark d-lg-flex flex-column">
+                            <i class="fs-21 d-none d-lg-block my-lg-7 mx-lg-auto fal fa-cog"></i>
+                            <span class="fw-700">Settings</span>
+                        </a>
+                    </li>
+                    <li class="nav-item text-lg-center mx-lg-14">
+                        <a href="/" class="nav-link cl-dark d-lg-flex flex-column">
+                            <i class="fs-21 d-none d-lg-block my-lg-7 mx-lg-auto fal fa-arrow-left"></i>
+                            <span class="fw-700">Back to site</span>
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+
+        </nav>
+        <nav role="navigation" class="_2u_nav-menu w-nav-menu">
+            @await Component.InvokeAsync("Profile", new { layotType = "Inner" })
+        </nav>-->
+    @*<div class="w-nav-button" style="background: white;">
+            <div class="w-icon-nav-menu" style="background: white; color: black; margin-top: 2%;"></div>
+        </div>*@
+    <!--</div>
+    </div>-->
+    <div class="_2u_wrapper-2-header">
+        <div data-collapse="medium" data-animation="default" data-duration="400" data-doc-height="1" role="banner" class="_2u_navbar-2 w-nav" style="background:white">
+            <div class="_2u_container _2u_header w-container">
+                @*<a asp-controller="Home" asp-action="Index" class="navbar-brand"><img src="~/images/2utoring-logo.svg" height="47" alt="2utouring Logo" /></a>*@
+                <a asp-controller="Home" asp-action="Index" class="_2u_brand-2 w-nav-brand"><img src="~/images/2utoring-logo.svg" loading="lazy" alt=""></a>
+                <nav role="navigation" class="_2u_nav-menu-3 w-nav-menu" style="background: white;">
+                    <div class="_2u_toolbar-links">
+                        <a asp-route="MyTimetable" class="_2u_nav-menu-link w-nav-link" style="color: #363638 !important;">Timetable</a>
+                        <a asp-route="MySafeguarding" class="_2u_nav-menu-link w-nav-link" style="color: #363638 !important;">Safeguarding</a>
+                        <a asp-route="MyReceipts" class="_2u_nav-menu-link w-nav-link" style="color: #363638 !important;">Receipts</a>
+                        <a asp-route="MySettings" class="_2u_nav-menu-link w-nav-link" style="color: #363638 !important;">Settings</a>
+                        <a href="/" class="_2u_nav-menu-link w-nav-link" style="color: #363638 !important;">Back to site</a>
+                    </div>
+                    <div class="_2u_toolbar-tools-2">
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <a asp-route-controller="Account" asp-route-action="Logout" asp-route="default" class="_2u_nav-menu-link _2u_grey _2u_sec w-nav-link">Sign Out</a>
+                        }
+                        else
+                        {
+                            <a asp-route="SignIn" class="_2u_nav-menu-link _2u_grey _2u_sec w-nav-link">Sign In</a>
+                        }
+
+                    </div>
+                </nav>
+                @await Component.InvokeAsync("Profile", new { layotType = "Inner" })
+                <div class="_2u_menu-button w-nav-button" id="mobilViewHeaderAfterLogin">
+                    <div class="w-icon-nav-menu" style="padding-top: 50%;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Header End (noscript) -->

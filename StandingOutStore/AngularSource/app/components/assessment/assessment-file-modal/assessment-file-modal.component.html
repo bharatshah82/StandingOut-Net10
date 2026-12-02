@@ -1,0 +1,17 @@
+﻿<div class="modal fade show custom-modal" tabindex="-1" role="dialog" [ngStyle]="{'display': showModal ? 'block' : 'none'}" *ngIf="showModal">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header" style=" flex-direction: row-reverse;">
+                <span class="pop-close" data-dismiss="modal" aria-label="Close" (click)="closeModal()">✖</span>
+            </div>
+
+            <div class="modal-body p-0">
+                <iframe [src]="fileUrl" width="1050" height="1050" frameborder="0"></iframe>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Backdrop -->
+<div class="modal-backdrop fade show" *ngIf="showModal"> </div>
+

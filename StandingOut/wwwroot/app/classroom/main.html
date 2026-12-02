@@ -1,0 +1,90 @@
+﻿<!--<div ng-include="'/app/classroom/webcamv2.html?v=1'"></div>-->
+<div ng-controller="ClassroomMainController as ctrl" ng-cloak class="view view--headerVisible">
+    <!-- CurrentPages -->
+    <!--| filter:pane.show"-->
+    <!--track by $index-->
+    <section id="pane-controls" ng-repeat="pane in currentPages | filter:pane.show" ng-show="pane.show" class="view__panel view__panel--{{selectedPane}}" ng-class="{fullScreen: pane.fullScreen == true}">
+        <!--<section id="pane-controls" ng-repeat="pane in currentPages | orderBy:pane.id" ng-show="pane.show" class="view__panel view__panel--{{selectedPane}}" ng-class="{fullScreen: pane.fullScreen == true}">-->
+        <div class="loading-bg loading" style="display: none" id="{{'loader_' + pane.id}}">
+            <div class="Roller-Loader">
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+        </div>
+        <!--<div style="text-align: center; margin-top: 3px;">
+        <span class="badge badge-pill badge-info" style="padding: 1px 10px; font-weight: bold; font-size: 18px; background: #27AE60; color: white; border-radius: 14px;">{{$index}}-{{pane.id}}</span>
+    </div>-->
+        <div class="Pane__Controls" ng-class="liveViewDesableTool" ng-if="!isInLiveMode">
+            <button class="button--icon mainPageButton" type="button" ng-if="selectedPane == 'full'">
+                <span class="tooltip">
+                    <i class="fal fa-compress" ng-show="mainPageToggleButton" ng-click="toggleMainPage()"></i>
+                    <div class="left" ng-show="!pane.fullScreen">
+                        <p>Collapse</p>
+                        <i></i>
+                    </div>
+                </span>
+
+                <span class="tooltip">
+                    <i class="fal fa-expand" ng-show="!mainPageToggleButton" ng-click="toggleMainPage()"></i>
+                    <div class="left" ng-show="!pane.fullScreen" style="width:150px;">
+                        <p>Full Screen</p>
+                        <i></i>
+                    </div>
+                </span>
+            </button>
+            <button class="button--icon tooltip" type="button"
+                    ng-click="setFullscreen($index)" ng-if="!(fullScreenForced || selectedPane == 'full' || (!pane.fullScreen && fullScreenOn))">
+                <i class="fal fa-expand" ng-show="!pane.fullScreen"></i>
+                <div class="left" ng-show="!pane.fullScreen">
+                    <p>Expand</p>
+                    <i></i>
+                </div>
+                <i class="fal fa-compress" ng-show="pane.fullScreen"></i>
+                <div class="left" ng-show="pane.fullScreen">
+                    <p>Collapse</p>
+                    <i></i>
+                </div>
+            </button>
+            <button class="button--icon tooltip" type="button" ng-if="!(fullScreenForced || (selectedPane == 'full' && pane.type == 'none') || pane.fullScreen) &&  pane.type!= 'WebCam'"
+                    ng-click="deselectTool($index, pane.type)">
+                <i class="fal fa-times"></i>
+                <div class="left">
+                    <p>Close</p>
+                    <i></i>
+                </div>
+            </button>
+            <button class="button--icon tooltip" type="button" ng-if="pane.type== 'WebCam'"
+                    ng-click="closePane($index, pane.type)">
+                <i class="fal fa-times"></i>
+                <div class="left">
+                    <p>Close</p>
+                    <i></i>
+                </div>
+            </button>
+        </div>
+        <div class="startMsg" ng-if="!sessionStarted && isOneToOne && currentUserType == 'Tutor' && isLiveMode && selectedPane=='full'">Please set up your classroom, your student will not be able to see the layout until the lesson has been started</div>
+        <div class="startMsg" ng-if="!sessionStarted && isOneToOne && currentUserType == 'Student' && isInLiveMode && selectedPane=='full'">Your tutor is setting up your classroom</div>
+        <!--<div class="application" ng-show="pane.type == 'none'" ng-class="liveViewDesableTool">-->
+        <div class="application" ng-show="pane.type == 'none'" ng-if="!isInLiveMode">
+            <div class="sectionLabel">Select an application</div>
+            <div class="application__group">
+                <!---->
+                <div class="application__block" id="tool_{{$parent.$index}}_{{tool.name}}" ng-repeat="tool in tools" ng-hide="(isLiveMode||isInLiveMode) && tool.name=='WebCam'"
+                     ng-click="selectTool($parent.$index, tool)" ng-class="inUse(tool) ? 'disabled no-app-block' : ''" title="{{inUse(tool) ? ('Sorry. The ' + tool.name + ' tool can only be opened in one pane at a time!') : tool.name}}">
+                    <img ng-src="/images/panel-icons/{{tool.name}}.svg" alt="{{tool.name}}" />
+                    <div class="label">{{tool.name}}</div>
+
+                </div>
+            </div>
+        </div>
+        <div class="tool-pane" ng-if="pane.ngInclude != ''">
+            <ng-include src="pane.ngInclude" ng-init="paneId = pane.id"></ng-include>
+        </div>
+    </section>
+</div>

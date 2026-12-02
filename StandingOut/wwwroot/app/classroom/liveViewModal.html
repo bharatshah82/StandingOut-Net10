@@ -1,0 +1,69 @@
+﻿<div class="popup-overlay" ng-show="currentUserType=='Tutor'">
+    <div id="group" name="group" class="Modal Modal--save" ng-init>
+        <div class="Modal__Header">
+            <button type="button" class="Modal__Close" ng-click="cancel()"><i class="fal fa-times-circle"></i></button>
+        </div>
+        <div class="Modal__Content">
+            <div style="text-align:center;margin-bottom:20px">
+                <p>
+                    <i class="fa fa-eye" aria-hidden="true" style="font-size:50px"></i>
+                </p>
+                <h3 ng-show="action=='START'">Live view started</h3>
+                <h3 ng-show="action=='STOP'">Live View Stopped</h3>
+            </div>
+            <div style="font-weight:600;text-align:center">
+                <div ng-show="action=='START'">
+                    <p style="margin: 10px 0;">You are now in a one to one call and live viewing and controlling your students screen.</p>
+                    <p style="margin: 10px 0;">All your actions will be replicated to your student’s screen.</p>
+                    <p style="margin: 10px 0;">You can still collaborate with your student on whiteboard and documents.</p>
+                </div>
+                <div ng-show="action=='STOP'">
+                    <p style="margin: 10px 0;">You can still collaborate with your student on whiteboard and documents.</p>
+                    <p style="margin: 10px 0;">Your student will not be able to see other actions on your screen.</p>
+                </div>
+            </div>
+        </div>
+       
+        <div class="Modal__Footer">
+            <div class="Footer__Buttons" style="text-align: center; margin: auto; display: block !important;">
+                <!--<button class="button button--tertiary" type="button" ng-click="back()">Cancel</button>-->
+                <button class="button button--success" type="button" ng-click="continue()">Ok</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="popup-overlay" ng-show="currentUserType=='Student'">
+    <div id="group" name="group" class="Modal Modal--save" ng-init>
+        <div class="Modal__Header">
+            <button type="button" class="Modal__Close" ng-click="cancel()"><i class="fal fa-times-circle"></i></button>
+        </div>
+        <div class="Modal__Content">
+            <div style="text-align:center;margin-bottom:20px">
+                <p>
+                    <i class="fa fa-eye" aria-hidden="true" style="font-size:50px"></i>
+                </p>
+                <h3 ng-show="action=='START'">Live view started</h3>
+                <h3 ng-show="action=='STOP'">Live View Stopped</h3>
+            </div>
+            <div style="font-weight:600;text-align:center">
+                <div ng-show="action=='START'">
+                    <p style="margin: 10px 0;">Your tutor is controlling your screen layout.</p>
+                    <p style="margin: 10px 0;">You can still collaborate with your tutor on the whiteboard and documents.</p>
+                </div>
+                <div  ng-show="action=='STOP'">
+                    <p style="margin: 10px 0;">Your tutor has stopped controlling you screen you now have full control.</p>
+                    <p style="margin: 10px 0;">You can still collaborate on whiteboard tabs and write on documents with your tutor.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="Modal__Footer">
+            <div class="Footer__Buttons">
+                <div style="text-align: center; margin: auto; display: block !important;">
+                    <!--<button class="button button--tertiary" type="button" ng-click="back()">Cancel</button>-->
+                    <button class="button button--success" type="button" ng-click="continue()">Ok</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

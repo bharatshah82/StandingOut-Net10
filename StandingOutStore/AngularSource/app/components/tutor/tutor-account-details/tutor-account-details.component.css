@@ -1,0 +1,226 @@
+.card-info-panel {
+    --ink: #2E3B43;
+    --ink-soft: #55646E;
+    --muted: #9AA6AE;
+    --line: #E3E8EB;
+    --line-soft: #EDF1F3;
+    --panel-head: #F7F8F9;
+    --green: #4CB050;
+    --green-dark: #429946;
+    --pink: #EC1E79;
+    width: 100%;
+    max-width: 744px;
+    margin: 0 auto;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+    color: var(--ink);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+    .card-info-panel *,
+    .card-info-panel *::before,
+    .card-info-panel *::after {
+        box-sizing: border-box;
+    }
+
+    /* ---------- panel shell ---------- */
+
+    .card-info-panel .panel-head {
+        background: var(--panel-head);
+        border-bottom: 1px solid var(--line);
+        padding: 28px 36px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+        .card-info-panel .panel-head h2 {
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            margin: 0;
+        }
+
+    .card-info-panel .badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .card-info-panel .badge {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.2px;
+        padding: 6px 12px;
+        white-space: nowrap;
+        border-radius: 999px;
+        background: #fff;
+        border: 1px solid var(--line);
+        color: var(--ink-soft);
+    }
+
+        .card-info-panel .badge.free {
+            color: var(--green-dark);
+            border-color: #CBE7CC;
+            background: #F4FBF4;
+        }
+
+    .card-info-panel .panel-body {
+        padding: 8px 10px 0px;
+    }
+
+/* ---------- two column layout ---------- */
+
+.columns {
+    display: flex;
+    gap: 44px;
+    align-items: flex-start;
+}
+
+.col-left {
+    flex: 1.15;
+    min-width: 0;
+    padding-left: 15px;
+}
+
+.col-right {
+    flex: 1;
+    min-width: 0;
+    border-left: 1px solid var(--line);
+    padding-left: 15px;
+}
+
+    /* ---------- copy ---------- */
+
+    .card-info-panel .lede {
+        font-size: 15px;
+        line-height: 1.65;
+        color: var(--ink-soft);
+        max-width: 62ch;
+        margin: 0 0 30px;
+    }
+
+    .card-info-panel .eyebrow {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin: 0 0 14px;
+    }
+
+    /* ---------- rate table ---------- */
+
+    .card-info-panel table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 15px;
+        margin-bottom: 16px;
+    }
+
+    .card-info-panel th {
+        text-align: left;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+        text-transform: uppercase;
+        color: var(--muted);
+        padding: 0 0 10px;
+        border-bottom: 1px solid var(--line);
+    }
+
+        .card-info-panel th.num,
+        .card-info-panel td.num {
+            text-align: right;
+        }
+
+    .card-info-panel td {
+        padding: 13px 0;
+        border-bottom: 1px solid var(--line-soft);
+        color: var(--ink-soft);
+    }
+
+    .card-info-panel tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .card-info-panel td.num {
+        font-weight: 700;
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .card-info-panel tr.best td {
+        color: var(--ink);
+    }
+
+        .card-info-panel tr.best td.num {
+            color: var(--pink);
+        }
+
+    .card-info-panel .fine {
+        font-size: 13.5px;
+        line-height: 1.65;
+        color: var(--ink-soft);
+        max-width: 68ch;
+        margin: 0 0 28px;
+    }
+
+    .card-info-panel .rule {
+        height: 1px;
+        background: var(--line-soft);
+        margin: 0 0 26px;
+    }
+
+    /* ---------- points ---------- */
+
+    .card-info-panel .point {
+        margin-bottom: 22px;
+        max-width: 68ch;
+    }
+
+        .card-info-panel .point h3 {
+            font-size: 15px;
+            font-weight: 700;
+            margin: 0 0 5px;
+        }
+
+        .card-info-panel .point p {
+            font-size: 13.5px;
+            line-height: 1.65;
+            color: var(--ink-soft);
+            margin: 0;
+        }
+
+    .card-info-panel .footnote {
+        font-size: 13px;
+        font-style: italic;
+        line-height: 1.6;
+        color: var(--muted);
+        margin: 6px 0 0;
+    }
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 620px) {
+    .card-info-panel .panel-head { padding: 22px 22px;}
+    .card-info-panel .panel-head h2 {font-size: 21px; }
+    .card-info-panel .panel-body {padding: 22px 22px 26px;}
+}
+@media (max-width: 760px) {
+    .columns {flex-direction: column; gap: 0; }
+    .col-right {
+        border-left: none;
+        padding-left: 0;
+        border-top: 1px solid var(--line);
+        padding-top: 26px;
+        margin-top: 4px;
+    }
+}

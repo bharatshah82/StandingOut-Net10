@@ -1,0 +1,13 @@
+﻿@model StandingOut.Data.DTO.RedirectViewModel
+
+@{
+    ViewData["Title"] = "Email not found";
+}
+
+<div class="col-14 col-lg-8 offset-lg-2">
+    <div class="Card Card--toRepsond:small">
+        <h1 class="mb-5 fw-800">This email not linked!</h1>
+        <p>This Google account is not linked with logged in user so please try again with currect email.</p>
+        <a href="/Account/Login?straightToGoogle=true&&returnUrl=@Model.RedirectUrl" >Click here to login with your linked google account!</a>
+    </div>
+</div>

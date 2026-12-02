@@ -1,0 +1,500 @@
+
+<div class="form-row" style="border:1px solid #ccc; padding:10px">
+    <div class="col-12">
+        <nav>
+            <div class="nav nav-tabs nav-fill" id="nav-tab" role="tablist">
+                <a style="cursor: pointer;" *ngFor="let tb of tabList; let i = index;"
+                   class="nav-item nav-link" id="nav-upcoming-tab" data-toggle="tab"
+                   [class.active]="selectedTab===tb" (click)="onTabChange(tb,i)"
+                   aria-controls="nav-upcoming" role="tab" data-toggle="tab">{{tb}}</a>
+            </div>
+        </nav>
+
+        <div class="tab-content" id="nav-tabContent">
+            <!--Earning Tab-->
+            <div *ngIf="selectedTab === tabList[0]" class="tab-pane fade show active" id="nav-upcoming"
+                 role="tabpanel" aria-labelledby="nav-upcoming-tab">
+                <div class="form-row">
+                    <div class="col-12">
+                        <div class="d-flex justify-content-between align-items-start mt-14 mb-14 mb-lg-28">
+                            <h1>Earnings</h1>
+                        </div>
+                        <div class="row mb-21">
+                            <div class="col-12 col-lg-auto mb-14 mb-lg-0 d-flex align-items-center">
+                                <label class="mb-0">Filter by ....</label>
+                            </div>
+                            <div class="col-12 col-lg-auto mb-14 mb-lg-0">
+                                <input class="form-control" id="startDate" name="startDate" [(ngModel)]="searchModel.startDate" placeholder="Start Date" [owlDateTimeTrigger]="xDate" [owlDateTime]="xDate" autocomplete="off" />
+                                <owl-date-time #xDate></owl-date-time>
+                            </div>
+                            <div class="col-12 col-lg-auto mb-14 mb-lg-0">
+                                <input class="form-control" id="endDate" name="endDate" [(ngModel)]="searchModel.endDate" placeholder="End Date" [owlDateTimeTrigger]="yDate" [owlDateTime]="yDate" autocomplete="off" />
+                                <owl-date-time #yDate></owl-date-time>
+                            </div>
+                            <div class="col-12 col-lg-auto mb-14 mb-lg-0">
+                                <input class="form-control" id="search" name="search" [(ngModel)]="searchModel.search" placeholder="Search..." autocomplete="off" />
+                            </div>
+                            <div class="col-12 col-lg-auto mb-14 mb-lg-0">
+                                <select class="custom-select Textbox--largeVerticalPadding" [(ngModel)]="searchModel.take" (ngModelChange)="reloadData()">
+                                    <option *ngFor="let option of takeValues" [ngValue]="option.take">{{option.name}}</option>
+                                </select>
+                            </div>
+                            <div class="col-12 col-lg-auto mb-14 mb-lg-0">
+                                <button class="btn btn-lg btn-success d-flex align-items-center justify-content-center w-100 w-lg-auto" type="button" id="button-search" (click)="reloadData()" style="height: calc(1.5em + 2rem + -3px)"><span class="w-100" style="margin-top: -3px">Search</span></button>
+                            </div>
+                        </div>
+
+                        <div class="table-overflow">
+                            <table class="styled">
+                                <thead>
+                                    <tr>
+                                        <th scope="col" *ngIf="area == 'Admin'">
+                                            <span (click)="alterOrder('TutorName')">
+                                                Tutor Name
+                                                <span [hidden]="!(searchModel.sortType == 'TutorName' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                                <span [hidden]="!(searchModel.sortType == 'TutorName' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                                            </span>
+                                        </th>
+                                        <th scope="col">
+                                            <span (click)="alterOrder('CourseName')">
+                                                Course Name
+                                                <span [hidden]="!(searchModel.sortType == 'CourseName' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                                <span [hidden]="!(searchModel.sortType == 'CourseName' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                                            </span>
+                                        </th>
+                                        <th scope="col">
+                                            <span (click)="alterOrder('Name')">
+                                                Class Session Name
+                                                <span [hidden]="!(searchModel.sortType == 'Name' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                                <span [hidden]="!(searchModel.sortType == 'Name' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                                            </span>
+                                        </th>
+                                        <th scope="col">
+                                            <span (click)="alterOrder('SubjectName')">
+                                                Subject
+                                                <span [hidden]="!(searchModel.sortType == 'SubjectName' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                                <span [hidden]="!(searchModel.sortType == 'SubjectName' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                                            </span>
+                                        </th>
+                                        <th scope="col">
+                                            <span (click)="alterOrder('StudyLevelName')">
+                                                Level
+                                                <span [hidden]="!(searchModel.sortType == 'StudyLevelName' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                                <span [hidden]="!(searchModel.sortType == 'StudyLevelName' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                                            </span>
+                                        </th>
+                                        <th scope="col">
+                                            <span (click)="alterOrder('SessionAttendeesCount')">
+                                                Participants
+                                                <span [hidden]="!(searchModel.sortType == 'SessionAttendeesCount' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                                <span [hidden]="!(searchModel.sortType == 'SessionAttendeesCount' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                                            </span>
+                                        </th>
+                                        <th scope="col">
+                                            <span (click)="alterOrder('StartDate')">
+                                                Date &amp; Time
+                                                <span [hidden]="!(searchModel.sortType == 'StartDate' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                                <span [hidden]="!(searchModel.sortType == 'StartDate' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                                            </span>
+                                        </th>
+                                        <th scope="col" *ngIf="alertMessage.userType!='CompanyTutor'" class="text-center">
+                                            <span (click)="alterOrder('Status')">
+                                                Status
+                                                <span [hidden]="!(searchModel.sortType == 'Status' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                                <span [hidden]="!(searchModel.sortType == 'Status' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                                            </span>
+                                        </th>
+                                        <th scope="col" class="text-right" *ngIf="alertMessage.userType!='CompanyTutor'">
+                                            <span (click)="alterOrder('StudentFees')">
+                                                Student Fees
+                                                <span [hidden]="!(searchModel.sortType == 'StudentFees' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                                <span [hidden]="!(searchModel.sortType == 'StudentFees' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                                            </span>
+                                        </th>
+
+                                        <th scope="col" class="text-right" *ngIf="alertMessage.userType!='CompanyTutor'">
+                                            <span (click)="alterOrder('Costs')">
+                                                Costs
+                                                <span [hidden]="!(searchModel.sortType == 'Costs' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                                <span [hidden]="!(searchModel.sortType == 'Costs' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                                            </span>
+                                        </th>
+                                        <th scope="col" class="text-right" *ngIf="area == 'Admin'">
+                                            <span (click)="alterOrder('StandingOutFees')">
+                                                2utoring Fees
+                                                <span [hidden]="!(searchModel.sortType == 'StandingOutFees' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                                <span [hidden]="!(searchModel.sortType == 'StandingOutFees' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                                            </span>
+                                        </th>
+                                        <th scope="col" class="text-right" *ngIf="alertMessage.userType!='CompanyTutor'">
+                                            <span (click)="alterOrder('TutorEarnings')">
+                                                Tutor Earnings
+                                                <span [hidden]="!(searchModel.sortType == 'TutorEarnings' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                                <span [hidden]="!(searchModel.sortType == 'TutorEarnings' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                                            </span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let item of results.data">
+                                        <td *ngIf="area == 'Admin'">{{item.tutorName}}</td>
+                                        <td>{{item.courseName}}</td>
+                                        <td>{{item.name}}</td>
+                                        <td>{{item.subjectName}}</td>
+                                        <td>{{item.studyLevelName}}</td>
+                                        <td class="text-center">{{item.attendeesCount}}</td>
+                                        <td>{{item.startDate | date: 'dd/MM/yyyy hh:mma'}}</td>
+                                        <td *ngIf="alertMessage.userType!='CompanyTutor'"><span [class]="(item.paymentStatus=='Paid Out' || item.paymentStatus=='Credited') ? 'badge badge-success' : 'badge badge-danger'" style="padding: 7px 14px; font-size: 13px;">{{item.paymentStatus}}</span></td>
+                                        <td class="text-right" *ngIf="alertMessage.userType!='CompanyTutor'"><span class="value--positive">+ {{stripeCountry.currencySymbol+(item.studentFees | number : '1.2-2')}}</span></td>
+                                        <td class="text-right value--positive" *ngIf="alertMessage.userType!='CompanyTutor'">{{stripeCountry.currencySymbol+(item.totalBillableAmount | number : '1.2-2')}}</td>
+                                        <td *ngIf="area == 'Admin'" class="text-right"><span class="value--negative">- {{stripeCountry.currencySymbol+(item.standingOutFees | number : '1.2-2')}}</span></td>
+                                        <td class="text-right value--positive" *ngIf="alertMessage.userType!='CompanyTutor'">+ {{stripeCountry.currencySymbol+(item.vendorEarningAmount | number : '1.2-2')}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td *ngIf="alertMessage.userType=='Company'" colspan="4"></td>
+                                        <td *ngIf="alertMessage.userType=='Tutor'" colspan="3"></td>
+                                        <td *ngIf="alertMessage.userType=='CompanyTutor'" colspan="3"></td>
+                                        <td class="text-right fw-700">Total</td>
+                                        <td class="text-center fw-700">{{earningTotals.participants}}</td>
+                                        <td *ngIf="alertMessage.userType!=='CompanyTutor'"></td>
+                                        <td></td>
+                                        <td class="text-right fw-700" *ngIf="alertMessage.userType!='CompanyTutor'">{{stripeCountry.currencySymbol+(earningTotals.studentFee | number : '1.2-2')}}</td>
+                                        <td class="text-right fw-700" *ngIf="alertMessage.userType!='CompanyTutor'">{{stripeCountry.currencySymbol+(earningTotals.costs | number : '1.2-2')}}</td>
+                                        <td class="text-right fw-700" *ngIf="alertMessage.userType!='CompanyTutor' && alertMessage.userType=='Company'">{{stripeCountry.currencySymbol+(earningTotals.tutoringFee | number : '1.2-2')}}</td>
+                                        <td class="text-right fw-700" *ngIf="alertMessage.userType!='CompanyTutor'">{{stripeCountry.currencySymbol+(earningTotals.tutorEarning | number : '1.2-2')}}</td>
+                                        <td *ngIf="area == 'Admin'"> &nbsp;</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center Pagination mt-28" *ngIf="results.paged !== undefined && results.paged != null">
+                            <span class="pagination-info">Page {{results.paged.page}} of {{results.paged.totalPages}}</span>
+                            <ul class="pagination justify-content-end mb-0">
+                                <li [class]="results.paged.page === 1 ? 'page-item disabled' : 'page-item'">
+                                    <button (click)="previous()" class="page-link"><i class="fal fa-chevron-left"></i></button>
+                                </li>
+                                <li class="page-item"><a class="page-link" href="#">{{results.paged.page}}</a></li>
+                                <li [class]="results.paged.page >= results.paged.totalPages ? 'page-item disabled' : 'page-item'">
+                                    <button (click)="next()" class="page-link"><i class="fal fa-chevron-right"></i></button>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--Minutes used-->
+            <div *ngIf="selectedTab === tabList[1]" class="tab-pane fade show active" id="nav-upcoming"
+                 role="tabpanel" aria-labelledby="nav-upcoming-tab">
+                <div class="form-row">
+                    <div class="col-12">
+                        <div class="d-flex justify-content-between align-items-start mt-14 mb-14 mb-lg-28">
+                            <h1>Minutes used</h1>
+                        </div>
+                        <div class="row mb-21">
+                            <div class="col-12 col-lg-auto mb-14 mb-lg-0 d-flex align-items-center">
+                                <label class="mb-0">Filter by ....</label>
+                            </div>
+                            <div class="col-12 col-lg-auto mb-14 mb-lg-0">
+                                <input class="form-control" id="startDate" name="startDate" [(ngModel)]="searchModel.startDate" placeholder="Start Date" [owlDateTimeTrigger]="xDate" [owlDateTime]="xDate" autocomplete="off" />
+                                <owl-date-time #xDate></owl-date-time>
+                            </div>
+                            <div class="col-12 col-lg-auto mb-14 mb-lg-0">
+                                <input class="form-control" id="endDate" name="endDate" [(ngModel)]="searchModel.endDate" placeholder="End Date" [owlDateTimeTrigger]="yDate" [owlDateTime]="yDate" autocomplete="off" />
+                                <owl-date-time #yDate></owl-date-time>
+                            </div>
+                            <div class="col-12 col-lg-auto mb-14 mb-lg-0">
+                                <input class="form-control" id="search" name="search" [(ngModel)]="searchModel.search" placeholder="Search..." autocomplete="off" />
+                            </div>
+                            <div class="col-12 col-lg-auto mb-14 mb-lg-0">
+                                <select class="custom-select Textbox--largeVerticalPadding" [(ngModel)]="searchModel.take" (ngModelChange)="reloadData()">
+                                    <option *ngFor="let option of takeValues" [ngValue]="option.take">{{option.name}}</option>
+                                </select>
+                            </div>
+                            <div class="col-12 col-lg-auto mb-14 mb-lg-0">
+                                <button class="btn btn-lg btn-success d-flex align-items-center justify-content-center w-100 w-lg-auto" type="button" id="button-search" (click)="reloadData()" style="height: calc(1.5em + 2rem + -3px)"><span class="w-100" style="margin-top: -3px">Search</span></button>
+                            </div>
+                        </div>
+
+                        <div class="table-overflow">
+                            <table class="styled">
+                                <thead>
+                                    <tr>
+
+                                        <th scope="col">
+                                            <span (click)="alterOrder('Name')">
+                                                Class Session Name
+                                                <span [hidden]="!(searchModel.sortType == 'Name' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                                <span [hidden]="!(searchModel.sortType == 'Name' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                                            </span>
+                                        </th>
+                                        <th scope="col">
+                                            <span (click)="alterOrder('SubjectName')">
+                                                Subject
+                                                <span [hidden]="!(searchModel.sortType == 'SubjectName' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                                <span [hidden]="!(searchModel.sortType == 'SubjectName' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                                            </span>
+                                        </th>
+                                        <th scope="col">
+                                            <span (click)="alterOrder('StudyLevelName')">
+                                                Level
+                                                <span [hidden]="!(searchModel.sortType == 'StudyLevelName' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                                <span [hidden]="!(searchModel.sortType == 'StudyLevelName' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                                            </span>
+                                        </th>
+                                        <th scope="col" *ngIf="area == 'Admin'">
+                                            <span (click)="alterOrder('TutorName')">
+                                                Tutor Name
+                                                <span [hidden]="!(searchModel.sortType == 'TutorName' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                                <span [hidden]="!(searchModel.sortType == 'TutorName' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                                            </span>
+                                        </th>
+                                        <th scope="col" class="text-center">
+                                            <span (click)="alterOrder('StartDate')">
+                                                Start Date &amp; Time
+                                                <span [hidden]="!(searchModel.sortType == 'StartDate' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                                <span [hidden]="!(searchModel.sortType == 'StartDate' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                                            </span>
+                                        </th>
+                                        <th scope="col" class="text-center">
+                                            <span (click)="alterOrder('EndDate')">
+                                                End Date &amp; Time
+                                                <span [hidden]="!(searchModel.sortType == 'EndDate' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                                <span [hidden]="!(searchModel.sortType == 'EndDate' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                                            </span>
+                                        </th>
+                                        <th scope="col" class="text-center">
+                                            <span (click)="alterOrder('SessionAttendeesCount')">
+                                                Participants
+                                                <span [hidden]="!(searchModel.sortType == 'SessionAttendeesCount' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                                <span [hidden]="!(searchModel.sortType == 'SessionAttendeesCount' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                                            </span>
+                                        </th>
+                                        <th scope="col" class="text-right">
+                                            <span (click)="alterOrder('BillableMinutes')">
+                                                Minute Used
+                                                <span [hidden]="!(searchModel.sortType == 'BillableMinutes' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                                <span [hidden]="!(searchModel.sortType == 'BillableMinutes' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                                            </span>
+                                        </th>
+                                        <th scope="col" class="text-right" *ngIf="alertMessage.userType!='CompanyTutor'">
+                                            <span (click)="alterOrder('TierRate')">
+                                                Tier Rate
+                                                <span [hidden]="!(searchModel.sortType == 'TierRate' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                                <span [hidden]="!(searchModel.sortType == 'TierRate' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                                            </span>
+                                        </th>
+                                       
+                                        <th scope="col" class="text-right" *ngIf="alertMessage.userType!='CompanyTutor'">
+                                            <span (click)="alterOrder('Costs')">
+                                                Costs
+                                                <span [hidden]="!(searchModel.sortType == 'Costs' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                                <span [hidden]="!(searchModel.sortType == 'Costs' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                                            </span>
+                                        </th>
+
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let item of results.data">
+
+                                        <td>{{item.name}}</td>
+                                        <td>{{item.subjectName}}</td>
+                                        <td>{{item.studyLevelName}}</td>
+                                        <td *ngIf="area == 'Admin'">{{item.tutorName}}</td>
+                                        <td class="text-center">{{item.startDate | date: 'dd/MM/yyyy hh:mma'}}</td>
+                                        <td class="text-center">{{item.endDate | date: 'dd/MM/yyyy hh:mma'}}</td>
+                                        <td class="text-center">{{item.attendeesCount}}</td>
+                                        <td class="text-right">{{item.totalBillableMinutes}}</td>
+                                        <td class="text-right" *ngIf="alertMessage.userType!='CompanyTutor'">{{item.tierRate}}</td>
+                                        <td class="text-right" *ngIf="alertMessage.userType!='CompanyTutor'">{{stripeCountry.currencySymbol+(item.totalBillableAmount | number : '1.2-2')}}</td>
+                                        
+                                    </tr>
+                                    <tr>
+                                        <td *ngIf="alertMessage.userType=='Company'" colspan="5"></td>
+                                        <td *ngIf="alertMessage.userType=='Tutor'" colspan="4"></td>
+                                        <td *ngIf="alertMessage.userType=='CompanyTutor'" colspan="4"></td>
+                                        <td class="text-center fw-700">Total</td>
+                                        <td class="text-center fw-700">{{earningTotals.participants}}</td>
+                                        <td class="text-right fw-700">{{earningTotals.minuteUsed}}</td>
+                                        <td></td>
+                                        <td class="text-right fw-700" *ngIf="alertMessage.userType!='CompanyTutor'">{{stripeCountry.currencySymbol+(earningTotals.costs | number : '1.2-2')}}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center Pagination mt-28" *ngIf="results.paged !== undefined && results.paged != null">
+                            <span class="pagination-info">Page {{results.paged.page}} of {{results.paged.totalPages}}</span>
+                            <ul class="pagination justify-content-end mb-0">
+                                <li [class]="results.paged.page === 1 ? 'page-item disabled' : 'page-item'">
+                                    <button (click)="previous()" class="page-link"><i class="fal fa-chevron-left"></i></button>
+                                </li>
+                                <li class="page-item"><a class="page-link" href="#">{{results.paged.page}}</a></li>
+                                <li [class]="results.paged.page >= results.paged.totalPages ? 'page-item disabled' : 'page-item'">
+                                    <button (click)="next()" class="page-link"><i class="fal fa-chevron-right"></i></button>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--Payments & Receipts Tab-->
+            
+            <div *ngIf="selectedTab === tabList[2]" class="tab-pane fade show active" id="nav-all"
+                 role="tabpanel" aria-labelledby="nav-all-tab">
+                <div class="form-row">
+                    <div class="col-12">
+                        <div class="d-flex justify-content-between align-items-start mt-14 mb-14 mb-lg-28">
+                            <h1>Payments & Receipts</h1>
+                        </div>
+                        <div class="row mb-21">
+                            <div class="col-12 col-lg-auto mb-14 mb-lg-0 d-flex align-items-center">
+                                <label class="mb-0">Filter by ....</label>
+                            </div>
+                            <div class="col-12 col-lg-auto mb-14 mb-lg-0">
+                                <input class="form-control" id="startDate" name="startDate" [(ngModel)]="searchModel.startDate" placeholder="Start Date" [owlDateTimeTrigger]="xDate" [owlDateTime]="xDate" autocomplete="off" />
+                                <owl-date-time #xDate></owl-date-time>
+                            </div>
+                            <div class="col-12 col-lg-auto mb-14 mb-lg-0">
+                                <input class="form-control" id="endDate" name="endDate" [(ngModel)]="searchModel.endDate" placeholder="End Date" [owlDateTimeTrigger]="yDate" [owlDateTime]="yDate" autocomplete="off" />
+                                <owl-date-time #yDate></owl-date-time>
+                            </div>
+                            <div class="col-12 col-lg-auto mb-14 mb-lg-0">
+                                <input class="form-control" id="search" name="search" [(ngModel)]="searchModel.search" placeholder="Search..." autocomplete="off" />
+                            </div>
+                            <div class="col-12 col-lg-auto mb-14 mb-lg-0">
+                                <select class="custom-select Textbox--largeVerticalPadding" [(ngModel)]="searchModel.take" (ngModelChange)="reloadData()">
+                                    <option *ngFor="let option of takeValues" [ngValue]="option.take">{{option.name}}</option>
+                                </select>
+                            </div>
+                            <div class="col-12 col-lg-auto mb-14 mb-lg-0">
+                                <button class="btn btn-lg btn-success d-flex align-items-center justify-content-center w-100 w-lg-auto" type="button" id="button-search" (click)="reloadData()" style="height: calc(1.5em + 2rem + -3px)"><span class="w-100" style="margin-top: -3px">Search</span></button>
+                            </div>
+                        </div>
+
+                        <div class="table-overflow">
+                            <table class="styled">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">
+                                            <span (click)="alterOrder('Month')">
+                                                Month
+                                                <span [hidden]="!(searchModel.sortType == 'Month' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                                <span [hidden]="!(searchModel.sortType == 'Month' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                                            </span>
+                                        </th>
+                                        <th scope="col">
+                                            <span (click)="alterOrder('WeekBeginning')">
+                                                Week Beginning
+                                                <span [hidden]="!(searchModel.sortType == 'WeekBeginning' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                                <span [hidden]="!(searchModel.sortType == 'WeekBeginning' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                                            </span>
+                                        </th>
+                                        <th scope="col">
+                                            <span (click)="alterOrder('WeekEnding')">
+                                                Week Ending
+                                                <span [hidden]="!(searchModel.sortType == 'WeekEnding' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                                <span [hidden]="!(searchModel.sortType == 'WeekEnding' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                                            </span>
+                                        </th>
+                                        <th scope="col" class="text-center">
+                                            <span (click)="alterOrder('NumberOfSession')">
+                                                Number of Session
+                                                <span [hidden]="!(searchModel.sortType == 'NumberOfSession' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                                <span [hidden]="!(searchModel.sortType == 'NumberOfSession' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                                            </span>
+                                        </th>
+                                        <th scope="col" class="text-center">
+                                            <span (click)="alterOrder('NumberOfAttendees')">
+                                                Number of Attendees
+                                                <span [hidden]="!(searchModel.sortType == 'NumberOfAttendees' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                                <span [hidden]="!(searchModel.sortType == 'NumberOfAttendees' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                                            </span>
+                                        </th>
+                                        <th scope="col" class="text-center">
+                                            <span (click)="alterOrder('BillableMinutes')">
+                                                Minute Used
+                                                <span [hidden]="!(searchModel.sortType == 'BillableMinutes' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                                <span [hidden]="!(searchModel.sortType == 'BillableMinutes' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                                            </span>
+                                        </th>
+                                        <th scope="col" class="text-center" *ngIf="alertMessage.userType!='CompanyTutor'">
+                                            <span (click)="alterOrder('Costs')">
+                                                Costs
+                                                <span [hidden]="!(searchModel.sortType == 'Costs' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                                <span [hidden]="!(searchModel.sortType == 'Costs' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                                            </span>
+                                        </th>
+                                        <th scope="col" class="text-right" *ngIf="alertMessage.userType!='CompanyTutor'">
+                                            <span (click)="alterOrder('Paid')">
+                                                Payment Taken
+                                                <span [hidden]="!(searchModel.sortType == 'Paid' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                                <span [hidden]="!(searchModel.sortType == 'Paid' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                                            </span>
+                                        </th>
+                                        <th scope="col" class="text-center">
+                                            <span (click)="alterOrder('CollectionDate')" *ngIf="alertMessage.userType!='CompanyTutor'">
+                                                Date
+                                                <span [hidden]="!(searchModel.sortType == 'CollectionDate' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                                <span [hidden]="!(searchModel.sortType == 'CollectionDate' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                                            </span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let item of weeklyBillingResult.data">
+
+                                        <td>{{item.month}}</td>
+                                        <td>{{item.weekStartDate | date: 'dd/MM/yyyy'}}</td>
+                                        <td>{{item.weekEndDate | date: 'dd/MM/yyyy'}}</td>
+                                        <td class="text-center">{{item.numberOfSession}}</td>
+                                        <td class="text-center">{{item.numberOfAttendees}}
+                                        <td class="text-center">{{item.minuteUsed}}</td>
+                                        <td class="text-center" *ngIf="alertMessage.userType!='CompanyTutor'">{{stripeCountry.currencySymbol+(item.costs | number : '1.2-2')}}</td>
+                                        <td class="text-center" *ngIf="alertMessage.userType!='CompanyTutor'">
+                                            <span [class]="item.isPaid ? 'badge badge-success' : 'badge badge-danger'" style="padding: 7px 14px; font-size: 13px;">{{item.isPaid?"Yes":"No"}}</span>
+                                        </td>
+                                        <td class="text-center" *ngIf="alertMessage.userType!='CompanyTutor'">{{item.paymentCollectionDate | date: 'dd/MM/yyyy hh:mma'}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td *ngIf="alertMessage.userType=='Company'" colspan="2"></td>
+                                        <td *ngIf="alertMessage.userType=='Tutor'" colspan="2"></td>
+                                        <td *ngIf="alertMessage.userType=='CompanyTutor'" colspan="2"></td>
+                                        <td class="fw-700">Total</td>
+                                        <td class="text-center fw-700">
+                                            {{ weeklyTotals.numberOfSession }}
+                                        </td>
+                                        <td class="text-center fw-700">
+                                            {{ weeklyTotals.numberOfAttendees }}
+                                        </td>
+                                        <td class="text-center fw-700">
+                                            {{ weeklyTotals.minuteUsed }}
+                                        </td>
+                                        <td class="text-center fw-700" *ngIf="alertMessage.userType!='CompanyTutor'">
+                                            {{stripeCountry.currencySymbol + (weeklyTotals.costs | number : '1.2-2')}}
+                                        </td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center Pagination mt-28" *ngIf="results.paged !== undefined && results.paged != null">
+                            <span class="pagination-info">Page {{results.paged.page}} of {{results.paged.totalPages}}</span>
+                            <ul class="pagination justify-content-end mb-0">
+                                <li [class]="results.paged.page === 1 ? 'page-item disabled' : 'page-item'">
+                                    <button (click)="previous()" class="page-link"><i class="fal fa-chevron-left"></i></button>
+                                </li>
+                                <li class="page-item"><a class="page-link" href="#">{{results.paged.page}}</a></li>
+                                <li [class]="results.paged.page >= results.paged.totalPages ? 'page-item disabled' : 'page-item'">
+                                    <button (click)="next()" class="page-link"><i class="fal fa-chevron-right"></i></button>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

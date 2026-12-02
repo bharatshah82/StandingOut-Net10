@@ -1,0 +1,87 @@
+
+.mat-dialog-container {
+    padding: 0 !important;
+}
+
+.myClass {
+    border-radius: 10px !important;
+}
+
+.poupClose {
+    font-size: 16px;
+    color: #ffab4b;
+    font-weight: 400;
+    opacity: 1;
+    margin-right: 10px;
+    background: #fff;
+    box-shadow: none;
+    text-shadow: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    border:none;
+}
+button.poupClose:hover {
+    color: #fff;
+    background: #ffab4b;
+}
+
+h1 {
+    margin-bottom: 0rem !important;
+}
+
+.Page--process\:LessonCreate, .Page--process\:SettingPage {
+    margin-top: 25px !important;
+}
+
+button.close {
+    font-size: 16px;
+    color: #ffab4b;
+    font-weight: 400;
+    opacity: 1;
+    margin-right: 10px;
+    background: #fff;
+    box-shadow: none;
+    text-shadow: none;
+    padding: 19px 31px;
+    border-radius: 6px;
+}
+
+
+    button.close:hover {
+        color: #fff;
+        background: #ffab4b;
+    }
+
+h2 {
+    margin-bottom: 20px;
+}
+
+.image-icon-block {
+    display: inline-flex;
+    justify-content: flex-end;
+    gap: 10px;
+    align-items: center;
+}
+.image-icon-block img{
+    height: 35px;
+    border-radius: 5px;
+    
+}
+.pop-close {
+    color: red;
+    font-size: 28px;
+    cursor: pointer;
+    margin-right: 0px;
+    margin-left: 30px;
+    font-weight: bolder;
+}
+.share-msg {
+    color: #4A7DE9;
+    font-size: 13px;
+    font-weight: bold;
+    
+}
+.shared-disabled {
+    pointer-events: none;
+    opacity: 0.5;
+}

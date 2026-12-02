@@ -1,0 +1,44 @@
+@{
+    ViewData["Title"] = "Tutor DBC Edit";
+    ViewData["PageName"] = "DBS";
+}
+
+@section meta{
+    <meta name="title" content="@ViewData["Title"]" />
+    <meta name="robots" content="noindex">
+}
+<app-root id="app-angular" app-mode="tutor-dbs-details"></app-root>
+
+@section scripts{
+
+    <environment names="Development">
+        <!-- Development versions of Angular (easier to debug) -->
+
+        <script type="text/javascript" src="~/lib/angular/runtime.js?v=@DateTime.Now.Ticks"></script>
+        <script type="text/javascript" src="~/lib/angular/polyfills.js?v=@DateTime.Now.Ticks"></script>
+        <script type="text/javascript" src="~/lib/angular/styles.js?v=@DateTime.Now.Ticks"></script>
+        <script type="text/javascript" src="~/lib/angular/vendor.js?v=@DateTime.Now.Ticks"></script>
+        <script type="text/javascript" src="~/lib/angular/main.js?v=@DateTime.Now.Ticks"></script>
+
+        @*<script  type="text/javascript" src="~/lib/angular/runtime.js?v=@DateTime.Now.Ticks"></script>
+            <script  type="text/javascript" src="~/lib/angular/polyfills.js?v=@DateTime.Now.Ticks"></script>
+            <script  type="text/javascript" src="~/lib/angular/styles.js?v=@DateTime.Now.Ticks"></script>
+            <script  type="text/javascript" src="~/lib/angular/vendor.js?v=@DateTime.Now.Ticks"></script>
+            <script  type="text/javascript" src="~/lib/angular/main.js?v=@DateTime.Now.Ticks"></script>*@
+    </environment>
+
+    <environment names="Staging,Production">
+
+        <script type="text/javascript" src="~/lib/angular/production/runtime.js?v=@DateTime.Now.Ticks"></script>
+        <script type="text/javascript" src="~/lib/angular/production/polyfills.js?v=@DateTime.Now.Ticks"></script>
+        <script type="text/javascript" src="~/lib/angular/production/styles.js?v=@DateTime.Now.Ticks"></script>
+        <script type="text/javascript" src="~/lib/angular/production/main.js?v=@DateTime.Now.Ticks"></script>
+
+
+        @*<script asp-append-version="true" type="text/javascript" src="~/lib/angular/production/runtime.js"></script>
+            <script asp-append-version="true" type="text/javascript" src="~/lib/angular/production/polyfills.js"></script>
+            <script asp-append-version="true" type="text/javascript" src="~/lib/angular/production/styles.js"></script>
+            <script asp-append-version="true" type="text/javascript" src="~/lib/angular/production/main.js"></script>*@
+    </environment>
+
+}

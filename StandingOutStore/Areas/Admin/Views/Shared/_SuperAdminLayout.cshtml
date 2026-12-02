@@ -1,0 +1,135 @@
+﻿<header>
+    <nav class="navbar navbar-expand-lg navbar-light">
+
+        <a asp-controller="Home" asp-action="Index" class="navbar-brand">
+            <img src="~/images/2utoring-logo.svg" height="47" alt="2utouring Logo">
+        </a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav mx-auto mt-21 mt-lg-0">
+                <li class="nav-item my-7 my-lg-0 mx-lg-14 pvalid">
+                    <a asp-controller="Home" asp-action="Index" class="nav-link hookup hookup--right fs-18 fw-600 cl-dark">Home</a>
+                </li>
+                <li class="nav-item my-7 my-lg-0 mx-lg-14 pvalid">
+                    <a asp-controller="Tutors" asp-action="Index" class="nav-link fs-18 fw-600 hookup hookup--right cl-dark">Tutors</a>
+                </li>
+                <li class="nav-item my-7 my-lg-0 mx-lg-14 pvalid">
+                    <a asp-controller="TutorStatus" asp-action="Index" class="nav-link fs-18 fw-600 hookup hookup--right cl-dark">Tutor Status</a>
+                </li>
+                <li class="nav-item my-7 my-lg-0 mx-lg-14 pvalid">
+                    <a asp-controller="Lms" asp-action="Index" class="nav-link hookup hookup--right fs-18 fw-600 cl-dark">LMS</a>
+                </li>
+                <li class="nav-item my-7 my-lg-0 mx-lg-14 pvalid">
+                    <a asp-controller="Students" asp-action="Index" class="nav-link hookup hookup--right fs-18 fw-600 cl-dark">Students</a>
+                </li>
+                <li class="nav-item my-7 my-lg-0 mx-lg-14 pvalid">
+                    <a asp-controller="Admins" asp-action="Index" class="nav-link hookup hookup--right fs-18 fw-600 cl-dark">Admins</a>
+                </li>
+
+                <li class="nav-item my-7 my-lg-0 mx-lg-14 pvalid">
+                    <a asp-controller="Company" asp-action="Index" class="nav-link fs-18 fw-600 hookup hookup--right cl-dark">Companies</a>
+                </li>
+                <li class="nav-item my-7 my-lg-0 mx-lg-14 pvalid">
+                    <a asp-controller="Earnings" asp-action="Index" class="nav-link hookup hookup--right fs-18 fw-600 cl-dark">Earnings</a>
+                </li>
+
+                <li class="nav-item my-7 my-lg-0 mx-lg-14 pvalid">
+                    <a asp-controller="Safeguarding" asp-action="Index" class="nav-link fs-18 fw-600 hookup hookup--right cl-dark">Reports</a>
+                </li>
+                <li class="nav-item my-7 my-lg-0 mx-lg-14 pvalid">
+                    <a asp-controller="ClassSessions" asp-action="Index" class="nav-link hookup hookup--right fs-18 fw-600 cl-dark">Sessions</a>
+                </li>
+
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        Settings
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                        <a class="dropdown-item" asp-controller="StudyLevels" asp-action="Index">Study Levels</a>
+                        <a class="dropdown-item" asp-controller="Subjects" asp-action="Index">Subjects</a>
+                        <a class="dropdown-item" asp-controller="SubjectCategories" asp-action="Index">Subject Categories</a>
+                        <a class="dropdown-item" asp-controller="Voucher" asp-action="Index">Voucher</a>
+                    </div>
+                </li>
+
+
+                @if (User.Identity.IsAuthenticated)
+                {
+
+                    <li class="nav-item my-7 my-lg-0 mx-lg-14  d-block d-lg-none">
+                        <form method="post" asp-route-controller="Account" asp-route-action="Logout" asp-route="default">
+                            <button type="submit" class="SignOutBtn btn--removeApperance nav-link fs-18 fw-600 cl-dark">Sign out</button>
+                        </form>
+                    </li>
+                }
+                else
+                {
+                    <li class="nav-item my-7 my-lg-0 mx-lg-14 d-block d-lg-none">
+                        <a asp-route="SignIn" class="btn btn-accent btn-lg fs-15 fw-700 py-7 d-lg-none d-inline-block cl-white">Sign in</a>
+                    </li>
+                }
+            </ul>
+        </div>
+
+        @if (!User.Identity.IsAuthenticated)
+        {
+            <a asp-route="SignIn" class="btn btn-accent btn-lg fs-15 fw-700 py-7 cl-white d-none d-lg-inline-block">Sign in</a>
+        }
+        else
+        {
+            @await Component.InvokeAsync("Profile", new { layotType = "Inner" })
+        }
+
+    </nav>
+</header>
+<div class="_2u_header">
+    <div class="_2u_wrapper-2-header">
+        <div data-collapse="medium" data-animation="default" data-duration="400" data-doc-height="1" role="banner" class="_2u_navbar-2 w-nav" style="background:white">
+            <div class="_2u_container _2u_header w-container">
+
+                <a asp-controller="Home" asp-action="Index" class="_2u_brand-2 w-nav-brand"><img src="~/images/2utoring-logo.svg" height="47" alt="2utouring Logo" /></a>
+                <nav role="navigation" class="_2u_nav-menu-3 w-nav-menu" style="background: white;">
+
+                    <div class="_2u_toolbar-links">
+                        <a asp-controller="Home" asp-action="Index" class="_2u_nav-menu-link w-nav-link pvalid" style="color: #363638 !important;">Home</a>
+                        <a asp-controller="Tutors" asp-action="Index" class="_2u_nav-menu-link w-nav-link pvalid" style="color: #363638 !important;">Tutors</a>
+                        <a asp-controller="Students" asp-action="Index" class="_2u_nav-menu-link w-nav-link pvalid" style="color: #363638 !important;">Students</a>
+                        <a asp-controller="Admins" asp-action="Index" class="_2u_nav-menu-link w-nav-link pvalid" style="color: #363638 !important;">Admins</a>
+                        <a asp-controller="Safeguarding" asp-action="Index" class="_2u_nav-menu-link w-nav-link pvalid" style="color: #363638 !important;">Reports</a>
+                        <a asp-controller="ClassSessions" asp-action="Index" class="_2u_nav-menu-link w-nav-link pvalid" style="color: #363638 !important;">Sessions</a>
+                        <a class="_2u_nav-menu-link w-nav-link dropdown-toggle" style="color: #363638 !important;" href="javascript:void(0)" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            Settings
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                            <a class="dropdown-item" style="color: #363638 !important;" asp-controller="StudyLevels" asp-action="Index">Study Levels</a>
+                            <a class="dropdown-item" style="color: #363638 !important;" asp-controller="Subjects" asp-action="Index">Subjects</a>
+                            <a class="dropdown-item" style="color: #363638 !important;" asp-controller="SubjectCategories" asp-action="Index">Subject Categories</a>
+                        </div>
+
+                    </div>
+                    <div class="_2u_toolbar-tools-2">
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <a asp-route-controller="Account" asp-route-action="Logout" asp-route="default" class="_2u_nav-menu-link _2u_grey _2u_sec w-nav-link">Sign Out</a>
+                        }
+                        else
+                        {
+                            <a asp-route="SignIn" class="_2u_nav-menu-link _2u_grey _2u_sec w-nav-link">Sign In</a>
+                        }
+
+                    </div>
+                </nav>
+                @await Component.InvokeAsync("Profile", new { layotType = "Inner" })
+                <div class="_2u_menu-button w-nav-button" id="mobilViewHeaderAfterLogin">
+                    <div class="w-icon-nav-menu" style="padding-top: 50%;"></div>
+                </div>
+                }
+
+            </div>
+        </div>
+    </div>
+</div>

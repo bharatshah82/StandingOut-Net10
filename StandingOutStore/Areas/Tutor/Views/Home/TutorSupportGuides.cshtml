@@ -1,0 +1,292 @@
+﻿@{
+    ViewData["Title"] = "Support Guides";
+    ViewData["PageName"] = "Home";
+}
+
+@section meta{
+    <meta name="title" content="@ViewData["Title"]" />
+    <meta name="robots" content="noindex">
+}
+<div>
+    <style>
+        .tu-faq {
+            /* Change these to your exact brand colours */
+            --tu-accent: #2E74B5;
+            --tu-heading: #1F3864;
+            --tu-text: #5b6472;
+            --tu-card: #f5f8fc;
+            --tu-line: #e3e9f1;
+            font-family: inherit;
+            padding: 64px 20px;
+            text-align: center;
+        }
+
+            .tu-faq * {
+                box-sizing: border-box;
+            }
+
+        .tu-faq__eyebrow {
+            margin: 0 0 6px;
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--tu-accent);
+        }
+
+        .tu-faq__title {
+            margin: 0 0 14px;
+            font-size: 40px;
+            line-height: 1.15;
+            font-weight: 700;
+            color: var(--tu-heading);
+        }
+
+        .tu-faq__intro {
+            /*max-width: 620px;*/
+            margin: 0 auto 40px;
+            font-size: 17px;
+            line-height: 1.6;
+            color: var(--tu-text);
+        }
+
+        .tu-faq__grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            max-width: 1080px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .tu-faq__card {
+            background: var(--tu-card);
+            border: 1px solid var(--tu-line);
+            border-radius: 16px;
+            padding: 28px 26px;
+        }
+
+            .tu-faq__card h3 {
+                margin: 0 0 4px;
+                font-size: 21px;
+                font-weight: 600;
+                color: var(--tu-heading);
+            }
+
+            .tu-faq__card p {
+                margin: 0 0 18px;
+                font-size: 15px;
+                color: var(--tu-text);
+            }
+
+        .tu-faq__list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+            .tu-faq__list li {
+                border-top: 1px solid var(--tu-line);
+            }
+
+            .tu-faq__list a {
+                display: flex;
+                align-items: flex-start;
+                gap: 12px;
+                padding: 12px 0;
+                font-size: 15.5px;
+                line-height: 1.45;
+                font-weight: 500;
+                color: var(--tu-heading);
+                text-decoration: none;
+            }
+
+                .tu-faq__list a:hover, .tu-faq__list a:focus-visible {
+                    color: var(--tu-accent);
+                }
+
+                .tu-faq__list a:focus-visible {
+                    outline: 2px solid var(--tu-accent);
+                    outline-offset: 2px;
+                    border-radius: 4px;
+                }
+
+        .tu-faq__pdf {
+            flex: none;
+            margin-top: 2px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .02em;
+            color: #fff;
+            background: var(--tu-accent);
+            border-radius: 4px;
+            padding: 2px 6px;
+        }
+
+        .tu-faq__help {
+            max-width: 1080px;
+            margin: 32px auto 0;
+            padding: 20px 24px;
+            border-radius: 16px;
+            background: var(--tu-heading);
+            color: #fff;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+            .tu-faq__help strong {
+                font-weight: 600;
+            }
+
+        @@media (max-width: 900px) {
+            .tu-faq__grid {
+                grid-template-columns: 1fr;
+                max-width: 560px;
+            }
+
+            .tu-faq__title {
+                font-size: 32px;
+            }
+        }
+
+        .faq-modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .faq-modal-content {
+            width: 60%;
+            max-width: 60%;
+            height: 95%;
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .faq-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            border-bottom: 1px solid #ddd;
+        }
+
+            .faq-modal-header h3 {
+                margin: 0;
+            }
+
+        .faq-close-btn {
+            border: none;
+            background: transparent;
+            font-size: 30px;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .faq-modal-body {
+            flex: 1;
+            overflow: hidden;
+        }
+
+            .faq-modal-body iframe {
+                width: 100%;
+                height: 100%;
+                border: none;
+            }
+    </style>
+    <div class="_2u_intro-section _2u_contact _2u_bottom-space" style="background: white;">
+        <section class="tu-faq" id="faqs">
+            <h2 class="tu-faq__title">Dashboard User Guides</h2>
+            <p class="tu-faq__intro">Step-by-step help for your dashboard, courses, and settings. Click any title to view it.</p>
+
+            <div class="tu-faq__grid">
+                <div class="tu-faq__card">
+                    <ul class="tu-faq__list">
+                        <li style="border-top: none;"><a href="javascript:void(0);"  onclick="openFaqPopup('Timetable Calendar Starting or Viewing Lessons Guide','https://docs.google.com/document/d/1408ByhT3Oilb0WuOW-jZN5pWbAwwvvxPtPVS-Ujc_w8/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Timetable Calendar Starting or Viewing Lessons Guide</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqPopup('Availability Calendar Adding Time Slots Guide','https://docs.google.com/document/d/14hdPdMF_qL9LLZDehFMfMROOZwX3mlK6jldvFduNrx0/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Availability Calendar Adding Time Slots Guide</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqPopup('Availability Calendar Deleting Time Slots Guide','https://docs.google.com/document/d/16PU5DnPEPZ6ux0GWfcJ8wnOL1FMWIAMnnbYuKKClPik/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Availability Calendar Deleting Time Slots Guide</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqPopup('Availability Calendar Editing Time Slots Guide','https://docs.google.com/document/d/1jO16HFysiHHvSmcEPuvwKfsLWUhBNTyEA1MHYhCnwOM/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Availability Calendar Editing Time Slots Guide</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqPopup('Classroom Entering a Lesson Guide','https://docs.google.com/document/d/1AwP5EKHN9trGfThCqIa9YRx4e8p5CpSsGDe1aIgO3pg/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Classroom Entering a Lesson Guide</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqPopup('Courses Class Register Guide','https://docs.google.com/document/d/1kRMlwnn-4wh6_GASWJ6Ha17ca_LxZTVNP1RwMdOFIW0/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Courses Class Register Guide</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqPopup('Courses Previous Lessons and Courses Guide v3','https://docs.google.com/document/d/1-gp7LuLYxzXfMwJfgeV01miYoxw_9v4xx8j6EHvdZrQ/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Courses Previous Lessons and Courses Guide v3</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqPopup('Profile Edit Guide Tutor','https://docs.google.com/document/d/1VxA1XFUtUbCJREiIo0VckQcbU6QIRyzme6CqHwbCxIc/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Profile Edit Guide Tutor</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqPopup('Profile View Guide Tutor','https://docs.google.com/document/d/1pXS0pWbh26-hvxB-THcKiap4OxAlqz-DdUmJmEDmCfk/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Profile View Guide Tutor</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqPopup('Settings Account Guide Tutor','https://docs.google.com/document/d/1p7fsIIX9MEwsmtJ-I1hCZevKEFSbJtWsPQeGDQW_-4k/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Settings Account Guide Tutor</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqPopup('Settings Calendar Availability Slots Guide','https://docs.google.com/document/d/1td7km369hk6m_aqbfTn03GrsTcEy18_UCrjbdIjYH_Y/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Settings Calendar Availability Slots Guide</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqPopup('Settings Subjects Levels Prices Guide Tutor','https://docs.google.com/document/d/1MZ9upr0-S4iiOMRwJe6PI6Ya39Et26bvM3rljzkfwLI/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Settings Subjects Levels Prices Guide Tutor</a></li>
+                    </ul>
+                </div>
+                <div class="tu-faq__card">
+                    <ul class="tu-faq__list">
+                        
+                        <li style="border-top: none;"><a href="javascript:void(0);" onclick="openFaqPopup('Settings Credit Card Details Guide','https://docs.google.com/document/d/1edpOWa4MjIJL_KrErmVLlt50GfLB8dCdOAz-lWkHEow/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Settings Credit Card Details Guide</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqPopup('Settings Enhanced DBS Certificates Guide','https://docs.google.com/document/d/1HuGrPVY7m-DRRf9DjZ1DqSJYgCbZ3BxZpPCoY3D3w04/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Settings Enhanced DBS Certificates Guide</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqPopup('Settings Subscriptions and Upgrades Guide','https://docs.google.com/document/d/1FJCRE_w_-E1BjqDWAtYKNDrveQiwAcK_3ARoFStPLBY/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Settings Subscriptions and Upgrades Guide</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqPopup('Visual Platform Guide','https://docs.google.com/document/d/1qtYGSghIv2THQTrKoEfC23rWXTrJRw6T5dNEhYy1aPk/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Visual Platform Guide</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqPopup('Timetable Starting a Lesson Guide','https://docs.google.com/document/d/1QsN8zHOEuGFkhvRHbaS6rG3lVrNjicGx2j-P3C27OLA/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Timetable Starting a Lesson Guide</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqPopup('How to Create a Lesson or Course Guide','https://docs.google.com/document/d/17QIZzabWPfD8DKlikfT1cRSl7LA5G1p7P67vi8dt0Bg/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>How to Create a Lesson or Course Guide</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqPopup('Students View and Enter Previous Lessons Guide','https://docs.google.com/document/d/1YZwGr5qu0e-3xigRwTUJl5OG6LJEPL7yl-JGPs4MSOo/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Students View and Enter Previous Lessons Guide</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqPopup('Courses Present and Future Guide v2','https://docs.google.com/document/d/1NsxOXbZCTvZKI0KR2AgLz5WeTbRrzXdbxoe5ZsBTKPo/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Courses Present and Future Guide v2</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqPopup('Courses Adding Lesson Resources Guide B','https://docs.google.com/document/d/1z_c6l0pOgq_SHnaYgyL71TbWgZwV1LioMT8gt8ANgd4/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Courses Adding Lesson Resources Guide B</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqPopup('Courses Creating Groups Guide','https://docs.google.com/document/d/1C-WZIBBeE1wccBktRwHwF0DhsTnjjs0x0XmJzFEOTjQ/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Courses Creating Groups Guide</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqPopup('Courses Student Invitations Guide v3','https://docs.google.com/document/d/1LBReh72mYnBiUWZBmcPfQkNhcK3SNHF6DiIjyqTixLM/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Courses Student Invitations Guide v3</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqPopup('Courses Refunds Guide v3','https://docs.google.com/document/d/1MrqsJIQgCnCgyZXOSCh1Xd3YS2GbmzLjTIxoj6urOv8/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Courses Refunds Guide v3</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+    <div id="faqModal" class="faq-modal">
+        <div class="faq-modal-content">
+            <div class="faq-modal-header">
+                <h3 id="faqModalTitle">FAQs</h3>
+                <button type="button" onclick="closeFaqPopup()" class="faq-close-btn">&times;</button>
+            </div>
+            <div class="faq-modal-body">
+                <iframe id="faqIframe" src="" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    <script>
+        function openFaqPopup(title, src) {
+            const modal = document.getElementById('faqModal');
+            const iframe = document.getElementById('faqIframe');
+            const modalTitle = document.getElementById('faqModalTitle');
+
+            modalTitle.textContent = title;
+
+            iframe.src = src; 'https://docs.google.com/document/d/1siaGAxv_c35VEZ8yhZuPNwZqCSP8S4mTmh3G65OE6jQ/preview';
+
+            modal.style.display = 'flex';
+        }
+        function closeFaqPopup() {
+            const modal = document.getElementById('faqModal');
+            const iframe = document.getElementById('faqIframe');
+
+            modal.style.display = 'none';
+            iframe.src = '';
+        }
+        document.getElementById('faqModal').addEventListener('click', function (event) {
+            if (event.target === this) {
+                return false;
+            }
+        });
+    </script>
+
+}
+
+
+
+
+

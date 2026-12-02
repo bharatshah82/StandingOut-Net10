@@ -1,0 +1,67 @@
+<div *ngIf="isWorkingHoursVisible">
+    <h4 class="availableCalendarSettingPage">Working Hours <i class="fa fa-info-circle Cursor--pointer" id="mcur" (click)="showHoursInformation()"></i> </h4>
+    <div>
+        <div style="padding-top: 10px !important;">Add your working hours.</div>
+        <div style="padding-top: 10px !important;">Lessons will only be scheduled within the times you have set.</div>
+        <div style="padding-top: 10px !important;">For specific lesson slots, add them directly to the availability calendar below.</div>
+    </div>
+
+    <!-- DAY CIRCLES -->
+    <div class="days">
+        <div class="circle" *ngFor="let day of workingHours" [class.active]="day.enabled" [class.inactive]="!day.enabled" (click)="toggleDay(day)">{{day.shortName}}</div>
+        <!-- SAVE BUTTON -->
+        <div class="actions"><button class="save-btn" (click)="save()"> Save Working Hours </button></div>
+    </div>
+
+    <!-- SELECTED DAYS ONLY -->
+    <div class="working-row" *ngFor="let day of getSelectedDays()">
+        <div class="day-name"> {{day.dayName}}</div>
+        <div class="slots">
+            <div class="slot" *ngFor="let slot of day.slots;let i=index">
+                <input type="time" [(ngModel)]="slot.startTime">
+                <span>to</span>
+                <input type="time" [(ngModel)]="slot.endTime">
+                <!--<button (click)="addBreak(day)" *ngIf="i==day.slots.length-1">+</button>
+                <button (click)="removeSlot(day,i)" *ngIf="day.slots.length>1"> - </button>-->
+            </div>
+        </div>
+    </div>
+    <hr />
+</div>
+<br />
+<h4 *ngIf="showAvailabilityPopup" class="availableCalendarSettingPage">Availability Calendar <i class="fa fa-info-circle Cursor--pointer" id="mcur" (click)="showInformation()"></i> </h4>
+<div *ngIf="['TutorAvailability', 'TutorRegistration'].includes(fromPage)">
+    <!--<div class="actions" *ngIf="saveAvailability"><button class="save-btn" (click)="saveAvailabilityClick()"> Save Availability Calendar </button></div>-->
+    <div style="padding-top: 10px !important;">Add lesson slots to your calendar for tuition bookings.</div>
+    <div style="padding-top: 10px !important;">Each lesson can be up to 3 hours long.</div>
+</div>
+
+<br />
+<div class="row" *ngIf="isWeekVisible">
+    <ng-container *ngFor="let w of weekdays;let i=index;">
+        <div class="week_day_box" (click)="setEventOnWeek(i)">
+            <p style="text-align:center;border-bottom: 1px solid #ccc">{{w.dayName}}</p>
+            <ng-container *ngFor="let e of w.events;let j = index;">
+                <p class="time_title" (click)="editWeekTimeSlot($event,i,j,e.from_time,e.to_time)">{{e.from_time}}-{{e.to_time}}</p>
+            </ng-container>
+        </div>
+    </ng-container>
+</div>
+<div class="row">
+    <div class="col-12" id="monthChangeButtons" style="margin-bottom:5px; display:none;">
+        <button type="button" class="sub-next col-5" style="font-size: 11px; margin-left:12px;padding:10px;" (click)="changeMonthPre()">
+            Pre-Month
+        </button>
+        <button type="button" class="sub-next col-5" style="font-size: 11px; margin-left:15px;padding:10px;" (click)="changeMonthNext()">
+            Next-Month
+        </button>
+    </div>
+
+    <div class="col-md-12">
+        <full-calendar (renderRunner)="onEventRender($event.detail)" #fullcalendar [options]="calendarOptions">
+        </full-calendar>
+    </div>
+</div>
+
+
+

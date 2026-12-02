@@ -1,0 +1,86 @@
+
+<div class="step-cols" style="line-height:2">
+    <form (ngSubmit)="submitCreateVoucherForm()" class="" [formGroup]="CreateVoucher">
+        <div class="step-col-head col-md-12">
+            <h3>Create a new voucher</h3>
+            <!--<p style="font-size:16px; margin-bottom:0px;">Discription about voucher.</p>-->
+        </div>
+        <!--<input type="hidden" name="voucherCodeId" id="voucherCodeId" formControlName="voucherCodeId" [value]="CreateVoucher.voucherCodeId">-->
+        <div class="step-col-body">
+            <div class="row" *ngIf="isUpdate">
+                <div class="form-group col-sm-12 col-lg-6">
+                    <label>Voucher Code </label>
+                    <div class="modal-form">
+                        <p style="border-bottom:1px solid #ccc;">{{ voucherData?.voucherCodeValue}}</p>
+                    </div>
+                </div>
+                <div class="form-group col-sm-12 col-lg-6">
+                    <label>Discount (%) </label>
+                    <div class="modal-form">
+                        <p style="border-bottom:1px solid #ccc;">{{ voucherData?.percentageDiscount }}%</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row" *ngIf="!isUpdate">
+                <div class="form-group col-sm-12 col-lg-6">
+                    <label>Voucher Code *</label>
+                    <input type="text" style="border:none;  width:100%; border-bottom : 1px solid #ccc;" formControlName="voucherCodeValue" value="CreateVoucherControls.voucherCodeValue" />
+                    <div *ngIf="CreateVoucherControls.voucherCodeValue.errors && (CreateVoucherControls.voucherCodeValue.dirty || CreateVoucherControls.voucherCodeValue.touched || CreateVoucherSubmitted)"
+                         class="error" role="alert">
+                        <div *ngIf="CreateVoucherControls.voucherCodeValue.errors.required">
+                            Please enter voucher code
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group col-sm-12 col-lg-6">
+                    <label>Discount (%) *</label>
+                    <input style="border:none;  width:100%; border-bottom : 1px solid #ccc;" formControlName="percentageDiscount" type="number" min="1" max="100" id="percentageDiscount" name="percentageDiscount" [value]="CreateVoucherControls.percentageDiscount">
+                    <div *ngIf="CreateVoucherControls.percentageDiscount.errors && (CreateVoucherControls.percentageDiscount.dirty || CreateVoucherControls.percentageDiscount.touched || CreateVoucherSubmitted)"
+                         class="error" role="alert">
+                        <div *ngIf="CreateVoucherControls.percentageDiscount.errors.required">
+                            Please enter discount
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="form-group col-sm-12 col-lg-6">
+                    <label>Start Date *</label>
+                    <input *ngIf="usedCount == 0" type="date" min="{{minDate}}" style="border:none;  width:100%; border-bottom : 1px solid #ccc;" formControlName="startDate" [value]="CreateVoucherControls.startDate" />
+                    <input *ngIf="usedCount > 0" disabled="disabled" type="date" style="border:none;  width:100%; border-bottom : 1px solid #ccc;" formControlName="startDate" [value]="CreateVoucherControls.startDate" />
+                    <div *ngIf="CreateVoucherControls.startDate.errors && (CreateVoucherControls.startDate.dirty || CreateVoucherControls.startDate.touched || CreateVoucherSubmitted)"
+                         class="error" role="alert">
+                        <div *ngIf="CreateVoucherControls.startDate.errors.required">
+                            Please select start date
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group col-sm-12 col-lg-6">
+                    <label>End Date *</label>
+                    <input type="date"  min="{{minDate}}" style="border:none;  width:100%; border-bottom : 1px solid #ccc;" formControlName="endDate" [value]="CreateVoucherControls.endDate" />
+                    <div *ngIf="CreateVoucherControls.endDate.errors && (CreateVoucherControls.endDate.dirty || CreateVoucherControls.endDate.touched || CreateVoucherSubmitted)"
+                         class="error" role="alert">
+                        <div *ngIf="CreateVoucherControls.endDate.errors.required">
+                            Please select end date
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-3 step-col-head" style="float: right;">
+                <button type="submit" class="sub-next" data-dismiss="modal" aria-label="Submit">{{isUpdate?'Update':'Create'}}</button>
+                <button type="button" style="float: left; border:1px solid; padding:17px;" (click)="closeDialog()" class="close" data-dismiss="modal" aria-label="Close">Cancel</button>
+
+            </div>
+        </div>
+    </form>
+
+</div>
+<script language="javascript">
+    var today = new Date();
+    var dd = String(today.getDate()).padStart(2, '0');
+    var mm = String(today.getMonth() + 1).padStart(2, '0');
+    var yyyy = today.getFullYear();
+
+    today = yyyy + '-' + mm + '-' + dd;
+    $('#date_picker').attr('min', today);
+</script>

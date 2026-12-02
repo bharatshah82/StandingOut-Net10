@@ -1,0 +1,95 @@
+﻿<div class="popup-overlay" id="fileUploadPopup" ng-show="showPopup">
+    <div id="group" name="group" class="Modal Modal--upload" ng-init>
+        <div class="Modal__Header">
+            <button type="button" class="Modal__Close" ng-click="cancel()"><i class="fal fa-times-circle"></i></button>
+            <h2 ng-show="chooseFileActive">Upload a file</h2>
+            <h2 ng-show="!chooseFileActive">Permissions</h2>
+        </div>
+        <div class="Modal__Content">
+            <div ng-show="chooseFileActive">
+                <div class="upload-widget" ngf-multiple="true" ngf-allow-dir="false" ngf-drop="setFiles($files)" ngf-select="setFiles($files)" ngf-drag-over-class="dragover">
+                    <div class="upload-ui">
+                        <i class="fal fa-upload fa-3x"></i>
+                        <div class="upload-label">Drag &amp; drop or <u>select a file</u></div>
+                    </div>
+                </div>
+            </div>
+
+            <div ng-show="!chooseFileActive">
+
+                <h3>{{names}}</h3>
+                <!-- For Master Folder -->
+                <div class="Permissions__Table" ng-show="isMaster" >
+                    <div class="Permissions__Row4" style=" margin-right: 11px; font-weight: bold;">
+                        <div>Share With</div>
+                        <div>Share</div>
+                        <div>View only</div>
+                        <div>Edit</div>
+                    </div>
+                    <div  style="height:200px; overflow-y:auto;">
+                        <div class="Permissions__Row4">
+                            <div>Share with all student’s</div>
+                            <div><input type="checkbox" ng-change="setShare()" ng-show="isMaster" ng-model="shareAll" /></div>
+                            <!--<div><input type="checkbox" ng-change="setRead()" ng-disabled="true" ng-model="readAll" /></div>-->
+                            <div><input type="checkbox" ng-change="setRead()" style="pointer-events: none; cursor: not-allowed;" ng-model="readAll" /></div>
+                            <div><input type="checkbox" ng-change="setWrite()" ng-model="writeAll" /></div>
+                        </div>
+
+
+                        <div class="Permissions__Row4" ng-repeat="sessionAttendee in sessionAttendees">
+                            <div>{{sessionAttendee.name}}</div>
+                            <div><input type="checkbox" ng-change="shareChanged($index)" ng-disabled="sessionAttendee.disableShare" ng-model="sessionAttendee.isShared" ng-show="isMaster" /></div>
+                            <!--<div><input type="checkbox" ng-change="readChanged($index)" ng-disabled="true" ng-model="sessionAttendee.isReadable" /></div>-->
+                            <div><input type="checkbox" ng-change="readChanged($index)" style="pointer-events: none; cursor: not-allowed;" ng-model="sessionAttendee.isReadable" /></div>
+                            <div><input type="checkbox" ng-change="writeChanged($index)" ng-model="sessionAttendee.isWriteable" /></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- For Share and Tutor Folder -->
+                <div class="Permissions__Table" ng-show="!isMaster">
+                    <div class="Permissions__Row" style=" margin-right: 11px; font-weight: bold;">
+                        <div>Share With</div>
+                        <div>View only</div>
+                        <div>Edit</div>
+                    </div>
+                    <div style="height:200px; overflow-y:auto;">
+                        <div class="Permissions__Row">
+                            <div>Share with all student’s</div>
+                            <div><input type="checkbox" ng-change="setRead()" ng-disabled="true" ng-model="readAll" /></div>
+                            <div><input type="checkbox" ng-change="setWrite()" ng-model="writeAll" /></div>
+                        </div>
+
+
+                        <div class="Permissions__Row" ng-repeat="sessionAttendee in sessionAttendees">
+                            <div>{{sessionAttendee.name}}</div>
+                            <div><input type="checkbox" ng-change="readChanged($index)" ng-disabled="true" ng-model="sessionAttendee.isReadable" /></div>
+                            <div><input type="checkbox" ng-change="writeChanged($index)" ng-model="sessionAttendee.isWriteable" /></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="Modal__Footer" ng-show="!chooseFileActive && !isMaster">
+            <div class="Footer__Buttons">
+                <button class="button button--tertiary" type="button" ng-click="cancel()">Cancel</button>
+                <button class="button button--success" type="button" ng-click="permissions()">Ok</button>
+            </div>
+        </div>
+
+        <div class="Modal__Footer" ng-show="!chooseFileActive && isMaster">
+            <div class="Footer__Buttons">
+                <button class="button button--tertiary" type="button" ng-click="cancel()">Close without sharing</button>
+                <button class="button button--success" type="button" ng-click="shareAndCopyMasterFile()">Share</button>
+            </div>
+        </div>
+
+        <div class="Modal__Footer" ng-show="chooseFileActive">
+            <div class="Footer__Buttons">
+                <button class="button button--tertiary" type="button" ng-click="cancel()">Cancel</button>
+                <button class="button button--success" type="button" ng-click="continue()">Ok</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,225 @@
+<div class="Files__Container" ng-controller="FileController as ctrl" ng-init="init(pane.id, pane.toolBar)">
+    <div class="large-12 cell" style="margin-top: -34px;margin-bottom: 23px;" ng-show="isTutor">
+        <nav class="navigation" style="margin-left:-5px;">
+            <div class="navigation__item tooltip newFiles">
+                <div class="item__icon  masterFolder_{{ pane.id}}" id="{{ pane.id }}1" ng-click="redirectMainFiles(masterFolderId, 'masterFolder')">
+                    <div class="bottom" style="width:285px;margin-top:20px;">
+                        <p>Upload & Share documents with students</p>
+                        <i></i>
+                    </div>
+                    <img class="myFileImgClass uploadNshare_{{ pane.id }}" src="/images/panel-icons/files/preview-gallery-share-with-class-off.png" alt="preview-gallery-share-with-class">
+                </div>
+            </div>
+            <div class="navigation__item tooltip newFiles">
+                <div class="item__icon" id="{{ pane.id }}2" ng-click="redirectMainFiles(sharedFolderId, 'sharedFolder')">
+                    <div class="bottom" style="width:220px; margin-top:20px;">
+                        <p>Share collaborative Group documents</p>
+                        <i></i>
+                    </div>
+                    <img class="myFileImgClass groupDocuments_{{ pane.id }}" src="/images/panel-icons/files/preview-gallery-group-shared-off.png" alt="preview-gallery-group-shared">
+                </div>
+            </div>
+
+            <div class="navigation__item Hide--Medium tooltip newFiles">
+                <div class="item__icon" id="{{ pane.id }}3" ng-click="redirectMainFiles(tutorFolderId, 'tutorFolder')">
+                    <div class="bottom" style="width:220px; margin-top:20px;">
+                        <p>Tutors personal files</p>
+                        <i></i>
+                    </div>
+                    <img class="myFileImgClass personalFiles_{{ pane.id }}" src="/images/panel-icons/files/preview-gallery-tutor-files-off.png" alt="preview-gallery-tutor-files">
+                </div>
+            </div>
+            <div class="navigation__item Hide--Medium tooltip newFiles">
+                <div class="item__icon" id="{{ pane.id }}4" ng-click="redirectMainFiles(studentFolderId, 'allStudents')">
+                    <div class="bottom" style="width:240px;margin-top:20px;">
+                        <p>Live view & collaborate on Student Files</p>
+                        <i></i>
+                    </div>
+                    <img class="myFileImgClass studentsFiles_{{ pane.id }}" src="/images/panel-icons/files/preview-gallery-live-view-off.png" alt="preview-gallery-live-view">
+                </div>
+            </div>
+        </nav>
+    </div>
+
+
+    <div class="grid-container">
+        <div class="grid-x grid-margin-y grid-margin-x" ng-if="selectedDocument === undefined || selectedDocument == null">
+            <!--<div class="large-10 cell mainFilePage_{{ pane.id }}" style="margin:0 auto;" ng-show="isTutor">
+        <div class="Files" style=" padding: 4%;">
+            <p class="fileText">Click on blue button to Share personalised documents with individuals or the whole class</p>
+            <p class="fileText">Share a document with multiple students to collaborate on</p>
+            <p class="fileText">Upload private documents</p>
+            <p class="fileText">Live view and collaborate on students shared personalised documents</p>
+        </div>
+    </div>-->
+            <!--<div class="large-12 cell innerFilePages_{{ pane.id }}" ng-class="isTutor?'innerFilePageHide':'innerFilePageShow'">-->
+            <div class="large-12 cell innerFilePages_{{ pane.id }}">
+                <div class="Files">
+                    <div class="Files__Controls">
+                        <h1 ng-show="!isTutor">Files</h1>
+                        <h1 ng-show="isTutor">{{mySelectedFileTitle}}</h1>
+                        <div class="button--group">
+                            <button class="button button--action tooltip refreshData" ng-click="refresh()">
+                                <i class="fal fa-redo"></i>
+                                <div class="top" style="margin-left:-20px;">
+                                    <p>Reload</p>
+                                    <i style="margin:0 0 0 6px"></i>
+                                </div>
+                            </button>
+                            <!--<button class="button button--action tooltip" ng-show="!isTutor" ng-if="parentFolder !== undefined && parentFolder != null" ng-click="navigateUp()">-->
+                            <!--<button class="button button--action tooltip" ng-hide="isTutor" ng-click="navigateUp()" ng-if="!isTutor && myStudentFolderId != currentFolderId" ng-class="liveViewDesableTool">-->
+                            <button class="button button--action tooltip" ng-hide="isLiveMode && hideNavigationUpButton" ng-click="navigateUp()" ng-if="!isTutor && myStudentFolderId != currentFolderId" ng-class="liveViewDesableTool">
+                                <i class="fal fa-arrow-up"></i>
+                                <div class="top" ng-if="parentFolder !== undefined && parentFolder != null" style="margin-left:-15px;">
+                                    <p>Back</p>
+                                    <i></i>
+                                </div>
+                            </button>
+                            <div ng-hide="uploadDisabled()" class="button--group">
+                                <button ng-if="isTutor || isLiveMode" class="button button--upload" ng-click="upload()"><i class="fal fa-upload"></i><span>Upload a file</span></button>
+                                <button ng-if="currentUserType=='Student'" class="button button--upload" ng-click="studentUpload(currentFolderId)"><i class="fal fa-upload"></i><span>Upload a file</span></button>
+                                <div class="Dropdown" ng-if="(isTutor|| isLiveMode) || myStudentFolderId == currentFolderId">
+                                    <div class="Dropdown__Label">
+                                        <span>Create</span> <i class="fal fa-chevron-down"></i>
+                                    </div>
+                                    <div class="Dropdown__Menu">
+                                        <ul>
+                                            <li><a class="Menu__Link" ng-click="newFile('presentation')"><i class="fal fa-plus"></i> New Presentation</a></li>
+                                            <li><a class="Menu__Link" ng-click="newFile('spreadsheet')"><i class="fal fa-plus"></i> New Spreadsheet</a></li>
+                                            <li><a class="Menu__Link" ng-click="newFile('document')"><i class="fal fa-plus"></i> New Document</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <div class="Files__Breadcrumbs" ng-show="!isTutor || showBreadcrumbs">
+                        <span ng-repeat="depthName in depthNames">
+                            <a ng-click="" style="cursor: pointer;">{{depthName}}</a>
+                        </span>
+                    </div>
+                    <div ng-repeat="item in files" class="Files__Row">
+                        <div class="Files__Name ss">
+                            <span ng-if="isFolder(item.mimeType)"><i class="fas fa-folder"></i></span>
+                            <span ng-if="!isFolder(item.mimeType)"><i class="fas fa-file"></i></span>
+                            <div style="overflow-wrap: break-word;">{{truncateFileName(item.name)}}</div>
+                            <!--<div ng-show="!isFolder(item.mimeType) && getSubmittedDate(item)" style="width:25px;">-->
+                            <div ng-show="!isFolder(item.mimeType) && (item.submittedDate || item.completionDate)" style="width:25px;">
+
+                                <div style="display: flex; height: 40px; margin-left: 10px;padding-top: 6px;">
+                                    <div class="tooltip" ng-show="item.submittedDate">
+                                        <img src="/images/assessment-submitted.svg" style="height:40px; width:40px" alt="">
+                                        <div class="top" style="margin-top: 5px; margin-left: -73px; font-size: 13px; width: 320px; ">
+                                            <span>Assessment submission date: {{item.submittedDate}}</span>
+                                            <i style="margin-left: 57px;"></i>
+                                        </div>
+
+                                    </div>
+                                    <div class="tooltip" ng-show="item.completionDate">
+                                        <img src="/images/assessment-completed.svg" style="height:40px; width:40px" alt="">
+                                        <div class="top" style="margin-top: 5px; margin-left: -100px; font-size: 13px; width: 320px; ">
+                                            <span>Assessment completion date: {{item.completionDate}}</span>
+                                            <i style="margin-left: 83px;"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                        <div style="white-space: nowrap;">
+
+                            <a class="tooltip" ng-show="isTutor && inMaster() && !isFolder(item.mimeType)" ng-click="permissionsSingleMaster(item)" style="width:25px;">
+                                <i style="font-size:25px;" class="fa fa-share"></i>
+                                <div class="top" style="margin-top:5px; margin-left:-100px;">
+                                    <p>Share file with students</p>
+                                    <i style="margin-left: 83px;"></i>
+                                </div>
+                            </a>
+                            <span class="tooltip">
+                                <span class="top" style="margin-left:-48px; margin-top:5px;">
+                                    <span>Assessment</span>
+                                    <i style="margin-left:40px;"></i>
+                                </span>
+                                <input type="checkbox"
+                                       name="assessmentChecked"
+                                       ng-if="isTutor && inMaster() && !isFolder(item.mimeType)"
+                                       ng-model="item.isChecked"
+                                       ng-change="onCheckboxChange(item)"
+                                       class="checkbox" style="height: 25px; width: 25px; vertical-align: bottom; margin-left: 21px;">
+                            </span>
+                            <a class="tooltip" ng-show="isTutor && !inMaster() && !isFolder(item.mimeType)" ng-click="permissionsSingle(item)" style="width:25px;">
+                                <i style="font-size:28px;" class="fa fa-universal-access"></i>
+                                <div class="top" style="margin-left:-163px; margin-top:5px;">
+                                    <p>Set read write permission</p>
+                                    <i style="margin-left:149px;"></i>
+                                </div>
+                            </a>
+
+                            <a class="tooltip" ng-show="whiteboardAvailable(item.mimeType)" ng-click="openInWhiteboard(item)" style="width:25px;">
+                                <i style="font-size:25px;" class="fa fa-image"></i>
+                                <div class="top" style="margin-top:5px; margin-left:-145px;">
+                                    <p>View whiteboard image</p>
+                                    <i style="margin-left: 129px;"></i>
+                                </div>
+                            </a>
+                            <a ng-show="openAvailable(item.mimeType) || isFolder(item.mimeType)" ng-click="open(item)" style="width:25px;">
+                                <span class="tooltip" ng-if="isFolder(item.mimeType)">
+                                    <i style="font-size:25px;" class="fa fa-folder-open"></i>
+                                    <div class="top" style="margin-top:5px; margin-left:-78px;">
+                                        <p>Open folder</p>
+                                        <i style="margin-left: 59px;"></i>
+                                    </div>
+                                </span>
+                                <span class="tooltip" ng-if="!isFolder(item.mimeType)">
+                                    <i style="font-size:24px; width:27px;" class="fa fa-file"></i>
+                                    <div class="top" style="margin-top:5px; margin-left:-50px;">
+                                        <p>View document</p>
+                                        <i style="margin-left: 30px;"></i>
+                                    </div>
+                                </span>
+                            </a>
+                            <!--<a ng-hide="item.appProperties != null && item.appProperties['protectedFile'] === 'True'" ng-click="deleteDocument(item)">Delete</a>-->
+                            <a class="tooltip" ng-show="openAvailable(item.mimeType) && !isFolder(item.mimeType) && !isInLiveMode" ng-click="openPopUp(item)" style="width:25px;">
+                                <i style="font-size:24px;" class="fa fa-external-link"></i>
+                                <div class="top" style="margin-top:5px; margin-left:-132px;">
+                                    <p>Preview on fullscreen </p>
+                                    <i style="margin-left: 110px;"></i>
+                                </div>
+                            </a>
+                            <a class="tooltip" ng-show="downloadAvailable(item.mimeType)" href="{{item.webContentLink}}" target="_blank" style="width:25px;">
+                                <i style="font-size:25px;" class="fa fa-download"></i>
+                                <div class="top" style="margin-top:5px; margin-left:-100px;">
+                                    <p>Download to PC</p>
+                                    <i style="margin-left: 83px;"></i>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="Pagination">
+                    <div class="Pagination__Controls" ng-hide="files === undefined || files == null || files.length == 0">
+                        <button type="button" ng-show="previousPages !== undefined && previousPages.length > 0" ng-click="getPreviousPage()"><i class="fal fa-chevron-left"></i></button>
+                        <div>{{pageNumber}}</div>
+                        <button ng-show="nextPage !== undefined && nextPage != null" ng-click="getNextPage()"><i class="fal fa-chevron-right"></i></button>
+                    </div>
+                    <div class="Pagination__NoPages" ng-show="(files === undefined || files == null || files.length == 0) && !navigationRunning">
+                        No files to show
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div ng-if="selectedDocument != null">
+        <div class="toolbar-back">
+            <a ng-click="close($index)"><i class="fal fa-arrow-left"></i>Back to folder</a>
+        </div>
+        <div class="iframe__Container iframe__Container--files">
+            <iframe ng-src="{{trust(selectedDocument)}}"></iframe>
+        </div>
+    </div>
+</div>

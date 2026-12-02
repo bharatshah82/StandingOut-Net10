@@ -1,0 +1,53 @@
+<div class="step-col">
+    <div class="step-col-head">
+        <h3>Update Lesson Timing</h3>
+    </div>
+
+    <div class="step-col-body">
+        <div class="row">
+
+            <div class="col-sm-6">
+                <div class="create-sub-col event-date">
+                    <label>SELECTED DATE</label>
+                    <input type="date" [(ngModel)]="selectedDate" disabled />
+                </div>
+            </div>
+
+            <div class="col-sm-3">
+                <div class="create-sub-col from-time">
+                    <label>FROM TIME</label>
+                    <input type="time" [(ngModel)]="fromTime" />
+                </div>
+            </div>
+
+            <div class="col-sm-3">
+                <div class="create-sub-col to-time">
+                    <label>TO TIME</label>
+                    <input type="time" [(ngModel)]="toTime" />
+                </div>
+            </div>
+
+            <div class="col-sm-12">
+                <div class="mt-5" style="float: right;">
+                    <button id="calenderaCancelButton"
+                            type="reset"
+                            style="border: 1px solid; float: none; padding: 13px 20px;"
+                            class="close"
+                            data-dismiss="modal"
+                            aria-label="Close"
+                            (click)="closeDialog()">
+                        Cancel
+                    </button>
+
+                    <button type="submit"
+                            class="sub-next"
+                            data-dismiss="modal"
+                            (click)="submit()">
+                        Update
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

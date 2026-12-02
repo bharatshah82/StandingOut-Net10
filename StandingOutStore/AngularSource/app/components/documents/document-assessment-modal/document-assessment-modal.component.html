@@ -1,0 +1,67 @@
+﻿<!-- Bootstrap Modal -->
+<form [formGroup]="assessmentForm" (ngSubmit)="submit()">
+    <div class="modal fade show" tabindex="-1" style="display:block;">
+        <div class="modal-dialog modal-md">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fw-bold">Assessment Tag</h2>
+                    <span class="pop-close" data-dismiss="modal" aria-label="Close" (click)="closeModal()">✖</span>
+                </div>
+                <div class="modal-body">
+
+                    <!-- Document Title -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Document Title:</label>
+                        <input type="text" class="form-control" formControlName="documentTitle">
+                        <div class="text-danger" *ngIf="submitted && f.documentTitle.errors">
+                            Document Title is required
+                        </div>
+                    </div>
+
+                    <!-- Course Code -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Course Code:</label>
+                        <input type="text" class="form-control" formControlName="courseCode">
+                        <div class="text-danger" *ngIf="submitted && f.courseCode.errors">
+                            Course Code is required
+                        </div>
+                    </div>
+
+                    <!-- Module Leader -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Module Leader:</label>
+                        <input type="text" class="form-control" formControlName="moduleLeader" disabled="disabled" style="cursor: not-allowed;">
+                        <!--<div class="text-danger" *ngIf="submitted && f.moduleLeader.errors">
+                            Module Leader is required
+                        </div>-->
+                    </div>
+
+                    <!-- Dates -->
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label>Shared date:</label>
+                            <input type="date" class="form-control" formControlName="sharedDate" disabled="disabled" style="cursor: not-allowed;">
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label>Completion date:</label>
+                            <input type="date" class="form-control" formControlName="completionDate" [min]="assessmentForm.get('sharedDate')?.value">
+                            <div class="text-danger" *ngIf="submitted && f.completionDate.errors">
+                                Completion date is required
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 mb-3" style=" text-align: center; padding-top: 15px;">
+                            <button type="submit" class="sub-next">
+                                Submit
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+    </form>

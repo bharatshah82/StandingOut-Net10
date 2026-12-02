@@ -1,0 +1,29 @@
+.pop-close {
+    color: red;
+    font-size: 28px;
+    cursor: pointer;
+    margin-right: 0px;
+    margin-left: 30px;
+    font-weight: bolder;
+}
+
+.custom-modal {
+    /*top: -40px;*/
+    /*left: 0;*/
+    /*position: fixed;
+    width: 100vw;
+    height: 100vh;*/
+    /*background: rgba(0, 0, 0, 0.6);*/ /* dark overlay */
+    /*z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;*/
+}
+
+.modal-dialog {
+    max-width: 1051px;
+}
+
+.modal-content {
+    border-radius: 12px;
+}

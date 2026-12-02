@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2utoring – Student Classroom Guides</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f5f9; --card: #ffffff; --line: #e6e8ee;
+    --ink: #3b4455; --muted: #7a8394; --icon: #2b3445; --focus: #2E74B5;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); overflow-x: hidden; }
+  body { font-family: "Manrope", "Helvetica Neue", Arial, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 28px 18px 40px; }
+
+  h1 { margin: 0 0 6px; font-size: 30px; font-weight: 600; letter-spacing: -0.01em; text-align: center; }
+  .intro { margin: 0 0 22px; font-size: 15px; color: var(--muted); text-align: center; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 14px; }
+  .tabs { display: inline-flex; background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 3px; }
+  .tab { border: 0; background: none; font: inherit; font-size: 14px; font-weight: 600; color: var(--muted); padding: 8px 14px; border-radius: 3px; cursor: pointer; }
+  .tab[aria-selected="true"] { background: var(--ink); color: #fff; }
+  .search { position: relative; flex: 1 1 220px; max-width: 320px; }
+  .search input { width: 100%; font: inherit; font-size: 14px; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px 10px 36px; }
+  .search svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; stroke: var(--muted); fill: none; stroke-width: 1.8; }
+  .tab:focus-visible, .search input:focus-visible, .chip:focus-visible, .row:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 22px; }
+  .chip { border: 1px solid transparent; font: inherit; font-size: 12.5px; font-weight: 700; padding: 5px 11px; border-radius: 999px; cursor: pointer; background: var(--l-bg); color: var(--l-fg); }
+
+  .area-title { margin: 26px 0 12px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .area-title:first-child { margin-top: 0; }
+
+  .group { background: var(--card); border: 1px solid var(--line); border-radius: 4px; margin-bottom: 14px; scroll-margin-top: 12px; }
+  .group-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+  .label { font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--l-bg); color: var(--l-fg); }
+  .group-sub { font-size: 14px; color: var(--muted); }
+  .count { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--muted); }
+
+  .row { display: flex; align-items: center; gap: 14px; padding: 13px 18px; color: var(--ink); text-decoration: none; border-top: 1px solid var(--line); }
+  .group-head + .row { border-top: 0; }
+  .row:hover { background: #f8f9fb; }
+  .row > svg { flex: none; width: 24px; height: 24px; stroke: var(--icon); fill: none; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+  .row-text { min-width: 0; }
+  .row-title { display: block; font-size: 15px; font-weight: 600; }
+  .row-desc { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); }
+  .tag { flex: none; margin-left: auto; font-size: 11px; font-weight: 700; color: var(--muted); border: 1px solid var(--line); border-radius: 3px; padding: 2px 6px; }
+
+  .empty { display: none; padding: 30px; text-align: center; color: var(--muted); background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+
+  /* Label colours for each group type */
+  [data-g="essentials"] { --l-bg: #e8f0fb; --l-fg: #1f4e8c; }
+  [data-g="top"]        { --l-bg: #eceafb; --l-fg: #4b3a9c; }
+  [data-g="bottom"]     { --l-bg: #e6f5f3; --l-fg: #17665c; }
+  [data-g="command"]    { --l-bg: #fdefe3; --l-fg: #97490f; }
+  [data-g="whiteboard"] { --l-bg: #e9f5e8; --l-fg: #2f6a2b; }
+  [data-g="files"]      { --l-bg: #fbeaf0; --l-fg: #93284f; }
+  [data-g="overview"]   { --l-bg: #e8f0fb; --l-fg: #1f4e8c; }
+  [data-g="timetable"]  { --l-bg: #eceafb; --l-fg: #4b3a9c; }
+  [data-g="courses"]    { --l-bg: #fdefe3; --l-fg: #97490f; }
+  [data-g="students"]   { --l-bg: #e6f5f3; --l-fg: #17665c; }
+  [data-g="calendar"]   { --l-bg: #e9f5e8; --l-fg: #2f6a2b; }
+  [data-g="profile"]    { --l-bg: #fbeaf0; --l-fg: #93284f; }
+  [data-g="settings"]   { --l-bg: #eef0f3; --l-fg: #3b4455; }
+
+  @media (max-width: 520px) {
+    h1 { font-size: 24px; }
+    .row-desc { display: none; }
+    .count { display: none; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Student Classroom Guides</h1>
+  <p class="intro">Step-by-step help for using your online classroom. Click any title to view it.</p>
+
+  <div class="controls">
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input type="search" id="q" placeholder="Search guides" aria-label="Search guides">
+    </label>
+  </div>
+
+  <nav class="chips" id="chips" aria-label="Jump to group"></nav>
+  <div id="list"></div>
+  <div class="empty" id="empty">No guides match your search.</div>
+</main>
+
+<script>
+  // Put the guide files in a "guides" folder next to this page, or change this path.
+  const GUIDE_PATH = "guides/";
+  const DATA = [
+ {
+  "area": "Classroom",
+  "id": "essentials",
+  "label": "Getting Started",
+  "sub": "Get ready for your lessons",
+  "guides": [
+   {
+    "file": "Google_Chrome_Setup_Guide.docx",
+    "title": "Google Chrome Setup",
+    "desc": "Set up Google Chrome to display your Gmail account"
+   },
+   {
+    "file": "Starting_Leaving_Ending_Returning_Lesson_Guide.docx",
+    "title": "Starting, Leaving, Ending, or Returning to a Lesson",
+    "desc": "What to expect when you enter the classroom"
+   }
+  ]
+ },
+ {
+  "area": "Classroom",
+  "id": "top",
+  "label": "Screen Layout",
+  "sub": "Arrange what you see",
+  "guides": [
+   {
+    "file": "Pane_View_Guide_Student.docx",
+    "title": "Pane View",
+    "desc": "How to use the pane view tools"
+   }
+  ]
+ },
+ {
+  "area": "Classroom",
+  "id": "bottom",
+  "label": "Talk and Chat",
+  "sub": "Speak and message during lessons",
+  "guides": [
+   {
+    "file": "Webcam_and_Audio_Guide_Student.docx",
+    "title": "Webcam and Audio",
+    "desc": "Talk with small groups, the whole class, or individuals"
+   },
+   {
+    "file": "Messages_Sending_and_Receiving_Guide_Student.docx",
+    "title": "Messages: Sending and Receiving",
+    "desc": "How to send and receive chat messages"
+   }
+  ]
+ },
+ {
+  "area": "Classroom",
+  "id": "command",
+  "label": "Help and Safety",
+  "sub": "Get support when you need it",
+  "guides": [
+   {
+    "file": "Asking_for_Help_or_Raising_a_Safeguarding_Concern_Guide_Student.docx",
+    "title": "Asking for Help or Raising a Safeguarding Concern",
+    "desc": "How to ask your tutor for help or report a concern"
+   }
+  ]
+ },
+ {
+  "area": "Classroom",
+  "id": "whiteboard",
+  "label": "Whiteboard",
+  "sub": "Work and collaborate on the whiteboard",
+  "guides": [
+   {
+    "file": "Whiteboard_Screen_Controls_Guide_Student.docx",
+    "title": "Whiteboard Screen Controls",
+    "desc": "How to open, view, and create whiteboards"
+   },
+   {
+    "file": "Whiteboard_Tools_Guide_Student.docx",
+    "title": "Whiteboard Tools",
+    "desc": "How to use the whiteboard tools"
+   },
+   {
+    "file": "Whiteboard_Screen_Tools_Guide_Student.docx",
+    "title": "Whiteboard Screen Tools",
+    "desc": "Upload, save, import, export, duplicate, and resize"
+   }
+  ]
+ },
+ {
+  "area": "Classroom",
+  "id": "files",
+  "label": "Files and Browser",
+  "sub": "Documents, webpages, and videos",
+  "guides": [
+   {
+    "file": "Files_Guide_Student.docx",
+    "title": "Files",
+    "desc": "How to open files and documents in your classroom"
+   },
+   {
+    "file": "Browser_Guide_Student.docx",
+    "title": "Browser",
+    "desc": "View webpages and videos in your classroom"
+   }
+  ]
+ }
+];
+
+  const docIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg>';
+  const areaNames = { Classroom: "In the Classroom", Dashboard: "Dashboard" };
+  const list = document.getElementById("list"), chips = document.getElementById("chips");
+  const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  let area = "all";
+
+  function render() {
+    const q = document.getElementById("q").value.trim().toLowerCase();
+    let html = "", chipHtml = "", lastArea = "", total = 0;
+    DATA.forEach(g => {
+      
+      const guides = g.guides.filter(x => !q || (x.title + " " + x.desc + " " + g.label).toLowerCase().includes(q));
+      if (!guides.length) return;
+      total += guides.length;
+      
+      chipHtml += `<button class="chip" data-g="${g.id}" data-target="g-${g.id}">${esc(g.label)}</button>`;
+      html += `<section class="group" id="g-${g.id}" data-g="${g.id}" aria-label="${esc(g.label)}">
+        <div class="group-head"><span class="label">${esc(g.label)}</span><span class="group-sub">${esc(g.sub)}</span>
+        <span class="count">${guides.length} ${guides.length === 1 ? "guide" : "guides"}</span></div>
+        ${guides.map(x => `<a class="row" href="${GUIDE_PATH}${encodeURIComponent(x.file)}" target="_blank" rel="noopener" download>
+          ${docIcon}<span class="row-text"><span class="row-title">${esc(x.title)}</span><span class="row-desc">${esc(x.desc)}</span></span><span class="tag">DOCX</span></a>`).join("")}
+      </section>`;
+    });
+    list.innerHTML = html;
+    chips.innerHTML = chipHtml;
+    document.getElementById("empty").style.display = total ? "none" : "block";
+    postHeight();
+  }
+  document.getElementById("q").addEventListener("input", render);
+  chips.addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    document.getElementById(b.dataset.target).scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  // Tells the classroom page how tall the content is, so the iframe can resize to fit (optional).
+  function postHeight() {
+    try { parent.postMessage({ type: "2utoring-guides-height", height: document.documentElement.scrollHeight }, "*"); } catch (e) {}
+  }
+  window.addEventListener("resize", postHeight);
+  render();
+</script>
+</body>
+</html>

@@ -1,0 +1,827 @@
+﻿<div ng-controller="UserGuideController as ctrl" ng-init="init(pane.id, pane.toolBar)">
+    <style>
+        /* FAQ Document View */
+        .faq-document-view {
+            width: 100%;
+            min-height: 80vh;
+            background: #fff;
+        }
+
+        .faq-document-header {
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            border-bottom: 1px solid #ddd;
+            background: #fff;
+            min-height: 60px;
+        }
+
+        #faqDocumentTitle {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .faq-document-body {
+            width: 100%;
+            height: calc(85vh - 100px);
+        }
+
+            .faq-document-body iframe {
+                width: 100%;
+                height: 100%;
+                border: none;
+                display: block;
+            }
+
+
+        /* FAQ Page */
+        .tu-faq {
+            --tu-accent: #2E74B5;
+            --tu-heading: #1F3864;
+            --tu-text: #5b6472;
+            --tu-card: #f5f8fc;
+            --tu-line: #e3e9f1;
+            font-family: inherit;
+            padding: 20px;
+            text-align: center;
+        }
+
+            .tu-faq * {
+                box-sizing: border-box;
+            }
+
+        .tu-faq__eyebrow {
+            margin: 0 0 6px;
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--tu-accent);
+        }
+
+        .tu-faq__title {
+            margin: 0 0 14px;
+            font-size: 40px;
+            line-height: 1.15;
+            font-weight: 700;
+            color: var(--tu-heading);
+        }
+
+        .tu-faq__intro {
+            max-width: 620px;
+            margin: 0 auto 40px;
+            font-size: 17px;
+            line-height: 1.6;
+            color: var(--tu-text);
+        }
+
+        .tu-faq__grid {
+            display: grid;
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+            gap: 24px;
+            max-width: 1080px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .tu-faq__card {
+            background: white;
+            border: 1px solid var(--tu-line);
+            border-radius: 16px;
+            padding: 28px 26px;
+        }
+
+            .tu-faq__card h3 {
+                margin: 0 0 4px;
+                font-size: 21px;
+                font-weight: 600;
+                color: var(--tu-heading);
+            }
+
+            .tu-faq__card p {
+                margin: 0 0 18px;
+                font-size: 15px;
+                color: var(--tu-text);
+            }
+
+        .tu-faq__list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+            .tu-faq__list li {
+                border-top: 1px solid var(--tu-line);
+            }
+
+            .tu-faq__list a {
+                display: flex;
+                align-items: flex-start;
+                gap: 12px;
+                padding: 12px 0;
+                font-size: 15.5px;
+                line-height: 1.45;
+                font-weight: 500;
+                color: var(--tu-heading);
+                text-decoration: none;
+            }
+
+                .tu-faq__list a:hover,
+                .tu-faq__list a:focus-visible {
+                    color: var(--tu-accent);
+                }
+
+                .tu-faq__list a:focus-visible {
+                    outline: 2px solid var(--tu-accent);
+                    outline-offset: 2px;
+                    border-radius: 4px;
+                }
+
+        .tu-faq__pdf {
+            flex: none;
+            margin-top: 2px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .02em;
+            color: #fff;
+            background: var(--tu-accent);
+            border-radius: 4px;
+            padding: 2px 6px;
+        }
+
+        .tu-faq__help {
+            max-width: 1080px;
+            margin: 32px auto 0;
+            padding: 20px 24px;
+            border-radius: 16px;
+            background: var(--tu-heading);
+            color: #fff;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+            .tu-faq__help strong {
+                font-weight: 600;
+            }
+
+        @media (max-width: 900px) {
+            .tu-faq__grid {
+                grid-template-columns: 1fr;
+                max-width: 560px;
+            }
+
+            .tu-faq__title {
+                font-size: 32px;
+            }
+        }
+
+        .backbtn {
+            text-decoration: none;
+            color: black;
+            font-size: 20px;
+            font-weight: 600;
+        }
+    </style>
+
+    <div id="faqPageContent">
+
+
+        <section class="tu-faq" id="faqs">
+
+            <h2 class="tu-faq__title">Classroom User Guides</h2>
+            <p class="tu-faq__intro">Step-by-step help for the tools inside your classroom. Click any title to view it.</p>
+
+            <div class="tu-faq__grid">
+                <div class="tu-faq__card">
+                    <ul class="tu-faq__list" ng-show="isTutor">
+
+
+                        <li><a href="javascript:void(0);" onclick="openFaqDocument('Bottom Toolbar Messages Guide','https://docs.google.com/document/d/1U17uNAGENbvn2n5G9EKsfUpXJ5r687VxRFMyHGm-If4/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Bottom Toolbar Messages Guide</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqDocument('Bottom Toolbar Webcam and Audio Guide','https://docs.google.com/document/d/1U17uNAGENbvn2n5G9EKsfUpXJ5r687VxRFMyHGm-If4/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Bottom Toolbar Webcam and Audio Guide</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqDocument('Select an Application Browser Guide','https://docs.google.com/document/d/1ZbtSdis29gyA1SA7XihYy9-qKPPCAFUKymObP43bowk/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Select an Application Browser Guide</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqDocument('Select an Application File Live View and Collaborate Guide','https://docs.google.com/document/d/15QGUjipGyAMamCtYevyIPVa5PnJLwBowvViNR47hMP4/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Select an Application File Live View and Collaborate Guide</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqDocument('Select an Application File Guide','https://docs.google.com/document/d/1v9VSzytUxLRJM38nHFVva8kfAm4eYFiwoEpE-nFZMOA/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Select an Application File Guide</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqDocument('Top Toolbar Calculator Guide','https://docs.google.com/document/d/1tjAlcyUBNPUuiNSp_hw3mDTbJnhL0pmh_IPPXY13VuQ/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Top Toolbar Calculator Guide</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqDocument('Top Toolbar Classroom Timer Guide','https://docs.google.com/document/d/14u7_tVyKj5DfY9K7oIy1EiEsUOnf6Rva8pHkfAzPEeE/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Top Toolbar Classroom Timer Guide</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqDocument('Top Toolbar Pane Views Tools and Controls Guide','https://docs.google.com/document/d/1R0zrlCddR8wCTeRilZDwTkOwjCnBq9pqqy4AGXmGnj8/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Top Toolbar Pane Views Tools and Controls Guide</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqDocument('Top Toolbar Screenshot Guide','https://docs.google.com/document/d/1Hrc6ZsU1LbyMAzmWGb2rQD2ReiIFOhDD-T3Mhj90vKY/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Top Toolbar Screenshot Guide</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqDocument('Top Toolbar Starting Ending Leaving a Lesson Guide','https://docs.google.com/document/d/1pMk1UkoanEHy96nbLTFEvW1VRlp0ffoF7lS6put21uY/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Top Toolbar Starting Ending Leaving a Lesson Guide</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqDocument('Bottom Toolbar Tutor Command Creating Groups Guide','https://docs.google.com/document/d/1MLr2Yhu6ZuwSlFoQ1XKBEUB_BnGRXnIHsBN0yrCiCvQ/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Bottom Toolbar Tutor Command Creating Groups Guide</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqDocument('Bottom Toolbar Tutor Command Live View Collaborate Files Guide','https://docs.google.com/document/d/17e3mJ1TMw2UgMLz56IY_hq_oj4p9bO64cCifwatWRTg/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Bottom Toolbar Tutor Command Live View Collaborate Files Guide</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqDocument('Bottom Toolbar Tutor Command Live View Collaborate Whiteboards Guide','https://docs.google.com/document/d/1XM9Zb3WB3fYqJGgHow5-5Y5Cl29u-mXlOH0Lb-A6Ugg/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Bottom Toolbar Tutor Command Live View Collaborate Whiteboards Guide</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqDocument('Bottom Toolbar Tutor Command Responding Help Request Guide','https://docs.google.com/document/d/1UjfdvipslGgqkC24BQNvbOaHMoWevR5IEMs3qjOH-Q4/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span></a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqDocument('Select an Application Whiteboard Collaboration and Live View Guide','https://docs.google.com/document/d/1iveKxWIBhM5oV_JCiir3X7yJKLKX4-0eaTEFzW76-y0/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Bottom Toolbar Tutor Command Responding Help Request Guide</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqDocument('Select an Application Whiteboard Screen Controls Guide','https://docs.google.com/document/d/1Ti3c9TD9KOvETkcLpDhdufozr1bsLbmp12SJSDu3EoU/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Select an Application Whiteboard Screen Controls Guide</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqDocument('Select an Application Whiteboard Screen Tools Guide','https://docs.google.com/document/d/1Fsh6M9pMgy0kIwiMPtGLUWvx2iM1QANAGBlco5jGC_c/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Select an Application Whiteboard Screen Tools Guide</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqDocument('Select an Application Whiteboard Tools Guide','https://docs.google.com/document/d/1s6nCunidCQa0ntPPmCCscUfIwoivlkVe3IGNYVXTo9M/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Select an Application Whiteboard Tools Guide</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqDocument('Classroom Adding Lesson Resources Guide','https://docs.google.com/document/d/1RbObvpErECNKhNjCcbEVs36QfEsEJZCR-uSHaBUjSzU/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Classroom Adding Lesson Resources Guide</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqDocument('Classroom Adjusting Browser Zoom Level Guide','https://docs.google.com/document/d/1bN1xAV7cmUmDJqp6wn-hfQZ2vKAzOgvhlPllSjiBtK0/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Classroom Adjusting Browser Zoom Level Guide</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqDocument('Classroom Visual Classroom Guide','https://docs.google.com/document/d/1pnKMIIaJG7TQC6TrdyZ9C9wE4QT4yKg2aDMRvcRmk_A/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Classroom Visual Classroom Guide</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqDocument('Bottom Toolbar Tutor Command classroom controls Guide','https://docs.google.com/document/d/1u6ypQ9NEhScNyW62OwgfAH_b0iYDKEgjSvGXB2zvkUY/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Bottom Toolbar Tutor Command classroom controls Guide</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqDocument('Essentials: Bottom Toolbar controls Guide','https://docs.google.com/document/d/1KOEs1LePErj7ARYCgIZOUGpzB8Kp_xVtxUg0tg0SL3E/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Essentials: Bottom Toolbar controls Guide</a></li>
+
+                    </ul>
+                    <ul class="tu-faq__list" ng-show="!isTutor">
+                        <li><a href="javascript:void(0);" onclick="openFaqDocument('Asking for help, or raising a safeguarding concern','https://docs.google.com/document/d/1nLPeBncf-NpZne1BfUFij3BArmteHg1drzXUj4J8tzQ/preview')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Asking for help, or raising a safeguarding concern</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqDocument('Files Guide Student','https://docs.google.com/document/d/1y2eBF3QXO7JYAifvsrCl-ULOMo9sNJMnHU8jG6hlxLA/preview')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Files Guide Student</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqDocument('Google Chrome Setup Guide','https://docs.google.com/document/d/1qDOH4BNyUJnhAy1pYP3CYybKrl821LDRIVV_myt1WO4/preview')" rel="noopener"><span class="tu-faq__pdf">DOCX</span> Google Chrome Setup Guide</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqDocument('Messages Sending and Receiving Guide Student','https://docs.google.com/document/d/1neeukoUlEyMoaDyPxGA4Dyomj94PQdIpoxkKVgjBVpE/preview')" rel="noopener"><span class="tu-faq__pdf">DOCX</span> Messages Sending and Receiving Guide Student</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqDocument('Pane View Guide Student','https://docs.google.com/document/d/14p0wS1XB5VYuF3a7lNU3sCbXnlJ5M1ZxkVxdkYmFSYA/preview')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Pane View Guide Student</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqDocument('Starting Leaving Ending Returning Lesson Guide','https://docs.google.com/document/d/1Asu87s9JOPoLIsQ7QHofiXVemEu938AQpqdyXSrF8ho/preview')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Starting Leaving Ending Returning Lesson Guide</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqDocument('Web pages and Video viewing Guide Student','https://docs.google.com/document/d/1EyGKTiNjfnKYbc2gIs3yZB9VUqNHGuJifcUockme_HY/preview')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Web pages and Video viewing Guide Student</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqDocument('Webcam and Audio Guide Student','https://docs.google.com/document/d/1RoX1GYqzGMVuoMF7NL-lILSqUSKSmBWD1uAsd73DLNY/preview')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Webcam and Audio Guide Student</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqDocument('Whiteboard Screen Controls Guide Student','https://docs.google.com/document/d/1cWtt6mHerS3CqZqy1F6BRz5cN68zV1cocm_0dYjYuNA/preview')" rel="noopener"><span class="tu-faq__pdf">DOCX</span> Whiteboard Screen Controls Guide Student</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqDocument('Whiteboard Screen Tools Guide Student','https://docs.google.com/document/d/1TKPQHHPpCC08mItJUgX8j0ifiGTxFg4ajlAiZKuY2rQ/preview')" rel="noopener"><span class="tu-faq__pdf">DOCX</span> Whiteboard Screen Tools Guide Student</a></li>
+                        <li><a href="javascript:void(0);" onclick="openFaqDocument('Whiteboard Tools Guide Student','https://docs.google.com/document/d/1dTpxqchWsRm6LDwoc1U9QamTJg1e2Ow0ttMClN-wZOg/preview')" rel="noopener"><span class="tu-faq__pdf">DOCX</span> Whiteboard Tools Guide Student</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </section>
+    </div>
+
+    <div id="faqDocumentView" class="faq-document-view" style="display:none;">
+        <div class="faq-document-header">
+            <div class="toolbar-back">
+                <a onclick="closeFaqDocument()"><i class="fal fa-arrow-left"></i>Back</a>
+            </div>
+            <!--<a href="javascript:void(0);" class="backbtn" onclick="closeFaqDocument()">
+                <i class="fa fa-arrow-left" aria-hidden="true"></i> Back
+            </a>-->
+            <h3 id="faqDocumentTitle"></h3>
+        </div>
+
+        <div class="faq-document-body">
+            <iframe id="faqDocumentIframe" src="" frameborder="0" allowfullscreen> </iframe>
+        </div>
+    </div>
+
+    <script>
+        function openFaqDocument(title, src) {
+            const pageContent = document.getElementById('faqPageContent');
+            const documentView = document.getElementById('faqDocumentView');
+            const iframe = document.getElementById('faqDocumentIframe');
+            const documentTitle = document.getElementById('faqDocumentTitle');
+
+            documentTitle.textContent = title;
+            iframe.src = src;
+
+            pageContent.style.display = 'none';
+            documentView.style.display = 'block';
+
+            window.scrollTo(0, 0);
+        }
+
+        function closeFaqDocument() {
+            const pageContent = document.getElementById('faqPageContent');
+            const documentView = document.getElementById('faqDocumentView');
+            const iframe = document.getElementById('faqDocumentIframe');
+
+            iframe.src = '';
+
+            documentView.style.display = 'none';
+            pageContent.style.display = 'block';
+
+            window.scrollTo(0, 0);
+        }
+    </script>
+</div>
+
+<!--<div ng-controller="UserGuideController as ctrl" ng-init="init(pane.id, pane.toolBar)">
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>2utoring – Classroom User Guides</title>
+        <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+        <style>
+            :root {
+                --bg: #f4f5f9;
+                --card: #ffffff;
+                --line: #e6e8ee;
+                --ink: #3b4455;
+                --muted: #7a8394;
+                --icon: #2b3445;
+                --focus: #2E74B5;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            /*html, body {
+                margin: 0;
+                background: var(--bg);
+                overflow-x: hidden;
+            }
+
+            body {
+                font-family: "Manrope", "Helvetica Neue", Arial, sans-serif;
+                color: var(--ink);
+                -webkit-font-smoothing: antialiased;
+            }*/
+
+            .wrap {
+                max-width: 880px;
+                margin: 0 auto;
+                padding: 28px 18px 40px;
+            }
+
+            h1 {
+                margin: 0 0 6px;
+                font-size: 30px;
+                font-weight: 600;
+                letter-spacing: -0.01em;
+                text-align: center;
+            }
+
+            .intro {
+                margin: 0 0 22px;
+                font-size: 15px;
+                color: var(--muted);
+                text-align: center;
+            }
+
+            .controls {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+                justify-content: center;
+                margin-bottom: 14px;
+            }
+
+            .search {
+                position: relative;
+                flex: 1 1 220px;
+                max-width: 320px;
+            }
+
+                .search input {
+                    width: 100%;
+                    font: inherit;
+                    font-size: 14px;
+                    color: var(--ink);
+                    background: var(--card);
+                    border: 1px solid var(--line);
+                    border-radius: 4px;
+                    padding: 10px 12px 10px 36px;
+                }
+
+                .search svg {
+                    position: absolute;
+                    left: 24px;
+                    top: 53%;
+                    transform: translateY(-50%);
+                    width: 17px;
+                    height: 17px;
+                    stroke: var(--muted);
+                    fill: none;
+                    stroke-width: 1.8;
+                }
+
+                .search input:focus-visible, .chip:focus-visible, .row:focus-visible {
+                    outline: 2px solid var(--focus);
+                    outline-offset: 2px;
+                }
+
+            .chips {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+                justify-content: center;
+                margin-bottom: 22px;
+            }
+
+            .chip {
+                border: 1px solid transparent;
+                font: inherit;
+                font-size: 12.5px;
+                font-weight: 700;
+                padding: 5px 11px;
+                border-radius: 999px;
+                cursor: pointer;
+                background: var(--l-bg);
+                color: var(--l-fg);
+            }
+
+            .group {
+                background: var(--card);
+                border: 1px solid var(--line);
+                border-radius: 4px;
+                margin-bottom: 14px;
+                scroll-margin-top: 12px;
+            }
+
+            .group-head {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 10px;
+                padding: 14px 18px;
+                border-bottom: 1px solid var(--line);
+            }
+
+            .label {
+                font-size: 12.5px;
+                font-weight: 700;
+                padding: 4px 10px;
+                border-radius: 999px;
+                background: var(--l-bg);
+                color: var(--l-fg);
+            }
+
+            .group-sub {
+                font-size: 14px;
+                color: var(--muted);
+            }
+
+            .count {
+                margin-left: auto;
+                font-size: 12px;
+                font-weight: 600;
+                color: var(--muted);
+            }
+
+            .row {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                padding: 13px 18px;
+                color: var(--ink);
+                text-decoration: none;
+                border-top: 1px solid var(--line);
+            }
+
+            .group-head + .row {
+                border-top: 0;
+            }
+
+            .row:hover {
+                background: #f8f9fb;
+            }
+
+            .row > svg {
+                flex: none;
+                width: 24px;
+                height: 24px;
+                stroke: var(--icon);
+                fill: none;
+                stroke-width: 1.3;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+
+            .row-text {
+                min-width: 0;
+            }
+
+            .row-title {
+                display: block;
+                font-size: 15px;
+                font-weight: 600;
+            }
+
+            .row-desc {
+                display: block;
+                margin-top: 2px;
+                font-size: 13px;
+                color: var(--muted);
+            }
+
+            .tag {
+                flex: none;
+                margin-left: auto;
+                font-size: 11px;
+                font-weight: 700;
+                color: var(--muted);
+                border: 1px solid var(--line);
+                border-radius: 3px;
+                padding: 2px 6px;
+            }
+
+            .empty {
+                display: none;
+                padding: 30px;
+                text-align: center;
+                color: var(--muted);
+                background: var(--card);
+                border: 1px solid var(--line);
+                border-radius: 4px;
+            }
+
+            [data-g="essentials"] {
+                --l-bg: #e8f0fb;
+                --l-fg: #1f4e8c;
+            }
+
+            [data-g="top"] {
+                --l-bg: #eceafb;
+                --l-fg: #4b3a9c;
+            }
+
+            [data-g="bottom"] {
+                --l-bg: #e6f5f3;
+                --l-fg: #17665c;
+            }
+
+            [data-g="command"] {
+                --l-bg: #fdefe3;
+                --l-fg: #97490f;
+            }
+
+            [data-g="whiteboard"] {
+                --l-bg: #e9f5e8;
+                --l-fg: #2f6a2b;
+            }
+
+            [data-g="files"] {
+                --l-bg: #fbeaf0;
+                --l-fg: #93284f;
+            }
+
+            /* In-page document viewer */
+            .faq-document-view {
+                max-width: 1100px;
+                margin: 0 auto;
+                padding: 18px;
+            }
+
+            .faq-document-header {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                margin-bottom: 12px;
+            }
+
+                .faq-document-header h3 {
+                    margin: 0;
+                    font-size: 18px;
+                    font-weight: 600;
+                }
+
+            .backbtn {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                font-size: 14px;
+                font-weight: 700;
+                color: var(--ink);
+                text-decoration: none;
+                background: var(--card);
+                border: 1px solid var(--line);
+                border-radius: 4px;
+                padding: 8px 12px;
+                cursor: pointer;
+                flex: none;
+            }
+
+                .backbtn:hover {
+                    background: #f8f9fb;
+                }
+
+                .backbtn svg {
+                    width: 16px;
+                    height: 16px;
+                    stroke: currentColor;
+                    fill: none;
+                    stroke-width: 2;
+                    stroke-linecap: round;
+                    stroke-linejoin: round;
+                }
+
+                .backbtn:focus-visible {
+                    outline: 2px solid var(--focus);
+                    outline-offset: 2px;
+                }
+
+            .faq-document-body {
+                background: var(--card);
+                border: 1px solid var(--line);
+                border-radius: 4px;
+                overflow: hidden;
+            }
+
+                .faq-document-body iframe {
+                    display: block;
+                    width: 100%;
+                    height: calc(100vh - 110px);
+                    min-height: 480px;
+                    border: 0;
+                }
+
+            @media (max-width: 520px) {
+                h1 {
+                    font-size: 24px;
+                }
+
+                .row-desc, .count {
+                    display: none;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div id="faqPageContent">
+            <main class="wrap">
+                <h1>Classroom User Guides</h1>
+                <p class="intro">Step-by-step help for the tools inside your classroom. Click any title to view it.</p>
+
+                <div class="controls">
+                    <label class="search">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
+                        <input id="q" placeholder="Search guides" aria-label="Search guides">
+                    </label>
+                </div>
+
+                <nav class="chips" id="chips" aria-label="Jump to group"></nav>
+                <div id="list"></div>
+                <div class="empty" id="empty">No guides match your search.</div>
+            </main>
+        </div>
+
+        <div id="faqDocumentView" class="faq-document-view" style="display:none;">
+            <div class="faq-document-header">
+                <a href="javascript:void(0);" class="backbtn" onclick="closeFaqDocument()">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg> Back
+                </a>
+                <h3 id="faqDocumentTitle"></h3>
+            </div>
+            <div class="faq-document-body">
+                <iframe id="faqDocumentIframe" src="" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <script>
+            const D = id => "https://docs.google.com/document/d/" + id + "/preview";
+            const DT = id => D(id) + "?tab=t.0";
+
+            const TUTOR = [
+                {
+                    id: "essentials", label: "Essentials", sub: "Get to know the classroom", guides: [
+                        { url: DT("1pnKMIIaJG7TQC6TrdyZ9C9wE4QT4yKg2aDMRvcRmk_A"), title: "Visual Classroom Guide", desc: "A quick visual overview of classroom screen controls" },
+                        { url: DT("1KOEs1LePErj7ARYCgIZOUGpzB8Kp_xVtxUg0tg0SL3E"), title: "Bottom Toolbar Controls", desc: "Bottom menu tools and controls" },
+                        { url: DT("1bN1xAV7cmUmDJqp6wn-hfQZ2vKAzOgvhlPllSjiBtK0"), title: "Adjusting Your Browser's Zoom Level", desc: "Two methods for managing your browser's zoom level" }
+                    ]
+                },
+                {
+                    id: "top", label: "Top Toolbar", sub: "Lesson and screen tools", guides: [
+                        { url: DT("1pMk1UkoanEHy96nbLTFEvW1VRlp0ffoF7lS6put21uY"), title: "Starting, Ending, and Leaving a Lesson", desc: "Lesson setup" },
+                        { url: DT("1R0zrlCddR8wCTeRilZDwTkOwjCnBq9pqqy4AGXmGnj8"), title: "Pane Views, Tools, and Controls", desc: "Complete guide to all pane view tools and controls" },
+                        { url: DT("14u7_tVyKj5DfY9K7oIy1EiEsUOnf6Rva8pHkfAzPEeE"), title: "Classroom Timer", desc: "How the classroom timer works" },
+                        { url: DT("1tjAlcyUBNPUuiNSp_hw3mDTbJnhL0pmh_IPPXY13VuQ"), title: "Calculator", desc: "Opening and closing the calculator tool" },
+                        { url: DT("1Hrc6ZsU1LbyMAzmWGb2rQD2ReiIFOhDD-T3Mhj90vKY"), title: "Screenshot", desc: "How to capture an image of your screen" }
+                    ]
+                },
+                {
+                    id: "bottom", label: "Bottom Toolbar", sub: "Communicate with your class", guides: [
+                        // NOTE: this link is the same document as Messages in the original list – replace with the correct Webcam and Audio doc.
+                        { url: DT("1U17uNAGENbvn2n5G9EKsfUpXJ5r687VxRFMyHGm-If4"), title: "Webcam and Audio", desc: "Web conferencing tools and controls" },
+                        { url: DT("1U17uNAGENbvn2n5G9EKsfUpXJ5r687VxRFMyHGm-If4"), title: "Messages: Sending and Receiving", desc: "How to send and receive chat messages" }
+                    ]
+                },
+                {
+                    id: "command", label: "Tutor Command", sub: "Manage and support your students", guides: [
+                        { url: DT("1u6ypQ9NEhScNyW62OwgfAH_b0iYDKEgjSvGXB2zvkUY"), title: "Classroom Controls", desc: "Live view, communicate, collaborate, and manage permissions" },
+                        { url: DT("1MLr2Yhu6ZuwSlFoQ1XKBEUB_BnGRXnIHsBN0yrCiCvQ"), title: "Creating Groups", desc: "Create groups and add or remove students" },
+                        { url: DT("1UjfdvipslGgqkC24BQNvbOaHMoWevR5IEMs3qjOH-Q4"), title: "Responding to a Help Request", desc: "How to respond to a student's help request" },
+                        { url: DT("17e3mJ1TMw2UgMLz56IY_hq_oj4p9bO64cCifwatWRTg"), title: "Live View and Collaborate on Files", desc: "Live-view and collaborate on documents and files" },
+                        { url: DT("1XM9Zb3WB3fYqJGgHow5-5Y5Cl29u-mXlOH0Lb-A6Ugg"), title: "Live View and Collaborate on Whiteboards", desc: "Live-view and collaborate on any whiteboard" }
+                    ]
+                },
+                {
+                    id: "whiteboard", label: "Whiteboard", sub: "Teach and collaborate on the whiteboard", guides: [
+                        { url: DT("1Ti3c9TD9KOvETkcLpDhdufozr1bsLbmp12SJSDu3EoU"), title: "Whiteboard Screen Controls", desc: "Open, view, create, and collaborate on whiteboard screens" },
+                        { url: DT("1s6nCunidCQa0ntPPmCCscUfIwoivlkVe3IGNYVXTo9M"), title: "Whiteboard Tools", desc: "Tools to support learning activities" },
+                        { url: DT("1Fsh6M9pMgy0kIwiMPtGLUWvx2iM1QANAGBlco5jGC_c"), title: "Whiteboard Screen Tools", desc: "Import, save, export, share, and manage permissions" },
+                        { url: DT("1iveKxWIBhM5oV_JCiir3X7yJKLKX4-0eaTEFzW76-y0"), title: "Collaboration and Live View", desc: "Duplicate, share, collaborate on, and live-view whiteboards" }
+                    ]
+                },
+                {
+                    id: "files", label: "Files and Browser", sub: "Documents, webpages, and videos", guides: [
+                        { url: DT("1v9VSzytUxLRJM38nHFVva8kfAm4eYFiwoEpE-nFZMOA"), title: "File", desc: "Access, edit, view, and collaborate on documents" },
+                        { url: DT("15QGUjipGyAMamCtYevyIPVa5PnJLwBowvViNR47hMP4"), title: "File: Live View and Collaborate", desc: "Live-view and collaborate on documents" },
+                        { url: DT("1ZbtSdis29gyA1SA7XihYy9-qKPPCAFUKymObP43bowk"), title: "Browser", desc: "Add, edit, delete, and view webpages and videos" },
+                        { url: DT("1RbObvpErECNKhNjCcbEVs36QfEsEJZCR-uSHaBUjSzU"), title: "Adding Lesson Resources", desc: "How to add resources to your lessons" }
+                    ]
+                }
+            ];
+
+            const STUDENT = [
+                {
+                    id: "essentials", label: "Essentials", sub: "Getting started and getting help", guides: [
+                        { url: D("1Asu87s9JOPoLIsQ7QHofiXVemEu938AQpqdyXSrF8ho"), title: "Starting, Leaving, Ending, and Returning to a Lesson", desc: "Joining and leaving your lesson" },
+                        { url: D("1qDOH4BNyUJnhAy1pYP3CYybKrl821LDRIVV_myt1WO4"), title: "Google Chrome Setup", desc: "Set up your browser for the classroom" },
+                        { url: D("14p0wS1XB5VYuF3a7lNU3sCbXnlJ5M1ZxkVxdkYmFSYA"), title: "Pane Views", desc: "Change how your classroom screen is arranged" },
+                        { url: D("1nLPeBncf-NpZne1BfUFij3BArmteHg1drzXUj4J8tzQ"), title: "Asking for Help or Raising a Safeguarding Concern", desc: "How to get support when you need it" }
+                    ]
+                },
+                {
+                    id: "bottom", label: "Bottom Toolbar", sub: "Communicate with your class", guides: [
+                        { url: D("1RoX1GYqzGMVuoMF7NL-lILSqUSKSmBWD1uAsd73DLNY"), title: "Webcam and Audio", desc: "Web conferencing tools and controls" },
+                        { url: D("1neeukoUlEyMoaDyPxGA4Dyomj94PQdIpoxkKVgjBVpE"), title: "Messages: Sending and Receiving", desc: "How to send and receive chat messages" }
+                    ]
+                },
+                {
+                    id: "whiteboard", label: "Whiteboard", sub: "Learn and collaborate on the whiteboard", guides: [
+                        { url: D("1cWtt6mHerS3CqZqy1F6BRz5cN68zV1cocm_0dYjYuNA"), title: "Whiteboard Screen Controls", desc: "Open, view, and create whiteboard screens" },
+                        { url: D("1dTpxqchWsRm6LDwoc1U9QamTJg1e2Ow0ttMClN-wZOg"), title: "Whiteboard Tools", desc: "Tools to support learning activities" },
+                        { url: D("1TKPQHHPpCC08mItJUgX8j0ifiGTxFg4ajlAiZKuY2rQ"), title: "Whiteboard Screen Tools", desc: "Import, save, export, and share" }
+                    ]
+                },
+                {
+                    id: "files", label: "Files and Browser", sub: "Documents, webpages, and videos", guides: [
+                        { url: D("1y2eBF3QXO7JYAifvsrCl-ULOMo9sNJMnHU8jG6hlxLA"), title: "Files", desc: "Access and work with documents" },
+                        { url: D("1EyGKTiNjfnKYbc2gIs3yZB9VUqNHGuJifcUockme_HY"), title: "Web Pages and Video Viewing", desc: "View webpages and videos in your lesson" }
+                    ]
+                }
+            ];
+
+            const docIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg>';
+            const list = document.getElementById("list"), chips = document.getElementById("chips");
+            const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+            // Uses your existing isTutor variable: true = tutor guides, false = student guides.
+            // Works with true/false, "true"/"false" or "True"/"False".
+            const getRole = () => {
+                if (typeof isTutor === "undefined") return "tutor";
+                return String(isTutor).trim().toLowerCase() === "true" ? "tutor" : "student";
+            };
+
+            function render() {
+                const q = document.getElementById("q").value.trim().toLowerCase();
+                const DATA = getRole() === "tutor" ? TUTOR : STUDENT;
+                let html = "", chipHtml = "", total = 0;
+                DATA.forEach(g => {
+                    const guides = g.guides.filter(x => !q || (x.title + " " + x.desc + " " + g.label).toLowerCase().includes(q));
+                    if (!guides.length) return;
+                    total += guides.length;
+                    chipHtml += `<button class="chip" data-g="${g.id}" data-target="g-${g.id}">${esc(g.label)}</button>`;
+                    html += `<section class="group" id="g-${g.id}" data-g="${g.id}" aria-label="${esc(g.label)}">
+                <div class="group-head"><span class="label">${esc(g.label)}</span><span class="group-sub">${esc(g.sub)}</span>
+                <span class="count">${guides.length} ${guides.length === 1 ? "guide" : "guides"}</span></div>
+                ${guides.map(x => `<a class="row" href="javascript:void(0);" data-title="${esc(x.title)}" data-url="${esc(x.url)}">
+                  ${docIcon}<span class="row-text"><span class="row-title">${esc(x.title)}</span><span class="row-desc">${esc(x.desc)}</span></span><span class="tag">DOCX</span></a>`).join("")}
+              </section>`;
+                });
+                list.innerHTML = html;
+                chips.innerHTML = chipHtml;
+                document.getElementById("empty").style.display = total ? "none" : "block";
+                postHeight();
+            }
+
+            document.getElementById("q").addEventListener("input", render);
+            chips.addEventListener("click", e => {
+                const b = e.target.closest(".chip"); if (!b) return;
+                document.getElementById(b.dataset.target).scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+
+            list.addEventListener("click", e => {
+                const a = e.target.closest(".row"); if (!a) return;
+                openFaqDocument(a.dataset.title, a.dataset.url);
+            });
+
+            function openFaqDocument(title, src) {
+                const pageContent = document.getElementById('faqPageContent');
+                const documentView = document.getElementById('faqDocumentView');
+                const iframe = document.getElementById('faqDocumentIframe');
+                const documentTitle = document.getElementById('faqDocumentTitle');
+
+                documentTitle.textContent = title;
+                iframe.src = src;
+
+                pageContent.style.display = 'none';
+                documentView.style.display = 'block';
+
+                window.scrollTo(0, 0);
+                postHeight();
+            }
+
+            function closeFaqDocument() {
+                const pageContent = document.getElementById('faqPageContent');
+                const documentView = document.getElementById('faqDocumentView');
+                const iframe = document.getElementById('faqDocumentIframe');
+
+                iframe.src = '';
+
+                documentView.style.display = 'none';
+                pageContent.style.display = 'block';
+
+                window.scrollTo(0, 0);
+                postHeight();
+            }
+
+            function postHeight() {
+                try { parent.postMessage({ type: "2utoring-guides-height", height: document.documentElement.scrollHeight }, "*"); } catch (e) { }
+            }
+            window.addEventListener("resize", postHeight);
+            render();
+        </script>
+    </body>
+</html>
+
+
+
+</div>-->

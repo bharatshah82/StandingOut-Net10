@@ -1,0 +1,53 @@
+﻿<div class="popup-overlay">
+    <div id="group" name="group" class="Modal Modal--upload" ng-init>
+        <div class="Modal__Header">
+            <button type="button" class="Modal__Close" ng-click="cancel()"><i class="fal fa-times-circle"></i></button>
+            <h2>Import</h2>
+        </div>
+        <style>
+            .rbtnCl {
+                width: 20px;
+                height: 20px;
+                margin-right: 10px;
+            }
+            
+           
+        </style>
+        <div class="Modal__Content" >
+            <form name="form" style="text-align:center;">
+
+                <!--<a class="tooltip" style="cursor: pointer; width: 25px;" ng-click="getFileFrom(0)">
+                    <i style="font-size:60px;" class="fa fa-download"></i>
+                    <div class="top" style="margin-top: -28px; margin-left: -43px; width: 200px;">
+                        <p>Upload From PC</p>
+                        <i style="margin-left: 26px;"></i>
+                    </div>
+                </a>
+
+
+                <a class="tooltip" style="cursor:pointer; width:25px; margin-left:50px;" ng-click="getFileFrom(1)">
+                    <i style="font-size: 60px;" class="fab fa-google-drive"></i>
+                    <div class="top" style="margin-top: -27px; margin-left: -53px; width: 275px;">
+                        <p>Import Form Google Drive</p>
+                        <i style="margin-left: 38px;"></i>
+                    </div>
+                </a>-->
+
+
+                <div class="c-button-group">
+                    <button class="button button--success" ng-class="isGoogleLesson == true ? 'width--100' : 'width--75 margin-auto'" ng-click="getFileFrom(0)">Import From Computer</button>
+                    <button class="button button--success width--100" ng-show="isGoogleLesson == true" ng-click="getFileFrom(1)">Import From Google Drive</button>
+                </div>
+
+                <!--<input type="radio" id="rbtnLocal" class="rbtnCl" name="rbtnType" value="0" ng-click="getFileFrom(0)">Upload From Local Drive-->
+                <!--<input type="radio" id="rbtnLocal" class="rbtnCl" name="rbtnType" value="1" ng-click="getFileFrom(1)">Import Form Google Drive-->
+                <div id="dvLocal" style="display:none" class="upload-widget" ngf-multiple="true" ngf-allow-dir="false" ngf-drop="setFiles($files)" ngf-select="setFiles($files)" ngf-drag-over-class="dragover">
+                    <div class="upload-ui">
+                        <i class="fal fa-upload fa-3x"></i>
+                        <div class="upload-label">Drag &amp; drop or <u>select a file</u></div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

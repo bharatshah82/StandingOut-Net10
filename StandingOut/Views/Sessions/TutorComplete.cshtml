@@ -1,0 +1,119 @@
+﻿@model StandingOut.Data.DTO.ClassSessionComplete
+
+@{
+    ViewData["Title"] = ViewBag.SessionName + " has finished";
+}
+
+@section styles  {
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #F4F6FA;
+            min-height: 100vh;
+        }
+        .attendee-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px 20px;
+            max-height: 150px;
+            overflow-y: auto;
+            padding: 0;
+            margin: 0;
+        }
+
+            .attendee-list li {
+                margin: 0;
+            }
+        .attendee-scroll {
+            max-height: 275px;
+            overflow-y: auto;
+        }
+    </style>
+}
+
+
+<div class="grid-container grid-container--narrow">
+    <div class="grid-x margin-bottom-loose margin-top-extra-loose">
+        <div class="large-2 cell text-align-right display--flex flex--spaceBetween flex--alignCenter">
+        <a asp-controller="Home" asp-action="Index" class="button button--secondary button--hasIcon"><i class="fal fa-arrow-left"></i> Back</a>
+</div>
+        <div class="large-8 cell text-align-center">
+            <h1>@ViewData["Title"]</h1>
+        </div>
+        <div class="large-2"></div>
+    </div>
+    <div class="grid-x grid-margin-y">
+        <div class="large-12 cell">
+            <div class="card">
+                <h4 class="margin-bottom-base">@ViewBag.SessionAttendees.Count students attended</h4>
+                @*<ol class="attendee-list">
+                    @foreach (var sessionAttendee in ViewBag.SessionAttendees)
+                    {
+                        <li>@(sessionAttendee.FirstName + " " + sessionAttendee.LastName)</li>
+                    }
+                </ol>*@
+            <ol style="list-style: none;" class="@(ViewBag.SessionAttendees.Count >10 ? "attendee-scroll" : "")">
+                @foreach (var sessionAttendee in ViewBag.SessionAttendees)
+                {
+                    <li class="margin-bottom-extra-tight">
+                        @(sessionAttendee.FirstName + " " + sessionAttendee.LastName)
+                    </li>
+                }
+            </ol>
+                <hr class="margin-y-base" />
+                <form class="form margin-top" asp-antiforgery="true" asp-action="Complete" method="post" enctype="multipart/form-data">
+                    <div class="panel">
+                        <div class="form-row">
+                            <label for="file" class="display--block margin-bottom-base">Send a message to all course participants.</label>
+                            <textarea asp-for="EmailContents" rows="5" class="form-control"></textarea>
+                            <span asp-validation-for="EmailContents" class="text-danger"></span>
+                        </div>
+                        @*<div class="form-row">
+                    <div class="col-md-6">
+                        <label for="file" class="display--block margin-bottom-base button button--success" id="fileLabel">Choose a file</label>
+                        <input type="file" name="file" id="file" class="inputfile" />
+                        <span asp-validation-for="File" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <button type="submit" class="button button--primary" value="Send">Send Message</button>
+                    </div>
+                </div>*@
+                        <div class="form-row" style="display: flex; gap: 25px; justify-content: space-between; margin-top: 20px; ">
+                            <div class="form-col">
+                                <label for="file" class="button button--success" id="fileLabel" style="display: block; max-width: 250px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                    Choose a file
+                                </label>
+                                <input type="file" name="file" id="file" class="inputfile" />
+                                <span asp-validation-for="File" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-col">
+                                <button type="submit" class="button button--primary">
+                                    Send Message
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section scripts{
+    <script type="text/javascript">
+
+
+    $('.inputfile').change(function() {
+        let fileName = $('.inputfile').val().split( '\\' ).pop();
+        $('#fileLabel').html('File: ' + fileName);
+    });
+    </script>
+}

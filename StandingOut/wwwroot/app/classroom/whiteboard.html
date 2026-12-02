@@ -1,0 +1,392 @@
+﻿<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-MML-AM_SVG"></script>
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Config({ TeX: { extensions: ["color.js"] }});
+</script>
+
+<div id="whiteboard-controls" ng-controller="WhiteboardController as ctrl" ng-init="init(pane.id, pane.toolBar)" ng-cloak class="Whiteboard__Container">
+    <div class="io-tab-container">
+        <ul class="io-tabs tabs--visible" id="whiteboard-tabs" >
+            <li style='margin-left: 1px;' class="artboardTab" data-tab="qtnpanel{{$index}}" ng-if="whiteboardTab != null" ng-repeat="whiteboardTab in whiteboardTabs track by $index" id="qtntab-title-{{$index}}" ng-click="setTabActive($index)" ng-class="{'active' : $first}">
+                <span ng-if="whiteboardTab != null && whiteboardTab.name != 'PDF'" style='width:100%; text-align:center;'>
+                    <input style="width:70%" ng-if="whiteboardTab.userId == userId" ng-disabled="tabIndex != $index" type="text" id="{{'whiteTabName_'+ $index}}" ng-model="whiteboardTab.name" class="Input__typeFileName" ng-change="nameChanged($index)" ng-model-options="{ updateOn: 'blur'}" />
+                    <span ng-if="whiteboardTab.userId != userId" class="text-align-center tabName">
+                        {{whiteBoardTabName($index)}}
+                    </span>
+                    <i class="far fa-eye" style="margin-left:8px;" ng-show="whiteboardTab.tutorCollaborating" title="The tutor is now viewing this artboard"></i>
+                </span>
+                <span ng-if="whiteboardTab != null && whiteboardTab.name == 'PDF'" style='width: 100%; text-align: center; margin-bottom: 6px;'>
+                    <!--<input ng-if="whiteboardTab.userId == userId" ng-disabled="tabIndex != $index" type="text" id="{{'whiteTabName_'+ $index}}" ng-model="whiteboardTab.name" class="Input__typeFileName" ng-change="nameChanged($index)" ng-model-options="{ updateOn: 'blur'}" />-->
+                    <span style="font-size:25px;" id="prevPdf" ng-click="previousPdfPage($index)" ng-show="allowPDFNavigation"> < </span>
+                    <span style="width:100%; text-align:center;">
+                        <b>{{ whiteboardTabs[$index].pageNo + 1 }} - {{ whiteboardTab.name }}</b>
+                        <!--{{!isLiveMode}}{{allowPDFNavigation}}-->
+                    </span>
+                    <span style="font-size:25px;" id="nextPdf" ng-click="nextPdfPage($index)" ng-show="allowPDFNavigation"> > </span>
+                    &nbsp;&nbsp;&nbsp;&nbsp;
+                    <i style="font-size:22px;" class="far fa-file-pdf tooltip">
+                        <div class="right" style="width:auto;height:35px;" ng-if="whiteboardTab != null && whiteboardTab.name == 'PDF'">
+                            <p style="line-height:16px; font-family:Manrope, Helvetica Neue, Helvetica, Arial, sans-serif;">{{ whiteboardTabs[$index].fileName }}</p>
+                            <i></i>
+                        </div>
+                    </i>
+                    <!--<span ng-if="whiteboardTab.userId != userId" class="text-align-center tabName">{{whiteBoardTabName($index)}}</span>-->
+                    <i class="far fa-eye" style="margin-left:8px;" ng-show="whiteboardTab.tutorCollaborating" title="The tutor is now viewing this artboard"></i>
+                </span>
+
+            </li>
+            <!--<li class="margin-left-auto | li--widthFixed" ng-click="import(tabIndex,'pdf')"><i class="fal fa-file-pdf margin-right-extra-tight"></i>PDF</li>-->
+            <li  class="margin-left-auto | li--widthFixed" ng-click="addWhiteBoardTab('new')"><i class="fal fa-plus-square margin-right-extra-tight"></i>New</li>
+            <li ng-if="!isLiveMode && !isInLiveMode" class="li--widthFixed" ng-click="openWhiteBoardTab()"><i class="fal fa-folder-open margin-right-extra-tight"></i>Open</li>
+            <li class="li--widthFixed" style="margin-right:15px;" ng-if="isTutor" ng-click="collaborateWhiteBoardTab()"><i class="fab fa-slideshare margin-right-extra-tight"></i>Collaborate</li>
+        </ul>
+        
+        <div class="io-tab-content content infoquestion-tab-content" ng-if="whiteboardTab != null" ng-class="($first ? 'active ' : '') + (toolBar ? 'tabs--visible' : 'tabs--hidden')" ng-repeat="whiteboardTab in whiteboardTabs track by $index" id="qtnpanel{{$index}}" ng-keydown="alterText($event, $index)">
+            <div class="Whiteboard" ng-class="(toolBar ? 'Whiteboard--visible' : 'Whiteboard--hidden') + ' ' + (whiteboardTab.toolsBarOpen ? 'Whiteboard__ToolBar--active' : '')">
+                <div class="Whiteboard__TopBar">
+                    <div class="Whiteboard__Icons">
+                        <button class="tip File__Button File__Button--showTools" ng-click="showToolPanelDropdown($index)"><i class="far fa-chevron-down"></i><span style="width:200px;"><a href="#">Open Tools Panel</a></span></button>
+                        <button class="tooltip File__Button" ng-click="loadIntoWhiteBoard($index)" ng-disabled="(isLiveMode && whiteboardTab.sessionGroupId!=null)" ng-if="!isLiveMode && !isInLiveMode">
+                            <i class="far fa-arrow-square-down"></i>
+                            <div class="right" style="width:315px;height:35px;">
+                                <p style="line-height:16px;">Import Whiteboard Screenshot</p>
+                                <i></i>
+                            </div>
+                        </button>
+                        <button class="tooltip File__Button" ng-click="save($index)" ng-disabled="(isLiveMode && whiteboardTab.sessionGroupId!=null)" ng-if="!isLiveMode && !isInLiveMode">
+                            <i class="far fa-save"></i>
+                            <div class="right" style="width:295px; height:35px;">
+                                <p style="line-height:16px;">Save Whiteboard Screenshot</p>
+                                <i></i>
+                            </div>
+                        </button>
+                        <button class="tooltip File__Button" ng-click="clear($index)" ng-disabled="(isLiveMode && whiteboardTab.sessionGroupId!=null)"  ng-class="liveViewDesableTool">
+                            <i class="far fa-trash"></i>
+                            <div class="right" style="width:200px;height:35px;">
+                                <p style="line-height:16px;">Clear Whiteboard</p>
+                                <i></i>
+                            </div>
+                        </button>
+                        <button class="tooltip File__Button" ng-click="import($index,'img',classSession.requiresGoogleAccount)" ng-disabled="(isLiveMode && whiteboardTab.sessionGroupId!=null)">
+                            <i class="far fa-image"></i>
+                            <div class="right" style="width:205px; height: 35px;">
+                                <p style="line-height:16px;">Import Image & Pdf</p>
+                                <i></i>
+                            </div>
+                        </button>
+                        <!--<button class="tooltip File__Button" ng-click="openRootFolder()" ng-show="classSession != undefined && classSession.requiresGoogleAccount == true"><i class="fab fa-google"></i>
+                      <div class="right" style="width:280px; height:35px;">
+                        <p style="line-height:16px;">Import Image From My Files</p>
+                        <i></i>
+                      </div>
+                    </button>-->
+                        <button class="tooltip File__Button" ng-click="export($index)" ng-disabled="(isLiveMode && whiteboardTab.sessionGroupId!=null)" ng-if="!isLiveMode && !isInLiveMode">
+                            <i class="far fa-file-export"></i>
+                            <div class="right" style="width:155px; height:35px;">
+                                <p style="line-height:16px;">Export Image</p>
+                                <i></i>
+                            </div>
+                        </button>
+                        <button class="tooltip File__Button" ng-click="duplicate($index)" ng-disabled="(isLiveMode && whiteboardTab.sessionGroupId!=null)" ng-if="!isInLiveMode">
+                            <i class="far fa-copy"></i>
+                            <div class="right" style="width:235px; height:35px;">
+                                <p style="line-height:16px;">Duplicate Whiteboard</p>
+                                <i></i>
+                            </div>
+                        </button>
+
+                        <button class="File__Button tooltip" ng-click="undo($index)" ng-disabled="whiteboardTab.undoHolder.length == 0 && !whiteboardTab.selectionOn && !whiteboardTab.holdOn">
+                            <i class="far fa-undo"></i>&nbsp;
+                            <div class="right" style="height:35px;">
+                                <p style="line-height:16px;">Undo</p>
+                                <i></i>
+                            </div>
+                        </button>
+                        <button class="File__Button tooltip" ng-click="redo($index)" ng-disabled="whiteboardTab.undoStore.length == 0">
+                            <i class="far fa-redo"></i>
+                            <div class="right" style="height:35px;">
+                                <p style="line-height:16px;">Redo</p>
+                                <i></i>
+                            </div>
+                        </button>
+
+                        <div class="border-left border-right padding-right-none" ng-if="!isLiveMode && !isInLiveMode">
+                            <div class="Tool__Name">Size</div>
+                            <input ng-model="whiteboardTab.sizeX" class="padding-x-extra-tight" type="number" maxlength="4" ng-keyup="checkEnterResize($event, $index)" ng-change="numbersOnlyX($index)" ng-disabled="(isLiveMode && whiteboardTab.sessionGroupId!=null)" />
+                            <span class="margin-x-tight">x</span>
+                            <input ng-model="whiteboardTab.sizeY" class="padding-x-extra-tight" type="number" ng-keyup="checkEnterResize($event, $index)" ng-change="numbersOnlyY($index)" ng-disabled="(isLiveMode && whiteboardTab.sessionGroupId!=null)" />
+                            <button class="File__Button tooltip" ng-click="alterSize($index)" ng-disabled="(isLiveMode && whiteboardTab.sessionGroupId!=null)">
+                                <i class="far fa-crop"></i>
+                                <div class="right" style="width:110px;height:35px;">
+                                    <p style="line-height:16px;">Resize</p>
+                                    <i></i>
+                                </div>
+                            </button>
+                        </div>
+
+                        <button class="File__Button tooltip" ng-class="{ 'blink': shareBlink}" id="shareTab" ng-show="isTutor" ng-click="whiteboardShareModal($index)">
+                            <i class="far fa-share-alt"></i>
+                            <div class="right" style="width:200px; height:35px;">
+                                <p style="line-height:16px;">Share Whiteboard</p>
+                                <i></i>
+                            </div>
+                        </button>
+
+
+
+
+
+                        <button class="File__Button tooltip" ng-disabled="!isTutor || sessionEnded" ng-click="lockBoard($index)"  ng-class="liveViewDesableTool">
+                            <i class="far" ng-class="(sessionEnded && whiteboardTab.userId == null) || whiteboardTab.locked || whiteboardTab.writeDisabled ? 'fa-lock' : 'fa-lock-open'"></i>
+                            <div class="right" style="width:230px; height:35px;" ng-if="!isTutor">
+                                <p style="line-height:16px;">{{sessionEnded && whiteboardTab.userId == null ? 'Locked' : (isTutor ? ((whiteboardTab.locked ? 'Unlock' : 'Lock') + ' whiteboard') : ('Whiteboard ' + (whiteboardTab.locked || whiteboardTab.writeDisabled ? 'Locked' : 'Unlocked')))}}</p>
+                                <i></i>
+                            </div>
+                            <div class="right" style="width:215px; height:35px;" ng-if="isTutor">
+                                <p style="line-height:16px;">{{sessionEnded && whiteboardTab.userId == null ? 'Locked' : (isTutor ? ((whiteboardTab.locked ? 'Unlock' : 'Lock') + ' whiteboard') : ('Whiteboard ' + (whiteboardTab.locked || whiteboardTab.writeDisabled ? 'Locked' : 'Unlocked')))}}</p>
+                                <i></i>
+                            </div>
+                        </button>
+                        <button class="File__Button tooltip" ng-show="whiteboardTab.userId != null || (isTutor && whiteboardTab.sessionGroupId != null)" ng-click="closeTab($index)" ng-disabled="(isLiveMode && whiteboardTab.sessionGroupId!=null)"  ng-class="liveViewDesableTool">
+                            <i class="far fa-times"></i>
+                            <div class="right" style="width:245px;height:35px;">
+                                <p style="line-height:16px;">Close Whiteboard Tab</p>
+                                <i></i>
+                            </div>
+                        </button>
+                        <input type="button" name="btn1" value="Save Image" id="saveImgz" ng-class="{ 'blink': saveBtnBlink}" ng-show="whiteboardTab.imageEditor" style="border: none;text-align: center;background-color: rgb(32, 201, 151);border-radius: 5px;color: rgb(255, 255, 255);font-size: 17px;padding: 4px;width: 100px;cursor: pointer;" alt="Save Image">
+                        <!--<input type="button" name="btn1" value="Save Image" id="saveImgz" class="fa-fw fa-2x fa-beat-fade" ng-show="whiteboardTab.imageEditor" style="--fa-animation-duration: 2s; border: none; text-align: center; background-color: rgb(32, 201, 151); border-radius: 5px; color: rgb(255, 255, 255); font-size: 17px; padding: 4px; width: 100px; cursor: pointer;" alt="Save Image">-->
+                        <!--<input type="button" name="btn1" value="Save Image" id="saveImgz" class="fa-fw fa-2x fa-beat" ng-show="whiteboardTab.imageEditor" style="--fa-animation-duration: 2s; border: none; text-align: center; background-color: rgb(32, 201, 151); border-radius: 5px; color: rgb(255, 255, 255); font-size: 17px; padding: 4px; width: 100px; cursor: pointer;" alt="Save Image">-->
+                    </div>
+                </div>
+
+                <div class="Whiteboard__Tools" ng-class="whiteboardTab.toolsBarOpen ? 'Whiteboard__Tools--active' : '' ">
+                    <button class="Tool__Button tooltip" id="drawTool_{{$index}}" ng-click="changeToolType($index, 'draw')" ng-class="(whiteboardTab.tooltype == 'draw') ? 'active' : '' ">
+                        <img src="/images/whiteboard-tool-icons/icon_pencil.svg" alt="Pencil" />
+                        <div class="right">
+                            <p>Draw</p>
+                            <i></i>
+                        </div>
+                    </button>
+                    <button class="Tool__Button tooltip" id="eraserTool_{{$index}}" ng-click="changeToolType($index, 'erase')" ng-class="(whiteboardTab.tooltype == 'erase') ? 'active' : '' ">
+                        <img src="/images/whiteboard-tool-icons/icon_eraser.svg" alt="Eraser" />
+                        <div class="right" style="width:100px;">
+                            <p>Eraser</p>
+                            <i></i>
+                        </div>
+                    </button>
+                    <button class="Tool__Button tooltip" ng-if="false" id="fillTool_{{$index}}" ng-click="changeToolType($index, 'fill')" ng-class="(whiteboardTab.tooltype == 'fill') ? 'active' : '' ">
+                        <img src="/images/whiteboard-tool-icons/icon_fill.svg" alt="Fill" />
+                        <div class="right" style="width:100px;">
+                            <p>Fill</p>
+                            <i></i>
+                        </div>
+                    </button>
+                    <div class="Tool__Group">
+                        <button class="Tool__Button tooltip" id="shapeTool_{{$index}}" ng-class="whiteboardTab.shapeSelect ? 'active' : '' " ng-click="openToolPanel($index)">
+                            <img ng-src="/images/whiteboard-tool-icons/icon_{{whiteboardTab.shapeSelectIcon}}.svg" alt="{{whiteboardTab.shapeSelectIcon}}" />
+                            <div class="right" style="width:100px;">
+                                <p>Shapes</p>
+                                <i></i>
+                            </div>
+                        </button>
+                        <div class="Tool__Panel Tool__Panel--shapes hidden" ng-class="whiteboardTab.shapeSelect ? 'show' : 'hidden' ">
+                            <button class="Tool__Button" id="shapeLineTool_{{$index}}" title="Line" ng-click="changeToolTypeShape($index, 'line')" ng-class="(whiteboardTab.tooltype == 'line') ? 'active' : '' "><img src="/images/whiteboard-tool-icons/icon_line.svg" alt="Line" /></button>
+                            <button class="Tool__Button" id="shapeRectangleTool_{{$index}}" title="Rectangle" ng-click="changeToolTypeShape($index, 'rectangle')" ng-class="(whiteboardTab.tooltype == 'rectangle') ? 'active' : '' "><img src="/images/whiteboard-tool-icons/icon_rectangle.svg" alt="Rectangle" /></button>
+                            <button class="Tool__Button" id="shapeCircleTool_{{$index}}" title="Circle" ng-click="changeToolTypeShape($index, 'circle')" ng-class="(whiteboardTab.tooltype == 'circle') ? 'active' : '' "><img src="/images/whiteboard-tool-icons/icon_circle.svg" alt="Circle" /></button>
+                            <button class="Tool__Button" id="shapeEllipseTool_{{$index}}" title="Ellipse" ng-click="changeToolTypeShape($index, 'ellipse')" ng-class="(whiteboardTab.tooltype == 'ellipse') ? 'active' : '' "><img src="/images/whiteboard-tool-icons/icon_ellipse.svg" alt="Ellipse" /></button>
+                            <button class="Tool__Button" id="shapeTriangleTool_{{$index}}" title="Triangle" ng-click="changeToolTypeShape($index, 'triangle')" ng-class="(whiteboardTab.tooltype == 'triangle') ? 'active' : '' "><img src="/images/whiteboard-tool-icons/icon_triangle.svg" alt="Triangle" /></button>
+                            <button class="Tool__Button" id="shapeRTriangleTool_{{$index}}" title="Right Angle Triangle" ng-click="changeToolTypeShape($index, 'triangleR')" ng-class="(whiteboardTab.tooltype == 'triangleR') ? 'active' : '' "><img src="/images/whiteboard-tool-icons/icon_triangleR.svg" alt="Right Angle Triangle" /></button>
+                            <button class="Tool__Button" id="shapePentagonTool_{{$index}}" title="Pentagon" ng-click="changeToolTypeShape($index, 'pentagon')" ng-class="(whiteboardTab.tooltype == 'pentagon') ? 'active' : '' "><img src="/images/whiteboard-tool-icons/icon_pentagon.svg" alt="Pentagon" /></button>
+                            <button class="Tool__Button" id="shapeHexagonTool_{{$index}}" title="Hexagon" ng-click="changeToolTypeShape($index, 'hexagon')" ng-class="(whiteboardTab.tooltype == 'hexagon') ? 'active' : '' "><img src="/images/whiteboard-tool-icons/icon_hexagon.svg" alt="Hexagon" /></button>
+                            <button class="Tool__Button" id="shapeOctagonTool_{{$index}}" title="Octagon" ng-click="changeToolTypeShape($index, 'octagon')" ng-class="(whiteboardTab.tooltype == 'octagon') ? 'active' : '' "><img src="/images/whiteboard-tool-icons/icon_octagon.svg" alt="Octagon" /></button>
+                            <button class="Tool__Button" id="shapeRhombusTool_{{$index}}" title="Rhombus" ng-click="changeToolTypeShape($index, 'rhombus')" ng-class="(whiteboardTab.tooltype == 'rhombus') ? 'active' : '' "><img src="/images/whiteboard-tool-icons/icon_rhombus.svg" alt="Rombus" /></button>
+                            <button class="Tool__Button" id="shapeCuboidTool_{{$index}}" title="Cuboid" ng-click="changeToolTypeShape($index, 'cuboid')" ng-class="(whiteboardTab.tooltype == 'cuboid') ? 'active' : '' "><img src="/images/whiteboard-tool-icons/icon_cuboid.svg" alt="Cuboid" /></button>
+                        </div>
+                    </div>
+                    <button class="Tool__Button tooltip" id="textTool_{{$index}}" ng-click="changeToolType($index, 'text')" ng-class="(whiteboardTab.tooltype == 'text') ? 'active' : '' ">
+                        <img src="/images/whiteboard-tool-icons/icon_text.svg" alt="Text" />
+                        <div class="right" style="width:85px;">
+                            <p>Text</p>
+                            <i></i>
+                        </div>
+                    </button>
+                    <button class="Tool__Button tooltip" id="selectionTool_{{$index}}" ng-click="changeToolType($index, 'selection')" ng-class="(whiteboardTab.tooltype == 'selection') ? 'active' : '' ">
+                        <img src="/images/whiteboard-tool-icons/icon_select.svg" alt="Select" />
+                        <div class="right" style="width:110px;">
+                            <p>Selection</p>
+                            <i></i>
+                        </div>
+                    </button>
+                    <button class="Tool__Button tooltip" id="equationTool_{{$index}}" ng-click="changeToolType($index, 'equation')" ng-class="(whiteboardTab.tooltype == 'equation') ? 'active' : '' ">
+                        <img src="/images/whiteboard-tool-icons/icon_eqa.svg" alt="Equation" />
+                        <div class="right" style="width:110px;">
+                            <p>Equation</p>
+                            <i></i>
+                        </div>
+                    </button>
+
+                    <!--For Dropdown-->
+                    <div class="Tool__Group">
+                        <button class="Tool__Button tooltip" ng-click="toggleBgChanger()">
+                            <i class="far fa-align-justify"></i>
+                            <div class="right" style="width:255px; height:35px;">
+                                <p style="line-height:16px;">Whiteboard Background</p>
+                                <i></i>
+                            </div>
+                        </button>
+                        <div class="Tool__Panel Tool__Panel--shapes dropdown-content" style="display:none">
+
+                            <span id="white-paper" ng-click="changeBG($index,'white-paper')">White paper</span>
+                            <span id="doted-paper" ng-click="changeBG($index,'doted-paper')">Dot Paper</span>
+                            <span id="lined-paper" ng-click="changeBG($index,'lined-paper')">Lined Paper</span>
+                            <span id="grid-paper" ng-click="changeBG($index,'grid-paper')">Grid Paper</span>
+                            <span id="graph-paper" ng-click="changeBG($index,'graph-paper')">Graph Paper</span>
+                        </div>
+                    </div>
+                    <!--<button class="tooltip Tool__Button" ng-click="toggleBgChanger()">
+                    <i class="far fa-align-justify"></i>
+                    <div class="right" style="width:255px; height:35px;">
+                        <p style="line-height:16px;">Whiteboard Background</p>
+                        <i></i>
+                    </div>
+                </button>
+                <span>
+                    <ul class="dropdown-content">
+                        <li ng-click="changeBG($index, 'white-paper')">White paper</li>
+                        <li ng-click="changeBG($index, 'doted-paper')">Dot Paper</li>
+                        <li ng-click="changeBG($index, 'lined-paper')">Lined Paper</li>
+                        <li ng-click="changeBG($index, 'grid-paper' )">Grid Paper</li>
+                        <li ng-click="changeBG($index, 'graph-paper')">Graph Paper</li>
+                    </ul>
+                </span>-->
+
+
+
+                    <div class="Tool__Color tooltip">
+                        <input type='text' id="fillColourInput_{{$index}}" title="Fill Colour" ng-model="whiteboardTab.fillColor" class="fill-colour-picker" />
+                        <div class="right" style="width:130px;">
+                            <p>Fill Colour</p>
+                            <i></i>
+                        </div>
+                    </div>
+
+                    <div class="Tool__Color tooltip Tool__Color--border">
+                        <input type='text' id="fillColourBorder_{{$index}}" ng-model="whiteboardTab.color" class="colour-picker" />
+                        <div class="right" style="width:230px;">
+                            <p>Pencil/Outline Colour</p>
+                            <i></i>
+                        </div>
+                    </div>
+                    <div class="Tool__Group tooltip">
+                        <button class="Tool__Button" ng-class="whiteboardTab.zoomSelected ? 'active' : '' " ng-click="openZoomPanel($index)">
+                            <img src="/images/whiteboard-tool-icons/icon_zoom.svg" alt="Text" />
+                            <div class="bottom" style="width:145px; margin-left:60px;">
+                                <p>Zoom Level</p>
+                                <i style="margin-left:-70px;"></i>
+                            </div>
+                        </button>
+                        <div class="Tool__Panel Tool__Panel--zoom hidden" ng-class="whiteboardTab.zoomSelected ? 'show' : 'hidden' ">
+                            <input ng-model="whiteboardTab.zoomIndex" type="range" min="0" max="6" value="3" />
+                        </div>
+                    </div>
+
+                    <div class="Tool__Group" ng-class="whiteboardTab.imageEditor ? 'show' : 'hidden'">
+                        <button class="Tool__Button tooltip" ng-click="openImageEditor($index)">
+                            <i class="far fa-user-edit"></i>
+                            <div class="bottom" style="width:145px; margin-left:60px;">
+                                <p>Edit Image</p>
+                                <i style="margin-left:-70px;"></i>
+                            </div>
+                        </button>
+                        <div class="Tool__Panel Tool__Panel--shapes hidden" ng-class="whiteboardTab.imageEditor ? 'show' : 'hidden'" style="z-index:999; min-width:70px !important; width:50% !important; ">
+                            <!--<button class="Tool__Button" title="Rotate Image Left" ng-click="rotateImageLeft($index)"><i class="far fa-undo"></i></button>
+                        <button class="Tool__Button" title="Rotate Image Right" ng-click="rotateUploadedImage($index)"><i class="far fa-redo"></i></button>-->
+                            <button class="Tool__Button tooltip" id="zoomInWiz" ng-click="zoomInWiz($index)">
+                                <i class="far fa-plus"></i>
+                                <div class="bottom" style="width:145px; margin-left:60px;">
+                                    <p>Zoom In</p>
+                                    <i style="margin-left:-70px;"></i>
+                                </div>
+                            </button>
+                            <button class="Tool__Button tooltip" id="zoomOutWiz" ng-click="zoomOutWiz($index)">
+                                <i class="far fa-minus"></i>
+                                <div class="bottom" style="width:145px; margin-left:60px;">
+                                    <p>Zoom Out</p>
+                                    <i style="margin-left:-70px;"></i>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="Whiteboard__Canvas" id="canvasContainer_{{$index}}">
+                    <canvas oncontextmenu="return false;" ng-style="{'zoom': $parent.zoomSet[whiteboardTab.zoomIndex]};" id="canvas_{{$index}}" ondragstart="return false;"
+                            ng-mousedown="handleMouseDown($event, $index)" ng-mouseup="handleMouseUp($event, $index)" ng-mousemove="mouseMove($event, $index)" ng-mouseleave="mouseLeave($event, $index)"
+                            ng-touchstart="handleMouseDown($event, $index, true)" ng-touchmove="mouseMove($event, $index, true)" ng-touchend="handleMouseUp($event, $index, true)"></canvas>
+                    <canvas oncontextmenu="return false;" ng-style="{'zoom': $parent.zoomSet[whiteboardTab.zoomIndex]}" id="canvas_intermediate_{{$index}}"></canvas>
+                    <canvas oncontextmenu="return false;" ng-style="{'zoom': $parent.zoomSet[whiteboardTab.zoomIndex]}" id="canvas_temp_{{$index}}"></canvas>
+                </div>
+                <div class="Whiteboard__BottomBar">
+                    <div class="Whiteboard__Properties">
+                        <div>
+                            <div class="Tool__Name">{{whiteboardTab.toolSelected}}</div>
+                            <input ng-model="whiteboardTab.width" type="range" min="3" max="100" value="3">
+                            <div class="margin-left-tight" style="width: 30px; text-align: center">{{whiteboardTab.width}}</div>
+                        </div>
+                        <div>
+                            <div class="Tool__Name">Font</div>
+                            <select class="Font__Options" ng-model="whiteboardTab.font" ng-style="{'font-family': whiteboardTab.font}">
+                                <option value="arial">Arial</option>
+                                <option value="arial black">Arial Black</option>
+                                <option value="comic sans ms">Comic Sans</option>
+                                <option value="courier">Courier</option>
+                                <option value="garamond">Garamond</option>
+                                <option value="georgia">Georgia</option>
+                                <option value="helvetica">Helvetica</option>
+                                <option value="impact">Impact</option>
+                                <option value="times new roman">Times New Roman</option>
+                                <option value="trebuchet ms">Trebuchet</option>
+                                <option value="verdana">Verdana</option>
+                            </select>
+                            <select class="Font__Size" ng-model="whiteboardTab.fontSize">
+                                <option value="10">10</option>
+                                <option value="11">11</option>
+                                <option value="12">12</option>
+                                <option value="14">14</option>
+                                <option value="16">16</option>
+                                <option value="18">18</option>
+                                <option value="20">20</option>
+                                <option value="24">24</option>
+                                <option value="28">28</option>
+                                <option value="32">32</option>
+                                <option value="40">40</option>
+                                <option value="48">48</option>
+                            </select>
+                            <input type="text" ng-model="whiteboardTab.text" class="hiddenInput" id="{{'whiteboardText' + whiteboardTab.sessionWhiteBoardId}}" ng-change="alterText($event, $index)" />
+                            <input type="text" ng-model="whiteboardTab.equation" class="hiddenInput" id="{{'whiteboardEquation' + whiteboardTab.sessionWhiteBoardId}}" ng-change="alterEquation($event, $index)" />
+                            <div class="Tool__Color tooltip Tool__Color--text">
+                                <input type='text' title="Text Colour" ng-model="whiteboardTab.textColor" class="font-colour-picker" />
+                                <div class="right" style="width:150px;">
+                                    <p>Text Colour</p>
+                                    <i></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="font-weight:bold">
+                            <span ng-if="whiteboardTab.parentGroupName">{{whiteboardTab.parentGroupName}}:</span>
+                            <span ng-if="whiteboardTab.fileName">{{whiteboardTab.fileName}}({{whiteboardTab.totalPages+1}})<span ng-repeat="usr in whiteboardTab.sharedWith">-{{usr}}</span></span>
+                            <span ng-if="whiteboardTab.name && whiteboardTab.name!='PDF'">
+                                {{whiteboardTab.name}}<span ng-repeat="usr in whiteboardTab.sharedWith">-{{usr}}</span>
+                            </span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div id="mathjax-container-{{$index}}" style="position:absolute; left:-100000px;">
+                ${}$
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,49 @@
+<mjml>
+  <mj-head>
+    <mj-font name="Manrope" href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap" />
+  </mj-head>
+  <mj-body background-color="#F4F6FA">
+    <mj-section background-color="#F4F6FA" background-repeat="repeat" padding-bottom="0px" padding-top="30px" padding="30px 0" text-align="center">
+    </mj-section>
+    <mj-section background-color="#ffffff" background-repeat="repeat" padding-bottom="0px" padding-top="30px" padding="30px 0" text-align="center" border-top="1px solid #eaeaea" border-left="1px solid #eaeaea" border-right="1px solid #eaeaea">
+      <mj-column>
+        <mj-image align="center" padding="10px 25px" src="https://www.2utoring.com/images/2utoring-logo.png" target="_blank" width="70%"></mj-image>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#ffffff" background-repeat="repeat" background-size="auto" padding-bottom="0px" padding-top="20px" padding="20px 0" text-align="center" border-left="1px solid #eaeaea" border-right="1px solid #eaeaea">
+    </mj-section>
+    <mj-section background-color="#ff9900" background-repeat="repeat" background-size="auto" padding-bottom="0px" padding-top="3px" padding="3px 0" text-align="center" border-left="1px solid #eaeaea" border-right="1px solid #eaeaea">
+    </mj-section>
+    <mj-section background-color="#ffffff" background-repeat="repeat" background-size="auto" padding-bottom="0px" padding-top="10px" padding="10px 0" text-align="center" border-left="1px solid #eaeaea" border-right="1px solid #eaeaea" border-bottom="1px solid #eaeaea">
+      <mj-column>
+        <mj-text align="left" color="#55575d" font-family="Manrope, sans-serif" font-size="14px" line-height="21px" padding-bottom="10px" padding-top="10px" padding="10px 25px">
+          <p style="color:#ff9900; font-size:24px; font-family: Manrope, sans-serif; font-weight: 600; line-height:32px; margin-bottom: 21px">Hi {{tutorFullName}}</p>
+          <p style="color:#485465; font-size:14px; font-family: Manrope, sans-serif; font-weight: 500; line-height:21px;">{{studentFullName}} has signed up to your lesson:</p>
+          <p style="color:#485465; font-size:14px; font-family: Manrope, sans-serif; font-weight: 500; line-height:21px;"><span style="font-weight: 700">Lesson:</span> {{lessonName}}</p>
+          <p style="color:#485465; font-size:14px; font-family: Manrope, sans-serif; font-weight: 500; line-height:21px;"><span style="font-weight: 700">Date &amp; Time:</span> {{lessonStartDate}}</p>
+          <p style="color:#485465; font-size:14px; font-family: Manrope, sans-serif; font-weight: 500; line-height:21px;"><span style="font-weight: 700">Price:</span> {{lessonPrice}}</p>
+          <p style="color:#485465; font-size:14px; font-family: Manrope, sans-serif; font-weight: 500; line-height:21px;">To view the register for this lesson, click below:</p>
+          <a href="{{siteUrl}}/Tutor/ClassSessions/ClassRegister/{id}" style="color:#006FBB; font-size:14px; font-family: Manrope, sans-serif; font-weight: 600; line-height:56px;">View class register</a>
+          <p style="color:#485465; font-size:14px; font-family: Manrope, sans-serif; font-weight: 600; line-height:21px;">Best wishes<br />2utoring Team</p>
+        </mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#F4F6FA" background-repeat="repeat" background-size="auto" padding-bottom="0px" padding-top="20px" padding="20px 0" text-align="center">
+      <mj-column>
+        <mj-social font-size="15px" icon-size="21px" mode="horizontal">
+          <mj-social-element name="facebook" href="https://www.facebook.com/2utoring/?ref=py_c"></mj-social-element>
+          <mj-social-element name="twitter" href="https://twitter.com/2uToring"></mj-social-element>
+          <mj-social-element name="instagram" href="https://www.instagram.com/2utoring/?hl=en"></mj-social-element>
+          <mj-social-element name="linkedin" href="https://www.linkedin.com/company/2utoring/"></mj-social-element>
+        </mj-social>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#F4F6FA" background-repeat="repeat" background-size="auto" padding-bottom="0px" padding-top="0px" padding="0 0" text-align="center">
+      <mj-column>
+        <mj-text align="center" color="#aaa" font-family="Manrope, sans-serif" font-size="30px" line-height="22px">
+          <p style="color:#aaa; font-size:12px; font-family: Manrope, sans-serif; font-weight: 500">&copy; 2021 2utoring - Online Learning</p>
+        </mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

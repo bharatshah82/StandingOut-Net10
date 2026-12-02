@@ -1,0 +1,9 @@
+﻿sc.exe create StandingOut.Service binpath= "C:\Services\2utoring.com\StandingOut.Service.exe" start= auto DisplayName= "Standing Out Service"
+
+This service for test server
+sc.exe delete StandingOut.Service.Test
+sc.exe create StandingOut.Service.Test binpath= "C:\Services\Test\StandingOut.Service.exe" start= auto DisplayName= "Standing Out Service(Test)"
+
+This service for live server
+sc.exe delete StandingOut.Service.Live
+sc.exe create StandingOut.Service.Live binpath= "C:\Services\Live\StandingOut.Service.exe" start= auto DisplayName= "Standing Out Service(Live)"

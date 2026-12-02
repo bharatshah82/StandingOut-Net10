@@ -1,0 +1,539 @@
+﻿@model StandingOut.Data.DTO.EducationalPartnership
+
+@{
+    ViewData["Title"] = "Get In Touch | 2utoring.com | Help & Support";
+}
+
+@section meta{
+    <meta content="We’re here to answer your questions, form new collaborations, develop new featuresand ultimately create the best education platform for you." name="description">
+    <meta content="Get In Touch | 2utoring.com | Help &amp; Support" property="og:title">
+    <meta content="We’re here to answer your questions, form new collaborations, develop new featuresand ultimately create the best education platform for you." property="og:description">
+    <meta content="Get In Touch | 2utoring.com | Help &amp; Support" property="twitter:title">
+    <meta content="We’re here to answer your questions, form new collaborations, develop new featuresand ultimately create the best education platform for you." property="twitter:description">
+    <meta property="og:type" content="website">
+    <meta content="summary_large_image" name="twitter:card">
+}
+
+@section scripts{
+
+
+}
+<style>
+    .inputbox {
+        width: 100%;
+        height: 60px;
+    }
+
+    .custom-select {
+        width: 100%;
+        padding: 10px 40px 10px 12px; /* right padding for arrow */
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 20 20'%3E%3Cpath fill='%23666' d='M5 7l5 5 5-5z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 20px center; /* Change 15px to move arrow */
+        background-size: 20px;
+    }
+
+        .custom-select:focus {
+            border-color: #3898EC;
+            outline: 0;
+        }
+    /* ---------- Education Hero ---------- */
+
+    ._2u_education-hero {
+        padding: 80px 20px;
+        /*background: #f8fafc;*/
+    }
+
+    ._2u_container {
+        max-width: 1200px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    ._2u_heading {
+        font-size: 42px;
+        font-weight: 700;
+        color: #1f2937;
+        margin-bottom: 12px;
+    }
+
+    ._2u_subheading {
+        font-size: 26px;
+        font-weight: 500;
+        color: #4b5563;
+        margin-bottom: 30px;
+    }
+
+    ._2u_intro {
+        max-width: 850px;
+        margin: 0 auto 50px;
+        font-size: 18px;
+        line-height: 1.8;
+        color: #555;
+    }
+
+    ._2u_provider-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 20px;
+    }
+
+    ._2u_provider-card {
+        background: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        font-size: 17px;
+        font-weight: 600;
+        color: #1f2937;
+        border: 1px solid #e5e7eb;
+        transition: all .3s ease;
+    }
+
+        ._2u_provider-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(0,0,0,.08);
+        }
+
+    /* ---------- Information Sections ---------- */
+
+    ._2u_info-section1 {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 70px 20px;
+    }
+
+    ._2u_content-block {
+        margin-bottom: 80px;
+        text-align: center;
+    }
+
+        ._2u_content-block h2 {
+            font-size: 38px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #1f2937;
+        }
+
+        ._2u_content-block h3 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: #4b5563;
+        }
+
+        ._2u_content-block p {
+            max-width: 900px;
+            margin: 0 auto 18px;
+            font-size: 18px;
+            line-height: 1.8;
+            color: #555;
+        }
+
+    ._2u_feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+    }
+
+    ._2u_card {
+        background: #fff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 8px 25px rgba(0,0,0,.08);
+        text-align: left;
+    }
+
+        ._2u_card h4 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #222;
+        }
+
+        ._2u_card p {
+            font-size: 16px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        ._2u_card ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        ._2u_card li {
+            margin-bottom: 10px;
+            line-height: 1.7;
+        }
+
+    
+
+    ._2u_cta {
+        background: #f8fafc;
+        padding: 60px;
+        border-radius: 16px;
+    }
+
+    /* ---------- Responsive ---------- */
+
+    @@media (max-width: 767px) {
+
+        ._2u_education-hero {
+            padding: 60px 20px;
+        }
+
+        ._2u_heading {
+            font-size: 32px;
+        }
+
+        ._2u_subheading {
+            font-size: 22px;
+        }
+
+        ._2u_intro,
+        ._2u_content-block p {
+            font-size: 16px;
+        }
+
+        ._2u_content-block h2 {
+            font-size: 30px;
+        }
+
+        ._2u_content-block h3 {
+            font-size: 22px;
+        }
+
+        ._2u_provider-grid,
+        ._2u_feature-grid {
+            grid-template-columns: 1fr;
+        }
+
+        ._2u_list {
+            columns: 1;
+        }
+
+        ._2u_cta {
+            padding: 35px 25px;
+        }
+    }
+    ._2u_delivery-section {
+        margin-top: 50px;
+        text-align: center;
+    }
+
+        ._2u_delivery-section h3 {
+            margin-bottom: 30px;
+            font-size: 28px;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+    ._2u_delivery-list {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px 40px;
+        margin: 0 auto;
+        padding: 0;
+        list-style-position: inside;
+        text-align: left;
+    }
+
+        ._2u_delivery-list li {
+            font-size: 17px;
+            line-height: 1.6;
+            color: #374151;
+        }
+
+    @@media (max-width: 991px) {
+        ._2u_delivery-list {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @@media (max-width: 767px) {
+        ._2u_delivery-list {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+<div>
+    <div class="_2u_intro-section">
+        <div class="_2u_inner-wrapper-1">
+            <h2 class="_2u_heading-2">Solutions for Schools, Colleges & Universities</h2>
+            <h1 class="_2u_heading">Education Partnerships</h1>
+            <img src="/images/Asset-11_1.svg" loading="lazy" alt="" class="_2u_image-header-graphic">
+            <p class="_2u_sub-header-p-home" style="margin-top: 30px;">
+                Deliver Professional Online Learning Across Your Organisation. Whether you're a school, college, university, alternative provision or independent training provider, 2utoring helps you deliver secure, structured online teaching through one professional platform.<br />
+                Our digital classroom and education management tools support live teaching, intervention programmes, remote learning, staff collaboration and student engagement.
+            </p>
+        </div>
+    </div>
+    <div class="_2u_divider"><img src="/images/Asset-5_2.svg" loading="lazy" alt="" class="_2u_divider-home-2 _2u_get-in-touch"></div>
+    <div class="_2u_hero-section-green" id="contact-form">
+        <div class="_2u_inner-wrapper-2 _2u_contact">
+            <h2 class="_2u_subheading">Speak with Our Education Team</h2>
+            <div class="w-form" >
+                <form id="wf-form-Send-us-a-message" name="wf-form-Send-us-a-message" data-name="Send us a message" method="post" asp-antiforgery="true" asp-route="EducationalPartnerships" class="w-clearfix">
+                    <div class="_2u_features-columns _2u_classroom w-row" style="margin-top: 0px;">
+                        <div class="_2u_top-three-columns _2u_bottom-spacing w-col w-col-4"> <input type="text" asp-for="Name" class="_2u_text-field w-input inputbox" maxlength="256" data-name="Name" placeholder="Name" id="Name" required=""></div>
+                        <div class="_2u_top-three-columns _2u_bottom-spacing w-col w-col-4"> <input type="text" asp-for="LastName" class="_2u_text-field _2u_left w-input inputbox" maxlength="256" data-name="LastName" id="LastName" placeholder="Last Name"></div>
+                        <div class="_2u_top-three-columns _2u_bottom-spacing w-col w-col-4">  <input type="tel" asp-for="PhoneNo" class="_2u_text-field w-input inputbox" maxlength="10" data-name="Phone Number" placeholder="Phone Number" id="Phone-Number"></div>
+                    </div>
+                    <div class="_2u_features-columns _2u_classroom w-row" style="margin-top: 0px;">
+                        <div class="_2u_top-three-columns _2u_bottom-spacing w-col w-col-4"> <input type="email" asp-for="Email" class="_2u_text-field w-input inputbox" maxlength="256" data-name="Email Address" placeholder="Email Address" id="Email-Address" required=""></div>
+                        <div class="_2u_top-three-columns _2u_bottom-spacing w-col w-col-4">
+                            <select asp-for="OrganisationType" name="OrganisationType" id="OrganisationType" class="_2u_text-field inputbox custom-select" required="">
+                                <option value="">Select Organisation Type</option>
+                                <option value="Primary School">Primary School</option>
+                                <option value="Secondary School">Secondary School</option>
+                                <option value="Academy Trust">Academy Trust</option>
+                                <option value="Independent School">Independent School</option>
+                                <option value="College">College</option>
+                                <option value="University">University</option>
+                                <option value="Alternative Provision">Alternative Provision</option>
+                                <option value="Training Provider">Training Provider</option>
+                                <option value="Tuition Organisation">Tuition Organisation</option>
+                                <option value="Local Authority">Local Authority</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="_2u_top-three-columns _2u_bottom-spacing w-col w-col-4">
+                            <select asp-for="InterestType" name="InterestType" id="InterestType" class="_2u_text-field inputbox custom-select" required="">
+                                <option value="">Select Interest</option>
+                                <option value="Online Teaching Platform">Online Teaching Platform</option>
+                                <option value="Digital Classrooms">Digital Classrooms</option>
+                                <option value="One-to-One Tuition">One-to-One Tuition</option>
+                                <option value="Group Teaching">Group Teaching</option>
+                                <option value="Intervention Programmes">Intervention Programmes</option>
+                                <option value="Alternative Provision">Alternative Provision</option>
+                                <option value="University Teaching">University Teaching</option>
+                                <option value="Staff Training">Staff Training</option>
+                                <option value="Multi-site Delivery">Multi-site Delivery</option>
+                                <option value="Partnership Opportunities">Partnership Opportunities</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="_2u_features-columns _2u_classroom w-row" style="margin-top: 0px;">
+                        <div class="_2u_top-three-columns _2u_bottom-spacing w-col w-col-12"> <textarea name="Message" asp-for="Message" maxlength="5000" id="Message" placeholder="Message" data-name="Message" class="_2u_text-field _2u_area w-input"></textarea></div>
+
+                    </div>
+
+                    <input type="submit" value="Send message" data-wait="Please wait..." class="_2u_submit-button w-button">
+                    <label class="w-checkbox _2u_checkbox-field">
+                        <input asp-for="Consent" type="checkbox" id="Consent" name="Consent" checked data-name="Consent" class="w-checkbox-input _2u_checkbox">
+                        <span class="_2u_checkbox-label w-form-label">From time to time, 2utoring would like to send you information we think you’d be interested in. If you do not want to receive these, please untick the box.</span>
+                    </label>
+                </form>
+                <div class="w-form-done">
+                    <div>Thank you! Your submission has been received!</div>
+                </div>
+                <div class="w-form-fail">
+                    <div>Oops! Something went wrong while submitting the form.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="_2u_divider"><img src="/images/Asset-6.svg" loading="lazy" alt="" class="_2u_divider-home-2 _2u_bottom"></div>
+
+</div>
+
+@*---------------------------------------------------------------------------------------*@
+
+<section class="_2u_education-hero">
+
+    <div class="_2u_container">
+
+        <h1 class="_2u_heading">
+            Who We Work With
+        </h1>
+
+        <h2 class="_2u_subheading">
+            Supporting Every Type of Education Provider
+        </h2>
+
+        <p class="_2u_intro">
+            2utoring has been designed to support organisations of all sizes. Whether you're
+            delivering intervention programmes, remote education, blended learning or
+            one-to-one support, our platform provides the tools to teach, manage and
+            monitor learning from one central system.
+        </p>
+
+        <div class="_2u_provider-grid">
+
+            <div class="_2u_provider-card">Primary Schools</div>
+            <div class="_2u_provider-card">Secondary Schools</div>
+            <div class="_2u_provider-card">Multi-Academy Trusts</div>
+            <div class="_2u_provider-card">Independent Schools</div>
+            <div class="_2u_provider-card">Sixth Form Colleges</div>
+            <div class="_2u_provider-card">Further Education Colleges</div>
+            <div class="_2u_provider-card">Universities</div>
+            <div class="_2u_provider-card">Alternative Provision Providers</div>
+            <div class="_2u_provider-card">SEND Providers</div>
+            <div class="_2u_provider-card">Tuition Partners</div>
+            <div class="_2u_provider-card">Adult Learning Providers</div>
+            <div class="_2u_provider-card">Training Organisations</div>
+            <div class="_2u_provider-card">Local Authorities</div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="_2u_info-section1">
+
+    <div class="_2u_content-block">
+        <h2>How 2utoring Can Help</h2>
+        <h3>A Complete Online Teaching Platform</h3>
+
+        <p>
+            Unlike standard video conferencing software, 2utoring has been built specifically
+            for education.
+        </p>
+
+        <div class="_2u_feature-grid">
+
+            <div class="_2u_card">
+                <h4>Professional Digital Classrooms</h4>
+                <p>Deliver engaging live lessons using an interactive classroom designed for teaching rather than meetings.</p>
+            </div>
+
+            <div class="_2u_card">
+                <h4>Student & Staff Management</h4>
+                <p>Manage teachers, tutors, learners and teaching groups from one secure platform.</p>
+            </div>
+
+            <div class="_2u_card">
+                <h4>Course & Programme Management</h4>
+                <p>Create structured learning programmes, intervention courses and online teaching resources.</p>
+            </div>
+
+            <div class="_2u_card">
+                <h4>Secure Online Learning</h4>
+                <p>Provide a controlled environment that supports safeguarding, attendance monitoring and professional teaching practices.</p>
+            </div>
+
+        </div>
+        <div class="_2u_delivery-section">
+            <h3>Flexible Delivery</h3>
+
+            <ul class="_2u_delivery-list">
+                <li>One-to-one tuition</li>
+                <li>Small group teaching</li>
+                <li>Intervention programmes</li>
+                <li>Remote learning</li>
+                <li>Hybrid learning</li>
+                <li>Staff training</li>
+                <li>University tutorials</li>
+                <li>Outreach provision</li>
+            </ul>
+        </div>
+      
+    </div>
+
+
+    <div class="_2u_content-block">
+
+        <h2>Typical Use Cases</h2>
+        <h3>How Education Providers Use 2utoring</h3>
+
+        <div class="_2u_feature-grid">
+
+            <div class="_2u_card">
+                <h4>Schools</h4>
+                <ul>
+                    <li>Catch-up programmes</li>
+                    <li>Pupil Premium intervention</li>
+                    <li>SEND support</li>
+                    <li>GCSE revision</li>
+                    <li>Remote learning</li>
+                    <li>Alternative provision</li>
+                </ul>
+            </div>
+
+            <div class="_2u_card">
+                <h4>Colleges</h4>
+                <ul>
+                    <li>Online tutorials</li>
+                    <li>Functional Skills delivery</li>
+                    <li>Adult education</li>
+                    <li>Apprenticeship support</li>
+                    <li>Student mentoring</li>
+                </ul>
+            </div>
+
+            <div class="_2u_card">
+                <h4>Universities</h4>
+                <ul>
+                    <li>Online seminars</li>
+                    <li>Tutorials</li>
+                    <li>Academic support</li>
+                    <li>International student teaching</li>
+                    <li>Research supervision</li>
+                    <li>Outreach programmes</li>
+                </ul>
+            </div>
+
+            <div class="_2u_card">
+                <h4>Alternative Provision</h4>
+                <ul>
+                    <li>One-to-one education</li>
+                    <li>Reintegration programmes</li>
+                    <li>Flexible learning</li>
+                    <li>Home education support</li>
+                </ul>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="_2u_content-block">
+
+        <h2>Why Choose 2utoring?</h2>
+
+        <h3>Built Specifically for Education</h3>
+
+        <p>
+            Most online teaching relies on video meeting software designed for business communication.
+        </p>
+
+        <p>
+            2utoring has been built specifically for teaching and learning.
+        </p>
+
+        <p>
+            Our platform combines interactive classrooms with education management tools to create
+            a professional online learning environment for both educators and students.
+        </p>
+
+    </div>
+
+
+    <div class="_2u_content-block _2u_cta">
+
+        <h2>Let's Discuss Your Requirements</h2>
+
+        <p>
+            Every organisation delivers education differently.
+        </p>
+
+        <p>
+            Whether you need a platform for online teaching, intervention programmes,
+            outreach provision or institution-wide delivery, we'd be happy to discuss your requirements.
+        </p>
+
+        <p>
+            Our education specialists can demonstrate the platform and help identify
+            the best solution for your organisation.
+        </p>
+        <a href="#contact-form" class="_2u_button _2u_packages-button _2u_green w-button" style="display: inline-block; font-size: 18px; padding: 16px 40px; margin-bottom: -20px;">Contact Our Education Team</a>
+    </div>
+
+</section>
+
+

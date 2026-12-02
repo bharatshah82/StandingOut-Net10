@@ -1,0 +1,68 @@
+﻿<div class="modal-body py-35 px-21 px-lg-35" *ngIf="!sessionAttendees || sessionAttendees.length == 0">
+    <div class="d-flex align-items-start justify-content-between mb-35">
+        <div>
+            <h3>Share individual documents</h3>
+            <p>It seems like the session attendee is not available right now.</p>
+
+        </div>
+        <button type="button" class="close" (click)="closeModal()">
+            <i class="fal fa-times"></i>
+        </button>
+    </div>
+</div>
+       
+
+
+
+
+        <div class="modal-body py-35 px-21 px-lg-35" *ngIf="sessionAttendees && sessionAttendees.length > 0">
+            <div class="d-flex align-items-start justify-content-between mb-35">
+                <div>
+                    <h3>Share individual documents</h3>
+                    <p>Select which students will receive a copy of this file in your lesson.</p>
+                </div>
+                <button type="button" class="close" (click)="closeModal()">
+                    <i class="fal fa-times"></i>
+                </button>
+            </div>
+            <div>
+                <div class="row align-items-center mb-14">
+                    <div class="col-8">Share with all student’s</div>
+                    <div class="form-check">
+                        <label for="shareWithAll" class="form-check-label">
+                            <input type="checkbox"
+                                   formcontrolname="shareWithAll"
+                                   [(ngModel)]="shareWithAll"
+                                   (change)="onShareWithAll($event)"
+                                   class="form-check-input" />
+
+                            <span class="label">Share With</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="row file-row align-items-center" *ngFor="let item of sessionAttendees; let itemIndex = index">
+                    <div class="col-4">
+                        <label>{{ item.name }}</label>
+                    </div>
+                    <div class="col-4">
+                        <a *ngIf="!item.email" title="Google account not linked" href="javascript:void(0);" style="text-decoration:none;" (click)="sendRequestToConnectGoogleAccount(item.sessionAttendeeId)">Send request to link google account</a>
+                    </div>
+                    <div class="form-check">
+                        <label for="write_{{ itemIndex }}" class="form-check-label">
+                            <input type="checkbox"
+                                   *ngIf="item.email"
+                                   [(ngModel)]="item.isShared"
+                                   (change)="onAttendeeSelection(item)"
+                                   class="form-check-input" />
+                            <span class="label"><!--Write--></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex align-items-center justify-content-between mt-35">
+                <a (click)="closeModal()" class="link-grey">Cancel</a>
+                <button type="button" (click)="submit()" class="btn btn-success">
+                    Update
+                </button>
+            </div>
+        </div>

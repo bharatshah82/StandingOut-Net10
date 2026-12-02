@@ -1,0 +1,286 @@
+﻿@{
+    ViewData["Title"] = "Support Guides";
+    ViewData["PageName"] = "Home";
+}
+
+@section meta{
+    <meta name="title" content="@ViewData["Title"]" />
+    <meta name="robots" content="noindex">
+}
+<div>
+    <style>
+        .tu-faq {
+            /* Change these to your exact brand colours */
+            --tu-accent: #2E74B5;
+            --tu-heading: #1F3864;
+            --tu-text: #5b6472;
+            --tu-card: #f5f8fc;
+            --tu-line: #e3e9f1;
+            font-family: inherit;
+            padding: 64px 20px;
+            text-align: center;
+        }
+
+            .tu-faq * {
+                box-sizing: border-box;
+            }
+
+        .tu-faq__eyebrow {
+            margin: 0 0 6px;
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--tu-accent);
+        }
+
+        .tu-faq__title {
+            margin: 0 0 14px;
+            font-size: 40px;
+            line-height: 1.15;
+            font-weight: 700;
+            color: var(--tu-heading);
+        }
+
+        .tu-faq__intro {
+            /*max-width: 620px;*/
+            margin: 0 auto 40px;
+            font-size: 17px;
+            line-height: 1.6;
+            color: var(--tu-text);
+        }
+
+        .tu-faq__grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            max-width: 1080px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .tu-faq__card {
+            background: var(--tu-card);
+            border: 1px solid var(--tu-line);
+            border-radius: 16px;
+            padding: 28px 26px;
+        }
+
+            .tu-faq__card h3 {
+                margin: 0 0 4px;
+                font-size: 21px;
+                font-weight: 600;
+                color: var(--tu-heading);
+            }
+
+            .tu-faq__card p {
+                margin: 0 0 18px;
+                font-size: 15px;
+                color: var(--tu-text);
+            }
+
+        .tu-faq__list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+            .tu-faq__list li {
+                border-top: 1px solid var(--tu-line);
+            }
+
+            .tu-faq__list a {
+                display: flex;
+                align-items: flex-start;
+                gap: 12px;
+                padding: 12px 0;
+                font-size: 15.5px;
+                line-height: 1.45;
+                font-weight: 500;
+                color: var(--tu-heading);
+                text-decoration: none;
+            }
+
+                .tu-faq__list a:hover, .tu-faq__list a:focus-visible {
+                    color: var(--tu-accent);
+                }
+
+                .tu-faq__list a:focus-visible {
+                    outline: 2px solid var(--tu-accent);
+                    outline-offset: 2px;
+                    border-radius: 4px;
+                }
+
+        .tu-faq__pdf {
+            flex: none;
+            margin-top: 2px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .02em;
+            color: #fff;
+            background: var(--tu-accent);
+            border-radius: 4px;
+            padding: 2px 6px;
+        }
+
+        .tu-faq__help {
+            max-width: 1080px;
+            margin: 32px auto 0;
+            padding: 20px 24px;
+            border-radius: 16px;
+            background: var(--tu-heading);
+            color: #fff;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+            .tu-faq__help strong {
+                font-weight: 600;
+            }
+
+        @@media (max-width: 900px) {
+            .tu-faq__grid {
+                grid-template-columns: 1fr;
+                max-width: 560px;
+            }
+
+            .tu-faq__title {
+                font-size: 32px;
+            }
+        }
+
+        .faq-modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .faq-modal-content {
+            width: 60%;
+            max-width: 60%;
+            height: 95%;
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .faq-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            border-bottom: 1px solid #ddd;
+        }
+
+            .faq-modal-header h3 {
+                margin: 0;
+            }
+
+        .faq-close-btn {
+            border: none;
+            background: transparent;
+            font-size: 30px;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .faq-modal-body {
+            flex: 1;
+            overflow: hidden;
+        }
+
+            .faq-modal-body iframe {
+                width: 100%;
+                height: 100%;
+                border: none;
+            }
+    </style>
+    <div class="_2u_intro-section _2u_contact _2u_bottom-space" style="background: white;">
+        <section class="tu-faq" id="faqs">
+            <h2 class="tu-faq__title">Dashboard User Guides</h2>
+            <p class="tu-faq__intro">Step-by-step help for your dashboard, courses, and settings. Click any title to view it.</p>
+
+            <div class="tu-faq__grid">
+                <div class="tu-faq__card">
+                    <ul class="tu-faq__list">
+                        <li style="border-top: none;"><a href="javascript:void(0);" onclick="openFaqPopup('Agency Registration Guide','https://docs.google.com/document/d/1rSdNhOXcGIQUcd2yF46_xa7W7NIHozPjUdhSuBtLrys/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Agency Registration Guide</a></li>
+                        <li style="border-top: none;"><a href="javascript:void(0);" onclick="openFaqPopup('Invite Tutors to Register Guide','https://docs.google.com/document/d/1ao8ZGZonRsrFeHa8fneXguCrM6vjh-dw-yQXGYeyZcU/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Invite Tutors to Register Guide</a></li>
+                        <li style="border-top: none;"><a href="javascript:void(0);" onclick="openFaqPopup('Tutor verification-Certificates, Profile & DBS Approval Guide','https://docs.google.com/document/d/1D1e3mOUHv1SdUSthmEtbBhajlQaCQxLwTfCSimsk6hs/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Tutor verification-Certificates, Profile & DBS Approval Guide</a></li>
+                        <li style="border-top: none;"><a href="javascript:void(0);" onclick="openFaqPopup('Public Profile-View and Edit Guide','https://docs.google.com/document/d/1sG5RIS0cObIUTEpC6fN7HsK-S1ZyIRFbAtVwtN03hb0/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Public Profile-View and Edit Guide</a></li>
+                        <li style="border-top: none;"><a href="javascript:void(0);" onclick="openFaqPopup('Setting up your Subjects, Levels & Prices Guide','https://docs.google.com/document/d/1grSkJeUlQYAhT3pa7McO9vdYRHWXfVP30xxbz-qCJVA/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Setting up your Subjects, Levels & Prices Guide</a></li>
+                        <li style="border-top: none;"><a href="javascript:void(0);" onclick="openFaqPopup('Making a booking/Courses Guide','https://docs.google.com/document/d/19JXpxcvt38HiR0Kjhzs9JSgYEIzJl6LUK34dhe-wi_E/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Making a booking/Courses Guide</a></li>
+                        <li style="border-top: none;"><a href="javascript:void(0);" onclick="openFaqPopup('Lesson Resources - how to add documents Guide','https://docs.google.com/document/d/1n13taHjq_ZPdIz7AddAdcsyZhHbFh_aTPTuc_-xPkmM/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Lesson Resources - how to add documents Guide</a></li>
+                        <li style="border-top: none;"><a href="javascript:void(0);" onclick="openFaqPopup('Lesson Details & Features - Courses Page Guide v2','https://docs.google.com/document/d/1nDUcAwIaVKHIS79QeKdqIYHJb53o_M8hIuQibVTAC_E/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Lesson Details & Features - Courses Page Guide v2</a></li>
+                        
+
+                    </ul>
+                </div>
+                <div class="tu-faq__card">
+                    <ul class="tu-faq__list">
+
+                        <li style="border-top: none;"><a href="javascript:void(0);" onclick="openFaqPopup('Student Invites to register or purchase Guide v2','https://docs.google.com/document/d/1MZAdxpdVWTcHUycTZTteo6GkE7TdCxceK9gnccLIPAo/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Student Invites to register or purchase Guide v2</a></li>
+                        <li style="border-top: none;"><a href="javascript:void(0);" onclick="openFaqPopup('Safeguarding - Management Guide','https://docs.google.com/document/d/15wORZy8ICu5tAurQVJm2zgcyGrPoxppUQerjk5YkEzo/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Safeguarding - Management Guide</a></li>
+                        <li style="border-top: none;"><a href="javascript:void(0);" onclick="openFaqPopup('Courses Overview Guide','https://docs.google.com/document/d/1CL7u18KalOBPJ7QSqBO8as7nceplNuJm59ewldLfR7U/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Courses Overview Guide</a></li>
+                        <li style="border-top: none;"><a href="javascript:void(0);" onclick="openFaqPopup('Settings Account Guide','https://docs.google.com/document/d/11OGyhCDCHqQvbRj9DUA432Stc4nnUYVMQEQG5HvjNiA/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Settings Account Guide</a></li>
+                        <li style="border-top: none;"><a href="javascript:void(0);" onclick="openFaqPopup('Settings Tutor Bank Details Guide','https://docs.google.com/document/d/1QyQkRGJ0aFkxUec0nmiYvbF3B_AzkaboxIaTjeBkwQs/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Settings Tutor Bank Details Guide</a></li>
+                        <li style="border-top: none;"><a href="javascript:void(0);" onclick="openFaqPopup('Settings Update Card Details Guide','https://docs.google.com/document/d/17DJbRfwY19wf1S24_FLb6cKO0dNIeXli-zfjIE4KhME/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Settings Update Card Details Guide</a></li>
+                        <li style="border-top: none;"><a href="javascript:void(0);" onclick="openFaqPopup('Tutor Registration Guide','https://docs.google.com/document/d/1IRfBJqHwFHO3csCZIKg7Gfw-c57c9sXgyGEmsmUxvmw/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Tutor Registration Guide</a></li>
+                        <li style="border-top: none;"><a href="javascript:void(0);" onclick="openFaqPopup('Tutors Complete Guide','https://docs.google.com/document/d/1-1Cw5e7O8RgQEGioY-KNaVMeUqSY60QJRjyG2lR4PtQ/preview?tab=t.0')" rel="noopener"><span class="tu-faq__pdf">DOCX</span>Tutors Complete Guide</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+    <div id="faqModal" class="faq-modal">
+        <div class="faq-modal-content">
+            <div class="faq-modal-header">
+                <h3 id="faqModalTitle">FAQs</h3>
+                <button type="button" onclick="closeFaqPopup()" class="faq-close-btn">&times;</button>
+            </div>
+            <div class="faq-modal-body">
+                <iframe id="faqIframe" src="" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    <script>
+        function openFaqPopup(title, src) {
+            const modal = document.getElementById('faqModal');
+            const iframe = document.getElementById('faqIframe');
+            const modalTitle = document.getElementById('faqModalTitle');
+
+            modalTitle.textContent = title;
+
+            iframe.src = src; 'https://docs.google.com/document/d/1siaGAxv_c35VEZ8yhZuPNwZqCSP8S4mTmh3G65OE6jQ/preview';
+
+            modal.style.display = 'flex';
+        }
+        function closeFaqPopup() {
+            const modal = document.getElementById('faqModal');
+            const iframe = document.getElementById('faqIframe');
+
+            modal.style.display = 'none';
+            iframe.src = '';
+        }
+        document.getElementById('faqModal').addEventListener('click', function (event) {
+            if (event.target === this) {
+                return false;
+            }
+        });
+    </script>
+
+}
+
+
+
+
+

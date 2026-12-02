@@ -1,0 +1,99 @@
+.mat-dialog-container {
+    padding: 0 !important;
+}
+
+.step-col {
+    margin-bottom: 0px !important;
+}
+
+.myClass {
+    border-radius: 10px !important;
+}
+
+button.close {
+    font-size: 16px;
+    color: #ffab4b;
+    font-weight: 400;
+    opacity: 1;
+    margin-right: 10px;
+    background: #fff;
+    box-shadow: none;
+    text-shadow: none;
+    padding: 14px 20px;
+    border-radius: 6px;
+}
+
+    button.close:hover {
+        color: #fff;
+        background: #ffab4b;
+    }
+.mat-dialog-container {
+    padding: 0 !important;
+}
+
+.step-col {
+    margin-bottom: 0px !important;
+}
+
+.myClass {
+    border-radius: 10px !important;
+}
+
+.no-backdrop {
+    background: none;
+}
+
+@media (max-width: 767px) {
+    .day-by-day {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 1023px) {
+    button.btncancle {
+        float: none !important;
+        border: 1px solid !important;
+        padding: 11px !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    button.btncancle {
+        float: none !important;
+        border: 1px solid !important;
+        padding: 14px !important;
+    }
+}
+
+.create-sub-col {
+    background: #f9f9f9;
+    border: 1px solid #eeeeee;
+    border-radius: 6px;
+    padding: 13px;
+    position: relative;
+}
+.event-date {
+    border-color: #ffab4b;
+    margin-bottom: 20px;
+}
+    .event-date input[type="date"] {
+        background: #efefef;
+        width: 100%;
+        border: none;
+        color: #ffab4b;
+        padding: 6px 12px;
+        border-radius: 6px;
+    }
+
+
+    .event-date:after {
+        content: "";
+        position: absolute;
+        width: 40px;
+        height: 23px;
+        background: url(/lib/assets/images/celander-icon.svg) no-repeat right center #efefef;
+        background-size: 20px;
+        right: 24px;
+        bottom: 17px;
+        pointer-events: none;
+    }

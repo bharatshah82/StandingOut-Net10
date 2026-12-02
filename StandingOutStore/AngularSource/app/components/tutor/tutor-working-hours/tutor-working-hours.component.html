@@ -1,0 +1,30 @@
+<h4 class="availableCalendarSettingPage">Working Hours <i class="fa fa-info-circle Cursor--pointer" id="mcur" (click)="showInformation()"></i> </h4>
+<div>
+    <p>Add your working hours. Click the Add icon to add breaks.</p>
+    <p>Lessons will only be scheduled within the times you have set.</p>
+    <p>For specific lesson slots, add them directly to the availability calendar below.</p>
+</div>
+
+<!-- DAY CIRCLES -->
+<div class="days">
+    <div class="circle" *ngFor="let day of workingHours" [class.active]="day.enabled" [class.inactive]="!day.enabled" (click)="toggleDay(day)">{{day.shortName}}</div>
+    <!-- SAVE BUTTON -->
+    <div class="actions"><button class="save-btn" (click)="save()"> Save </button></div>
+</div>
+
+<!-- SELECTED DAYS ONLY -->
+<div class="working-row" *ngFor="let day of getSelectedDays()">
+    <div class="day-name"> {{day.dayName}}</div>
+    <div class="slots">
+        <div class="slot" *ngFor="let slot of day.slots;let i=index">
+            <input type="time" [(ngModel)]="slot.startTime">
+            <span>to</span>
+            <input type="time" [(ngModel)]="slot.endTime">
+            <button (click)="addBreak(day)" *ngIf="i==day.slots.length-1">+</button>
+            <button (click)="removeSlot(day,i)" *ngIf="day.slots.length>1"> - </button>
+        </div>
+    </div>
+</div>
+
+
+

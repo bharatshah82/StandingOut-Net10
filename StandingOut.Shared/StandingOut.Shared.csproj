@@ -1,0 +1,29 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!--<TargetFramework>netstandard2.1</TargetFramework>-->
+		<TargetFramework>net10.0</TargetFramework>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="AutoMapper" Version="15.1.4" />
+		<PackageReference Include="Azure.Storage.Blobs" Version="12.13.1" />
+		<PackageReference Include="EPPlus" Version="8.7.2" />
+		<!--<PackageReference Include="EPPlus.Core" Version="1.5.4" />-->
+		<PackageReference Include="Google.Apis.Calendar.v3" Version="1.68.0.3592" />
+		<PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.14" />
+    <PackageReference Include="Microsoft.AspNetCore.WebUtilities" Version="2.3.14" />
+		<PackageReference Include="Microsoft.AspNetCore.StaticFiles" Version="2.3.13" />
+		<PackageReference Include="Microsoft.Extensions.Identity.Stores" Version="10.0.14" />
+		<PackageReference Include="Stripe.net" Version="51.0.0" />
+		<PackageReference Include="Twilio" Version="5.27.2" />
+		<PackageReference Include="Utilities.AspNetCore" Version="4.1.0" />
+		<PackageReference Include="Microsoft.AspNetCore.Http" Version="2.3.13" />
+		<PackageReference Include="PDFsharp" Version="6.2.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\StandingOut.Data\StandingOut.Data.csproj" />
+	</ItemGroup>
+
+</Project>

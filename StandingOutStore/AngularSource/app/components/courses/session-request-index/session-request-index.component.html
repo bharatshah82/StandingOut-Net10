@@ -1,0 +1,175 @@
+
+<div class="table-responsive">
+    <table class="styled">
+        <thead>
+            <tr>
+                <th scope="col" *ngIf="alertMessage.userType=='Company'">
+                    <span (click)="alterOrder('TutorName')">
+                        Tutor name
+                        <span [hidden]="!(searchModel.sortType == 'Tutor' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                        <span [hidden]="!(searchModel.sortType == 'Tutor' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                    </span>
+                </th>
+                <th scope="col">
+                    <span (click)="alterOrder('Name')">
+                        Course name
+                        <span [hidden]="!(searchModel.sortType == 'Name' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                        <span [hidden]="!(searchModel.sortType == 'Name' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                    </span>
+                </th>
+                <th scope="col">
+                    <span (click)="alterOrder('SubjectName')">
+                        Subject
+                        <span [hidden]="!(searchModel.sortType == 'SubjectName' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                        <span [hidden]="!(searchModel.sortType == 'SubjectName' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                    </span>
+                </th>
+                <th scope="col">
+                    <span (click)="alterOrder('StudyLevelName')">
+                        Level
+                        <span [hidden]="!(searchModel.sortType == 'StudyLevelName' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                        <span [hidden]="!(searchModel.sortType == 'StudyLevelName' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                    </span>
+                </th>
+                <th scope="col" style="text-align:center">
+                    <span (click)="alterOrder('LessonCount')">
+                        No of lessons
+                        <span [hidden]="!(searchModel.sortType == '' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                        <span [hidden]="!(searchModel.sortType == '' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                    </span>
+                </th>
+                <th scope="col" style="text-align:center">
+                    <span (click)="alterOrder('StartDate')">
+                        Date &amp; Time
+                        <span [hidden]="!(searchModel.sortType == 'StartDate' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                        <span [hidden]="!(searchModel.sortType == 'StartDate' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                    </span>
+                </th>
+                <th scope="col" style="text-align:center">
+                    <span (click)="alterOrder('MaxClassSize')">
+                        Class size
+                        <span [hidden]="!(searchModel.sortType == 'MaxClassSize' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                        <span [hidden]="!(searchModel.sortType == 'MaxClassSize' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                    </span>
+                </th>
+
+                <th scope="col" style="text-align:center">
+                    <span>
+                        Status
+                    </span>
+                </th>
+                <th scope="col" *ngIf="alertMessage.userType!=='CompanyTutor'">
+                    <span>
+                        Set lesson price
+                    </span>
+                </th>
+                <th scope="col" style="text-align:center" *ngIf="alertMessage.userType!=='CompanyTutor'">
+                    <span>
+                        Send Invite
+                    </span>
+                </th>
+                <th scope="col" style="text-align:center">
+                    <span>
+                       Action
+                    </span>
+                </th>
+
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of results.data; let i = index;">
+                <td *ngIf="alertMessage.userType=='Company'">
+                    {{item.tutorName}}
+                   
+                </td>
+                <td>{{item.name}}</td>
+                <td>{{item.subjectName}}</td>
+                <td>{{item.studyLevelName}}</td>
+                <td style="text-align: center;">
+                    {{item.timeSlots?.length || 0}}
+                   
+                </td>
+                <td style="text-align: center; padding: 5px 0px 5px 0; ">
+                    <div *ngFor="let slot of item.timeSlots">
+                        {{slot.startDate | date:'dd/MM/yyyy hh:mma'}}
+                        -
+                        {{slot.endDate | date:'hh:mma'}}
+                    </div>
+                </td>
+                <td style="text-align:center">{{item.maxClassSize}}</td>
+                <td style="text-align:center">
+                    <a href="javascript:void(0)" style="text-decoration:none" class="ml-14 text-info tooltips">
+                        <span class="badge badge-info" style="padding: 9px 6px; font-size: 13px;">
+                            {{item.requestStatus}}
+                        </span>
+                    </a>
+                   
+                </td>
+
+                <td style="text-align:center" *ngIf="alertMessage.userType!=='CompanyTutor'">
+                    <input type="number" id="{{item.sessionRequestId}}" placeholder="{{stripeCountry.currencySymbol}}0.00" [(ngModel)]="item.pricePerPerson" min="0" class="lesson-price-input">
+                </td>
+                <td *ngIf="alertMessage.userType!=='CompanyTutor'">
+                    <a href="javascript:void(0)" (click)="onCourseCreate(item)" class="btn btn-danger">
+                        Send Booking Invite
+                    </a>
+
+                   
+                </td>
+                <td>
+                    <a href="javascript:void(0)" (click)="onShowCalender(item)" class="ml-14 tooltips cursor-pointer">
+                        <i class="fa fa-calendar"></i>
+                        <div class="top" style="margin-left:-55px;">
+                            <p>View Calender</p>
+                            <i style="left:70%;"></i>
+                        </div>
+                    </a>
+
+                    <a href="javascript:void(0)" (click)="onGetInfo(item)" class="ml-14 tooltips cursor-pointer">
+                        <i class="fas fa-eye"></i>
+                        <div class="top" style="margin-left:-45px;">
+                            <p>Request Info</p>
+                            <i style="left:65%;"></i>
+                        </div>
+                    </a>
+                    <a *ngIf="alertMessage.userType!=='CompanyTutor'" href="javascript:void(0)" (click)="onRequestDelete(item)" class="ml-21 text-success tooltips cursor-pointer">
+                        <i class="fas fa-trash ng-star-inserted" style="color:red;"></i>
+                        <div class="top" style="margin-left:-40px;">
+                            <p>Delete</p>
+                            <i style="left:77%;"></i>
+                        </div>
+                    </a>
+
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="d-flex justify-content-between align-items-center Pagination mt-28" *ngIf="results.paged !== undefined && results.paged != null">
+    <span class="pagination-info">Page {{results.paged.page}} of {{results.paged.totalPages}}</span>
+    <ul class="pagination justify-content-end mb-0">
+        <li [class]="results.paged.page === 1 ? 'page-item disabled' : 'page-item'">
+            <button (click)="previous()" class="page-link"><i class="fal fa-chevron-left"></i></button>
+        </li>
+        <li class="page-item"><a class="page-link" href="#">{{results.paged.page}}</a></li>
+        <li [class]="results.paged.page >= results.paged.totalPages ? 'page-item disabled' : 'page-item'">
+            <button (click)="next()" class="page-link"><i class="fal fa-chevron-right"></i></button>
+        </li>
+    </ul>
+</div>
+<div class="row">
+    <!--<div class="col-md-1"> </div>-->
+
+    <div *ngIf="showCalender" class="col-md-12">
+        <app-calender-scheduler #calendarRef
+                                [fromSettingPage]="fromSettingPage"
+                                [isBookedSlotVisible]="isBookedSlotVisible"
+                                [bookedSlot]="selectedTutorsData.bookedSlot"
+                                [registerdEvents]="selectedTutorsData.tutorAvailabilities"
+                                [tutorId]="selectedTutorsData.tutorId" [isWeekVisible]="false"
+                                [isDateEventEditable]="false" [isViewOnly]="true">
+        </app-calender-scheduler>
+    </div>
+    <!--<div class="col-md-1"></div>-->
+</div>

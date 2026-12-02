@@ -1,0 +1,72 @@
+svg.file-icon {
+    width: 27px;
+    height: 27px;
+}
+.myTitleClassApply {
+    min-height: 60px;
+    font-size: 1rem;
+    margin-top: 10px;
+}
+
+.myContentClassApply {
+    min-height: 110px;
+}
+.title-block {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+.title-block img {
+    height: 55px;
+    border-radius: 5px;
+}
+.File-Uploader {
+    font-size: 13px !important;
+    height: 50px !important;
+    background: #F3F6FA;
+    color:black;
+}
+.share-msg {
+    color: #4A7DE9;
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+
+.doc-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-right:50px;
+}
+
+.doc-table th,
+.doc-table td {
+    padding: 5px 5px;
+}
+
+.doc-table th {
+    text-align: left;
+    font-weight: bold;
+}
+
+.doc-table th:not(.col-doc),
+.doc-table td:not(:first-child) {
+    text-align: center;
+}
+
+.col-doc {
+    width: 80%;
+}
+.doc-text {
+    font-weight: bold;
+    border: 1px solid #80808061;
+    border-radius: 12px;
+    background: #F3F6FA;
+    line-height: 30px;
+    padding-left: 8px;
+}
+.checkbox {
+    width: 18px;
+    height: 18px;
+}

@@ -1,0 +1,72 @@
+@model StandingOut.Data.DTO.LoginViewModel
+@{
+    Layout = null;   // no _Layout: this view renders its own full HTML document
+    ViewData["Title"] = "Sign in";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="title" content="@ViewData["Title"]" />
+    <link rel="stylesheet" href="~/css/login.css" asp-append-version="true" />
+    <title>@ViewData["Title"]</title>
+</head>
+<body>
+    <div class="bg-curve" aria-hidden="true"></div>
+
+    <a class="site-logo" href="/" aria-label="2utoring home">
+        <img src="/images/2utoring-logo.svg" alt="2utoring" />
+    </a>
+
+    <main class="login-wrap">
+        <div class="login-card">
+            <div class="login-header">
+                <h1>Sign in</h1>
+                <a class="back-link" href="javascript:history.back()">Back</a>
+            </div>
+
+           @if (!string.IsNullOrEmpty(Model?.Error))
+            {
+                <div class="alert-error" role="alert">@Model.Error</div>
+            }
+
+            <div class="login-actions">
+                <form asp-action="SignInWithGoogle" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                    <button type="submit" class="btn-auth btn-google">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill="#fff" d="M21.35 11.1H12v2.98h5.35c-.23 1.43-1.65 4.2-5.35 4.2a5.98 5.98 0 0 1 0-11.96c1.9 0 3.17.8 3.9 1.5l2.66-2.57C17.5 3.7 15 2.6 12 2.6a9.4 9.4 0 1 0 0 18.8c5.43 0 9.03-3.82 9.03-9.2 0-.62-.07-1.09-.18-1.1z" />
+                        </svg>
+                        <span>Sign in with Google</span>
+                    </button>
+                </form>
+                @if (!Model.ReturnUrl.Contains("course-sign-in"))
+                    {
+                <a class="btn-auth btn-outline" href="/pricing#prices">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2.5" y="4.5" width="19" height="15" rx="2" />
+                        <path d="M3 6.5l9 7 9-7" />
+                    </svg>
+                    <span>Create an account</span>
+                </a>
+                }
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-legal">
+            2utoring is a trading name of Standing Out Ltd<br />
+            © 2021 2utoring - Business Company No, 10696411.
+        </div>
+        <div class="footer-links">
+            <a href="/cookie-policy">Cookie Policy</a><span class="sep">|</span>
+            <a href="/privacy-policy">GDPR Data Privacy Notice</a><span class="sep">|</span>
+            <a href="/terms-of-website-use">Terms of Use</a><span class="sep">|</span>
+            <a href="/website-acceptable-use-policy">Website Acceptable Use Policy</a>
+        </div>
+    </footer>
+</body>
+</html>

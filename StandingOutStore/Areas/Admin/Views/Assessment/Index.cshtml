@@ -1,0 +1,248 @@
+﻿
+@{
+    ViewData["Title"] = "Company Assessments";
+    ViewData["PageName"] = "CompanyAssessment";
+
+}
+@section meta{
+    <meta name="title" content="@ViewData["Title"]" />
+    <meta name="robots" content="noindex">
+}
+
+<app-root id="app-angular" app-mode="company-assessment"></app-root>
+
+@section scripts{
+    <environment names="Development">
+        <!-- Development versions of Angular (easier to debug) -->
+
+        <script type="text/javascript" src="~/lib/angular/runtime.js?v=@DateTime.Now.Ticks"></script>
+        <script type="text/javascript" src="~/lib/angular/polyfills.js?v=@DateTime.Now.Ticks"></script>
+        <script type="text/javascript" src="~/lib/angular/styles.js?v=@DateTime.Now.Ticks"></script>
+        <script type="text/javascript" src="~/lib/angular/vendor.js?v=@DateTime.Now.Ticks"></script>
+        <script type="text/javascript" src="~/lib/angular/main.js?v=@DateTime.Now.Ticks"></script>
+    </environment>
+
+    <environment names="Staging,Production">
+        <script type="text/javascript" src="~/lib/angular/production/runtime.js?v=@DateTime.Now.Ticks"></script>
+        <script type="text/javascript" src="~/lib/angular/production/polyfills.js?v=@DateTime.Now.Ticks"></script>
+        <script type="text/javascript" src="~/lib/angular/production/styles.js?v=@DateTime.Now.Ticks"></script>
+        <script type="text/javascript" src="~/lib/angular/production/main.js?v=@DateTime.Now.Ticks"></script>
+    </environment>
+
+}
+
+
+
+
+
+
+
+
+
+
+@*<h1>All Assessment</h1>*@
+@*
+    <style>
+        body {
+            background: #f7f7f7;
+            font-family: Arial, sans-serif;
+        }
+
+        .page-wrapper {
+            display: flex;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        .left-panel {
+            flex: 3;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .right-panel {
+            flex: 1;
+            background: #fff;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            height: 600px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+            .filters input {
+                padding: 8px;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+                width: 150px;
+            }
+
+            .filters button {
+                background: #4CAF50;
+                color: #fff;
+                border: none;
+                padding: 8px 20px;
+                border-radius: 4px;
+            }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            font-size: 13px;
+            color: #777;
+            padding-bottom: 10px;
+        }
+
+        td {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .icon {
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Chat panel */
+        .chat-header {
+            padding: 15px;
+            background: #f1f1f1;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .chat-body {
+            flex: 1;
+            padding: 10px;
+            overflow-y: auto;
+        }
+
+        .message {
+            background: #f1f1f1;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        .chat-footer {
+            display: flex;
+            padding: 10px;
+            gap: 5px;
+        }
+
+            .chat-footer input {
+                flex: 1;
+                padding: 8px;
+                border-radius: 20px;
+                border: 1px solid #ccc;
+            }
+
+            .chat-footer button {
+                background: #4CAF50;
+                color: #fff;
+                border: none;
+                padding: 8px 15px;
+                border-radius: 20px;
+            }
+    </style>
+
+    <div class="page-wrapper">
+
+        <!-- LEFT SECTION -->
+        <div class="left-panel">
+            <h2>All Assessments</h2>
+
+            <!-- Filters -->
+            <div class="filters">
+                <input type="text" placeholder="Course Name">
+                <input type="text" placeholder="Level">
+                <input type="text" placeholder="Start date">
+                <input type="text" placeholder="Tutor">
+                <input type="text" placeholder="Student">
+                <button>Search</button>
+            </div>
+
+            <!-- Table -->
+            <table>
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>Course name</th>
+                        <th>Level</th>
+                        <th>Session</th>
+                        <th>Date & Time</th>
+                        <th>Tutor</th>
+                        <th>Student</th>
+                        <th>Assessment</th>
+                        <th>Submitted date</th>
+                        <th>Grade</th>
+                        <th>Message</th>
+                        <th>Download</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Sample empty rows -->
+                    <tr>
+                        <td class="icon">i</td>
+                        <td colspan="10"></td>
+                        <td>⬇</td>
+                    </tr>
+                    <tr>
+                        <td class="icon">i</td>
+                        <td colspan="10"></td>
+                        <td>⬇</td>
+                    </tr>
+                    <tr>
+                        <td class="icon">i</td>
+                        <td colspan="10"></td>
+                        <td>⬇</td>
+                    </tr>
+                    <tr>
+                        <td class="icon">i</td>
+                        <td colspan="10"></td>
+                        <td>⬇</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- RIGHT CHAT PANEL -->
+        <div class="right-panel">
+            <div class="chat-header">
+                David Smith
+            </div>
+
+            <div class="chat-body">
+                <div class="message">
+                    Hello, everyone and welcome to your math's class.
+                </div>
+
+                <div class="message">
+                    Please open your whiteboards on the All tab.
+                </div>
+            </div>
+
+            <div class="chat-footer">
+                <input type="text" placeholder="Type a message">
+                <button>Send</button>
+            </div>
+        </div>
+
+    </div>
+
+*@

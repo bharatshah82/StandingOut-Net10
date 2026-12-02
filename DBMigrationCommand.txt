@@ -1,0 +1,33 @@
+
+//Default Project Select StandingOut.Data
+//Command for Add Migration and startup poroject may be StandingOutStore/StandingOut
+
+Add-Migration MigrationName -Context DbEntities -StartupProject StandingOutStore
+
+//Command for Update Migration
+
+Update-Database -Context DbEntities -StartupProject StandingOutStore
+
+//Befor run remove migration command need to backupd Database and Migration folder which is exist in StandingOUt.Data project
+//Command for remove last added migration also remove entry from __EFMigrationsHistory table and related table/column from database
+
+Remove-Migration  -Context DbEntities -StartupProject StandingOutStore
+
+//Angular Build Command
+ng build --prod --output-hashing none --outputPath wwwroot/lib/angular/production
+
+
+//ng build --prod --output-hashing none --outputPath wwwroot/store_frontend_published_code
+
+
+//Angular Command for Create component
+ng generate component assessment\company-assessment --skip-tests
+ng generate service service-name
+
+Add-Migration AddAssessmentTagTable -Context DbEntities -StartupProject StandingOutStore
+
+we have InitializeApplicationDatabase method in IdentityServer code startup.cs file after publish we need to restart https://testsecure.2utoring.com/
+if we add any migration in code
+
+For Store project: build angular build first and then publish store and then copy and peast production folder from source code to poublish code
+C:\DevSO\standing-out\StandingOutStore\wwwroot\lib\angular\production\ to C:\Publish\StandingOutDeployments\Store\wwwroot\lib\angular

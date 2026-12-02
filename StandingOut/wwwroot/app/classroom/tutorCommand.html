@@ -1,0 +1,363 @@
+﻿<div ng-controller="TutorCommandController as ctrl" ng-if="sessionEnded == false">
+    <div class="Footer__Card" ng-show="isOpen" >
+        <div class="container__head">
+            <div class="container__headers">
+                <div class="cc-permissions" style="font-size:20px;">Class</div>
+                <div class="cc-permissions">Permissons</div>
+                <div class="cc-interaction">Interactions</div>
+                <div class="cc-interaction"><!--<span style="font-size: 22px; margin-left: 55px; "><i class="fa fa-angle-up" aria-hidden="true"></i></span>--></div>
+            </div>
+        </div>
+        <ul class="accordion" data-accordion data-allow-all-closed="true" data-multi-expand="true" ng-style="isOpen && userCount > 8 ? {'max-height':'calc(75vh - 148px)', 'overflow-y':'auto'} : {}">
+            <li class="accordion-item accordion-item--subdued cc-row" data-accordion-item>
+                <a href="#" class="accordion-title cc-name studentToogleButtonGrop" ng-click="studentGroupToogle()">
+                    <div class="tooltip">
+                        All Users <i class="far fa-chevron-up"></i>
+                        <div class="bottom">
+                            <!--<p>All Students</p>-->
+                            <p ng-if="!allStudentToggleIcon">All Students</p>
+                            <p ng-if="allStudentToggleIcon">Close</p>
+                            <i class="customRotation" style="margin-left:20px;"></i>
+                        </div>
+                    </div>
+                </a>
+                <div class="icon-group cc-permissions allusers">
+                    <span class="tooltip" style="margin-left:6px">
+                        <i ng-if="!sessionEnded" id="allVideo" ng-click="wholeClassGenericToggle('videoEnabled')" ng-class="(allAttendeesToggle.videoEnabled == true) ? 'far fa-video active' : 'far fa-video inactive'"></i>
+                        <div class="bottom" style="width:265px">
+                            <p>Toggle video permissions</p>
+                            <i></i>
+                        </div>
+                    </span>
+                    <span class="tooltip">
+                        <i ng-if="!sessionEnded" id="allAudio" ng-click="wholeClassGenericToggle('audioEnabled')" ng-class="(allAttendeesToggle.audioEnabled == true) ? 'far fa-microphone active' : 'far fa-microphone inactive'"></i>
+                        <div class="bottom" style="width:265px">
+                            <p>Toggle audio permissions</p>
+                            <i></i>
+                        </div>
+                    </span>
+                    <span class="tooltip">
+                        <i ng-if="!sessionEnded" id="allScreen" ng-click="wholeClassGenericToggle('screenShareEnabled')" ng-class="(allAttendeesToggle.screenShareEnabled == true) ? 'far fa-desktop active' : 'far fa-desktop inactive'"></i>
+                        <div class="bottom" style="width:330px">
+                            <p>Toggle screen share permissions</p>
+                            <i></i>
+                        </div>
+                    </span>
+
+
+                    <span class="tooltip">
+                        <i ng-if="!sessionEnded" ng-click="wholeClassGenericToggle('callIndividualsEnabled')" ng-class="(allAttendeesToggle.callIndividualsEnabled == true) ? 'far fa-user-friends active' : 'far fa-user-friends inactive'"></i>
+                        <div class="bottom" style="width:300px">
+                            <p>Toggle make a call permission</p>
+                            <i></i>
+                        </div>
+                    </span>
+
+                    <span class="tooltip">
+                        <i ng-click="allToggleChat()" ng-class="(chatActive == true) ? 'far fa-comment active':'far fa-comment inactive'"></i>
+                        <div class="bottom" style="width:210px">
+                            <p>All chat permission</p>
+                            <i></i>
+                        </div>
+                    </span>
+                </div>
+                <div class="icon-group cc-interaction allusers">
+                    <a ng-click="openRootFolder()" class="tooltip" ng-show="classSession != undefined && classSession.requiresGoogleAccount == true">
+                        <i class="far fa-file grey"></i>
+                        <div class="bottom" style="width:150px">
+                            <p>Root folder</p>
+                            <i></i>
+                        </div>
+                    </a>
+
+                    <span class="tooltip">
+                        <i ng-click="openAllChat()" class="far fa-comment-dots grey"></i>
+                        <div class="bottom" style="width:200px">
+                            <p>Message whole class</p>
+                            <i></i>
+                        </div>
+                    </span>
+
+                    <span class="tooltip">
+                        <i ng-if="!sessionEnded && sessionStarted" ng-click="broadcastAll()" ng-class="broadcastingTo == 'All' ? 'fal fa-megaphone grey active' : 'fal fa-megaphone grey inactive'"></i>
+                        <div class="bottom" style="width:230px">
+                            <p style="font-weight:bolder;">Broadcast to whole class</p>
+                            <i></i>
+                        </div>
+                    </span>
+
+                    <span class="tooltip">
+                        <i ng-click="openAllWhiteboard()" class="far fa-chalkboard grey"></i>
+                        <div class="bottom" style="width:250px">
+                            <p>Whole class whiteboard</p>
+                            <i></i>
+                        </div>
+                    </span>
+
+                    <a ng-click="openSharedFolder()" class="tooltip" ng-show="classSession != undefined && classSession.requiresGoogleAccount == true">
+                        <i class="far fa-folders grey"></i>
+                        <div class="bottom" style="width:160px">
+                            <p>Shared folder</p>
+                            <i></i>
+                        </div>
+                    </a>
+                </div>
+                <div class="cc-delete"></div>
+                <div class="accordion-content" data-tab-content>
+                    <div class="Command__List" ng-repeat="user in allAttendees" ng-class="user.helpRequested ? (user.selected == true ? 'Command__List--selected-notify' : 'Command__List--notify') : (user.selected == true ? 'Command__List--selected' : '')">
+                        <div class="cc-name" style="cursor:pointer;">
+                            <div ng-click="selectUser(user.userId)" class="cursor-pointer"><span class="indicator indicator--small" ng-class="(user.online == true) ? 'indicator--green' : 'indicator--red'"></span></div>
+                            <div ng-click="selectUser(user.userId)" class="cursor-pointer tooltip">
+                                <p>{{user.firstName}} {{user.lastName}}</p>
+                                <div class="top" style="width:300px;">
+                                    <p>Click to add student in group</p>
+                                    <i></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="icon-group cc-permissions">
+                            <a id="video_{{user.userId}}" ng-if="!sessionEnded" ng-click="individualGenericToggle($index, 'videoEnabled')" class="tooltip">
+                                <i ng-class="(user.videoEnabled == true) ? 'far fa-video active' : 'far fa-video inactive'"></i>
+                                <div class="top" style="width:200px">
+                                    <p>Video permission</p>
+                                    <i></i>
+                                </div>
+                            </a>
+                            <a id="audio_{{user.userId}}" ng-if="!sessionEnded" ng-click="individualGenericToggle($index, 'audioEnabled')" class="tooltip">
+                                <i ng-class="(user.audioEnabled == true) ? 'far fa-microphone active' : 'far fa-microphone inactive'"></i>
+                                <div class="top" style="width:200px">
+                                    <p>Audio permission</p>
+                                    <i></i>
+                                </div>
+                            </a>
+                            <a id="screen_{{user.userId}}" ng-if="!sessionEnded" ng-click="individualGenericToggle($index, 'screenShareEnabled')" class="tooltip">
+                                <i ng-class="(user.screenShareEnabled == true) ? 'far fa-desktop active' : 'far fa-desktop inactive'"></i>
+                                <div class="top" style="width:260px">
+                                    <p>Screen share permission</p>
+                                    <i></i>
+                                </div>
+                            </a>
+                            <a ng-if="!sessionEnded" ng-click="individualGenericToggle($index, 'callIndividualsEnabled')" class="tooltip">
+                                <i ng-class="(user.callIndividualsEnabled == true) ? 'far fa-user-friends active' : 'far fa-user-friends inactive'"></i>
+                                <div class="top" style="width:240px">
+                                    <p>Make a call permission</p>
+                                    <i></i>
+                                </div>
+                            </a>
+                            <a ng-click="individualToggleChat($index)" class="tooltip">
+                                <i ng-class="(user.chatActive == true) ? 'far fa-comment active' : 'far fa-comment inactive'"></i>
+                                <div class="top" style="width:270px">
+                                    <p>Individual chat permission</p>
+                                    <i></i>
+                                </div>
+                            </a>
+
+                        </div>
+                        <div class="icon-group cc-interaction">
+                            <a class="tooltip" ng-click="openStudentFolder(user.userId)" ng-show="classSession != undefined && classSession.requiresGoogleAccount == true">
+                                <i class="far fa-file grey"></i>
+                                <div class="top" style="width:200px">
+                                    <p>{{user.firstName}}'s folder</p>
+                                    <i></i>
+                                </div>
+                            </a>
+                            <a ng-click="openSingleChat(user.userId)" ng-show="user.online" class="tooltip">
+                                <i class="far fa-comment-dots grey"></i>
+                                <div class="top" style="width:200px">
+                                    <p>Message {{user.firstName}}</p>
+                                    <i></i>
+                                </div>
+                            </a>
+                            <a ng-if="!sessionEnded && sessionStarted" ng-click="broadcastUser(user)" ng-show="user.online" class="tooltip">
+                                <i ng-class="broadcastingTo == user.userId ? 'fal fa-megaphone grey active' : 'fal fa-megaphone grey inactive'"></i>
+                                <div class="top" style="width:210px">
+                                    <p>Broadcast to {{user.firstName}}</p>
+                                    <i></i>
+                                </div>
+                            </a>
+                            <a ng-click="openSingleWhiteboard(user.userId)" ng-show="user.online" class="tooltip">
+                                <i class="far fa-chalkboard grey"></i>
+                                <div class="top" style="width:210px">
+                                    <p>{{user.firstName}}'s whiteboard</p>
+                                    <i></i>
+                                </div>
+                            </a>
+                            <a ng-click="gotoLiveView(user.userId)" class="tooltip" ng-class="{ 'blink': eyesBlink}" ng-show="classSession != undefined && user.online == true">
+                                <i ng-class="(user.userId==liveViewUserId && viewStudent==true ) ? 'far fa-eye' : 'far fa-eye-slash'"></i>
+                                <div class="top" style="width:175px">
+                                    <p ng-if="(user.userId==liveViewUserId)">Close Live View</p>
+                                    <p ng-if="(user.userId!=liveViewUserId)">Open Live View</p>
+                                    <i></i>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="cc-delete"></div>
+                    </div>
+                </div>
+            </li>
+            <li class="accordion-item" ng-repeat="group in groups" data-accordion-item ng-if="group.hide == false" ng-init="groupIndex = $index">
+                <a href="#" class="accordion-title cc-name toogleButtonGrop" ng-click="groupToogle()">
+                    <div class="tooltip">
+                        {{group.name}}
+                        <i class="far fa-chevron-up"></i>
+                        <div class="top">
+                            <p ng-if="groupToggleIcon">Close</p>
+                            <p ng-if="!groupToggleIcon">Open</p>
+                            <i class="customRotation" style="margin-left:3px;"></i>
+                        </div>
+                    </div>
+                </a>
+                <div class="icon-group cc-permissions allusers">
+                    <span class="tooltip">
+                        <i id="video_{{group.sessionGroupId}}" ng-if="!sessionEnded" ng-click="wholeGroupGenericToggle($index, 'groupVideoEnabled')" ng-class="(group.groupVideoEnabled == true) ? 'far fa-video active' : 'far fa-video inactive'"></i>
+                        <div class="top" style="width:320px">
+                            <p>Toggle group video permissions</p>
+                            <i></i>
+                        </div>
+                    </span>
+
+                    <span class="tooltip">
+                        <i ng-if="!sessionEnded" id="audio_{{group.sessionGroupId}}" ng-click="wholeGroupGenericToggle($index, 'groupAudioEnabled')" ng-class="(group.groupAudioEnabled == true) ? 'far fa-microphone active' : 'far fa-microphone inactive'"></i>
+                        <div class="top" style="width:320px">
+                            <p>Toggle group audio permissions</p>
+                            <i></i>
+                        </div>
+                    </span>
+
+                    <span class="tooltip">
+                        <i ng-if="!sessionEnded" id="screen_{{group.sessionGroupId}}" ng-click="wholeGroupGenericToggle($index, 'groupScreenShareEnabled')" ng-class="(group.groupScreenShareEnabled == true) ? 'far fa-desktop active' : 'far fa-desktop inactive'"></i>
+                        <div class="top" style="width:385px">
+                            <p>Toggle group screen share permissions</p>
+                            <i></i>
+                        </div>
+                    </span>
+
+                    <span class="tooltip">
+                        <i ng-click="groupToggleChat($index)" ng-class="(group.chatActive == true) ? 'far fa-comment active' : 'far fa-comment inactive'"></i>
+                        <div class="top" style="width:240px">
+                            <p>Group chat permission</p>
+                            <i></i>
+                        </div>
+                    </span>
+                </div>
+                <div class="icon-group cc-interaction allusers">
+                    <i></i>
+                    <span class="tooltip">
+                        <i ng-click="openGroupChat(group.sessionGroupId)" class="far fa-comment-dots grey"></i>
+                        <div class="top" style="width:160px">
+                            <p>Message {{group.name}}</p>
+                            <i></i>
+                        </div>
+                    </span>
+
+                    <span class="tooltip">
+                        <i ng-if="!sessionEnded && sessionStarted" ng-click="broadcastGroup(group.sessionGroupId)" ng-class="broadcastingTo == group.sessionGroupId ? 'far fa-megaphone grey active' : 'far fa-megaphone grey inactive'"></i>
+                        <div class="top" style="width:170px">
+                            <p>Broadcast to {{group.name}}</p>
+                            <i></i>
+                        </div>
+                    </span>
+
+                    <span class="tooltip">
+                        <i ng-click="openGroupWhiteboard(group.sessionGroupId)" class="far fa-chalkboard grey"></i>
+                        <div class="top" style="width:160px">
+                            <p>{{group.name}} whiteboard</p>
+                            <i></i>
+                        </div>
+                    </span>
+
+                </div>
+                <div class="cc-delete allusers">
+                    <span class="tooltip">
+                        <i ng-click="addToGroup($index)" ng-show="selectedCount > 0 && selectedCount > group.selectedCount" class="far fa-plus-square grey"></i>
+                        <div class="left" style="width:160px">
+                            <p>Add student</p>
+                            <i style="left:95%;"></i>
+                        </div>
+                    </span>
+
+                    <span class="tooltip">
+                        <i ng-click="removeFromGroup($index)" ng-show="group.selectedCount > 0 && group.selectedCount == selectedCount" class="far fa-minus-square grey"></i>
+                        <div class="left" style="width:200px">
+                            <p>Remove student</p>
+                            <i style="left:95%;"></i>
+                        </div>
+                    </span>
+
+                    <span class="tooltip">
+                        <i ng-click="removeGroup($index)" class="far fa-times-circle"></i>
+                        <div class="left" style="width:175px">
+                            <p>Delete group</p>
+                            <i style="left:96%;"></i>
+                        </div>
+                    </span>
+                </div>
+                <div class="accordion-content" data-tab-content>
+                    <div class="Command__List" ng-repeat="user in group.sessionAttendees" ng-class="user.helpRequested ? (user.selected == true ? 'Command__List--selected-notify' : 'Command__List--notify') : (user.selected == true ? 'Command__List--selected' : '')">
+                        <div class="cc-name tooltip" style="cursor:pointer;">
+                            <div ng-click="selectUser(user.userId)" class="cursor-pointer"><span class="indicator indicator--small" ng-class="(user.online == true) ? 'indicator--green' : 'indicator--red'"></span></div>
+                            <div ng-click="selectUser(user.userId)" class="cursor-pointer">
+                                <p>
+                                    {{user.firstName}} {{user.lastName}}
+                                    <div class="top" style="width:370px; margin-top:20px;">
+                                        <p>Click to remove student from group</p>
+                                        <i></i>
+                                    </div>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="icon-group cc-permissions">
+                            <a ng-if="!sessionEnded" ng-click="groupGenericToggle(groupIndex, $index, 'groupVideoEnabled')" class="tooltip">
+                                <i ng-class="(user.groupVideoEnabled == true) ? 'far fa-video active' : 'far fa-video inactive'"></i>
+                                <div class="top" style="width:200px">
+                                    <p>Video permission</p>
+                                    <i></i>
+                                </div>
+                            </a>
+                            <a ng-if="!sessionEnded" ng-click="groupGenericToggle(groupIndex, $index, 'groupAudioEnabled')" class="tooltip">
+                                <i ng-class="(user.groupAudioEnabled == true) ? 'far fa-microphone active' : 'far fa-microphone inactive'"></i>
+                                <div class="top" style="width:200px">
+                                    <p>Audio permission</p>
+                                    <i></i>
+                                </div>
+                            </a>
+                            <a ng-if="!sessionEnded" ng-click="groupGenericToggle(groupIndex, $index, 'groupScreenShareEnabled')" class="tooltip">
+                                <i ng-class="(user.groupScreenShareEnabled == true) ? 'far fa-desktop active' : 'far fa-desktop inactive'"></i>
+                                <div class="top" style="width:260px">
+                                    <p>Screen share permission</p>
+                                    <i></i>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="icon-group cc-interaction"></div>
+                        <div class="cc-delete"></div>
+                    </div>
+                </div>
+            </li>
+           
+        </ul>
+        <div style="display: flex; margin: 15px;">
+          
+                <input type="text" ng-model="groupToAdd" ng-disabled="disableAddGroup" class="cc-group-input form-control" placeholder="Add a name to create a new group" />
+                <button type="button" class="button button--success cc-group-button" title="Add a group name" ng-click="addGroup()" ng-disabled="groupToAdd == '' || disableAddGroup">Add group</button>
+          
+        </div>
+    </div>
+
+    <div id="btnTutorCommand" class="Footer__Block tooltip" ng-click="toggle()" ng-if="!isOneToOne"
+         ng-class="[helpRequested && !sessionEnded ? 'notificationLabel' : 'label', isTutorCommandOpen ?'active-status-green':'inActive-status-white']">
+        <div class="Button_Icon">
+            <i class="fas fa-sliders-up fa-lg" aria-hidden="true"></i>
+            <span class="status status--fixed status--textNo status--blink" ng-if="totalHelpNeeded() > 0">{{totalHelpNeeded()}}</span>
+            <!--<svg width="18" height="20" viewBox="0 0 18 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M9 4C8.448 4 8 3.552 8 3C8 2.448 8.448 2 9 2C9.552 2 10 2.448 10 3C10 3.552 9.552 4 9 4ZM12 3C12 1.346 10.654 0 9 0C7.346 0 6 1.346 6 3C6 4.302 6.839 5.401 8 5.815V19C8 19.553 8.447 20 9 20C9.553 20 10 19.553 10 19V5.815C11.161 5.401 12 4.302 12 3ZM3 16C2.448 16 2 15.552 2 15C2 14.448 2.448 14 3 14C3.552 14 4 14.448 4 15C4 15.552 3.552 16 3 16ZM4 12.185V1C4 0.447 3.553 0 3 0C2.447 0 2 0.447 2 1V12.185C0.839 12.599 0 13.698 0 15C0 16.302 0.839 17.401 2 17.815V19C2 19.553 2.447 20 3 20C3.553 20 4 19.553 4 19V17.815C5.161 17.401 6 16.302 6 15C6 13.698 5.161 12.599 4 12.185ZM15 12C14.448 12 14 11.552 14 11C14 10.448 14.448 10 15 10C15.552 10 16 10.448 16 11C16 11.552 15.552 12 15 12ZM18 11C18 9.698 17.161 8.599 16 8.185V1C16 0.447 15.553 0 15 0C14.447 0 14 0.447 14 1V8.185C12.839 8.599 12 9.698 12 11C12 12.302 12.839 13.401 14 13.815V19C14 19.553 14.447 20 15 20C15.553 20 16 19.553 16 19V13.815C17.161 13.401 18 12.302 18 11Z" fill="#222B45" />
+            </svg>-->
+
+            <div class="top" style="width: 200px;">
+                <p>{{sessionEnded ? 'Tutor Command is not available out of class' : 'Tutor Command'}}</p>
+                <i></i>
+            </div>
+            <span style="margin-left:-14px">Command</span>
+        </div>
+    </div>
+</div>

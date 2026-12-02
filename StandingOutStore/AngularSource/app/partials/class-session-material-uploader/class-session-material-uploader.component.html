@@ -1,0 +1,68 @@
+﻿<ng-container *ngIf="uploaderShow">
+    <div class="title-block">
+        <img src="{{iconImg}}" alt="No Icon Image">
+        <h3 class="myTitleClassApply"> {{titleInput}}</h3>
+    </div>
+    <p class="uploadedTitlePTag myContentClassApply" style="font-size: 12px; line-height: 20px; white-space: pre-line;" innerHTML="{{subtitleInput}}"></p>
+
+    <div ng2FileDrop
+         [ngClass]="{'nv-file-over': dropZoneOver}"
+         (fileOver)="fileOver($event)"
+         [uploader]="uploader"
+         (onFileDrop)="fileDropped($event,type)"
+         (click)="fileInput.click()"
+         class="File-Uploader mb-7">
+        <h6>Click here to upload files or drag 'n' drop</h6>
+    </div>
+    <input type="file" #fileInput ng2FileSelect [uploader]="uploader" style="display:none;" (change)="fileDropped($event,type)" multiple />
+    <div class="form-row mb-21" *ngIf="sessionDocuments?.length > 0">
+        <p *ngIf="type == 'Master'" class="share-msg">Click the share icon to distribute documents. </p>
+        <p *ngIf="type != 'Master'" class="share-msg">&nbsp; </p>
+        <!--<p style="line-height: 20px; width: 100%; text-align: center; font-size: 20px; font-weight: bold; background: lightgray; margin-top: 0; margin-bottom: 0; padding-bottom: 15px; "><br />
+        {{type}}
+        </p>-->
+        <table class="doc-table">
+            <thead>
+                <tr>
+                    <th class="col-doc">Document</th>
+                    <th *ngIf="type != 'Tutor'">Share</th>
+                    <th *ngIf="type != 'Tutor' && type != 'Shared'">Assessment</th>
+                    <th>&nbsp;</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let sessionDocument of sessionDocuments">
+                    <td>
+                        <div class="doc-text">
+                            {{ truncateFileName(sessionDocument.name, type) }}
+                        </div>
+                    </td>
+                    <td>
+                        <i *ngIf="type == 'Master'" title="Master File" (click)="setPermissions(sessionDocument)" class="fas fa-share-square Cursor--pointer ml-auto mr-14" style=" font-size: 15px; color: #7FB4B4;"></i>
+                        <i *ngIf="type == 'Shared'" title="Share File" (click)="setPermissions(sessionDocument)" class="fas fa-share-square Cursor--pointer ml-auto mr-14" style=" font-size: 15px; color: #7FB4B4;"></i>
+                        <!--<i *ngIf="type == 'Tutor'" title="Tutor File" (click)="setPermissions(sessionDocument)" class="fas fa-share-square Cursor--pointer ml-auto mr-14" style=" font-size: 15px; color: #7FB4B4;"></i>-->
+                    </td>
+                    <td colspan="2"><input type="checkbox" name="assessmentChecked" *ngIf="type != 'Tutor' && type != 'Shared'" [(ngModel)]="sessionDocument.isChecked" (change)="onCheckboxChange($event,sessionDocument)" class="checkbox"></td>
+                    <td><i (click)="deleteSessionDocument(sessionDocument)" title="Delete" class="fa fa-trash Cursor--pointer" style="font-size: 15px; color:red;"></i></td>
+                </tr>
+            </tbody>
+        </table>
+
+
+        <!--<div class="col-12" *ngFor="let sessionDocument of sessionDocuments">
+            <div class="card mt-7">
+                <div class="card-body position-relative p-14">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <div class="d-block ml-14 fs-15 fw-700">{{sessionDocument.name}}</div>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <i *ngIf="type != 'Tutor'" title="Share File" (click)="setPermissions(sessionDocument)" class="fas fa-share-square Cursor--pointer ml-auto mr-14" style=" font-size: 21px; color: #000;"></i>
+                            <i (click)="deleteSessionDocument(sessionDocument)" title="Delete" class="fa fa-trash Cursor--pointer" style="font-size: 20px; color:red;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>-->
+    </div>
+</ng-container>

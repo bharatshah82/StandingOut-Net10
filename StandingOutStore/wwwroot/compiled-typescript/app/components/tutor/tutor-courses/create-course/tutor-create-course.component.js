@@ -1,0 +1,1944 @@
+"use strict";
+var __assign = (this && this.__assign) || function () {
+    __assign = Object.assign || function(t) {
+        for (var s, i = 1, n = arguments.length; i < n; i++) {
+            s = arguments[i];
+            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
+                t[p] = s[p];
+        }
+        return t;
+    };
+    return __assign.apply(this, arguments);
+};
+var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
+    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+    return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+var __metadata = (this && this.__metadata) || function (k, v) {
+    if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
+};
+var __spreadArray = (this && this.__spreadArray) || function (to, from) {
+    for (var i = 0, il = from.length, j = to.length; i < il; i++, j++)
+        to[j] = from[i];
+    return to;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.TutorCreateCourseComponent = void 0;
+var core_1 = require("@angular/core");
+var services_1 = require("../../../../services");
+var $ = require("jquery");
+var forms_1 = require("@angular/forms");
+var ngx_toastr_1 = require("ngx-toastr");
+var calender_scheduler_component_1 = require("../../../calender-scheduler/calender-scheduler.component");
+var course_upload_dialog_component_1 = require("../../../courses/course-upload-dialog/course-upload-dialog.component");
+var dialog_1 = require("@angular/material/dialog");
+var invite_student_dialog_component_1 = require("../../../courses/invite-student-dialog/invite-student-dialog.component");
+var subject_studylevel_create_dialog_component_1 = require("../../../subject-studylevel-setup/subject-studylevel-create-dialog/subject-studylevel-create-dialog.component");
+var google_link_modal_1 = require("../../../utilities/google-link-modal/google-link-modal");
+var save_confirm_dialog_component_1 = require("../../../courses/save-confirm/save-confirm-dialog.component");
+var helpers_1 = require("../../../../helpers");
+var sweetalert2_1 = require("sweetalert2");
+var TutorCreateCourseComponent = /** @class */ (function () {
+    function TutorCreateCourseComponent(subjectStudyLevelSetupService, tutorsService, dialog, coursesService, companyService, toastr, fb, subjectService, ClassSessionsService, StudyLevelsService, SubjectCategoriesService, sessionInvitesService, cdref, utilities) {
+        this.subjectStudyLevelSetupService = subjectStudyLevelSetupService;
+        this.tutorsService = tutorsService;
+        this.dialog = dialog;
+        this.coursesService = coursesService;
+        this.companyService = companyService;
+        this.toastr = toastr;
+        this.fb = fb;
+        this.subjectService = subjectService;
+        this.ClassSessionsService = ClassSessionsService;
+        this.StudyLevelsService = StudyLevelsService;
+        this.SubjectCategoriesService = SubjectCategoriesService;
+        this.sessionInvitesService = sessionInvitesService;
+        this.cdref = cdref;
+        this.utilities = utilities;
+        this.stripeCountry = stripeCountry;
+        this.subjectData = [];
+        this.tutorsData = [];
+        this.subjectCategories = [];
+        this.StudyLevels = [];
+        //selectedTutorsData: Array<any> = [];
+        this.selectedTutorsData = {};
+        this.selectedSubjectId = '';
+        this.selectedLevelText = '';
+        this.selectedLevelId = '';
+        this.selectedTutorId = '';
+        this.selectedSubjectCategoryId = '';
+        this.selectedClassSizeValue = 1;
+        this.showAvailabilityPopup = false;
+        this.started = false;
+        this.completed = false;
+        this.cancelled = false;
+        this.published = true;
+        this.alertMessage = alertMessage;
+        this.isCardExist = false;
+        this.errorObj = [{ 'key': 4, 'value': 'Please select level!' }, { 'key': 5, 'value': 'Please click next to save calendar changes!' }, { 'key': 6, 'value': 'Please enter course details!' }, { 'key': 8, 'value': 'Please enter lesson details!' }];
+        this.tutorAvailable = false;
+        this.gotTutors = false;
+        this.hasGoogleAccountLinked = false;
+        this.timeTableLessionId = '';
+        this.lessonTabs = ['Present & Future', 'Previous'];
+        this.selectedlessonTabs = this.lessonTabs[0];
+        this.incompleteStep = null;
+        this.dayList = [];
+        this.daysArray = [
+            { day: "Monday", status: false },
+            { day: "Tuesday", status: false },
+            { day: "Wednesday", status: false },
+            { day: "Thursday", status: false },
+            { day: "Friday", status: false },
+            { day: "Saturday", status: false },
+            { day: "Sunday", status: false }
+        ];
+        this.selectedEvent = [];
+        this.selectedDays = [];
+        this.CompanycompanyCourseFormSubmitted = false;
+        this.isCourseFormVisible = false;
+        this.maxRetry = 0;
+        this.courseId = '';
+        this.isUnder18Allowed = false;
+        this.isOver18Allowed = true;
+        this.allowedPrivateLesson = -1;
+        this.allowedPublicLesson = -1;
+        this.pricePerPersonEditAllowed = false;
+        this.maxSizeOfClass = 0;
+        this.minLessonPrice = 0;
+        this.isUploadGreenBtn = {};
+        this.sessionMediaCount = {};
+        //New variable
+        this.currentStep = 1;
+        this.editSlot = false;
+        this.stepMove = 0;
+        this.isFinished = "No";
+        this.isUpdateAndFinished = false;
+        this.isChangeDetected = false;
+        this.isUpdated = false;
+    }
+    Object.defineProperty(TutorCreateCourseComponent.prototype, "CompanyCourseFormCompanyControls", {
+        get: function () { return this.CompanyCourseForm.controls; },
+        enumerable: false,
+        configurable: true
+    });
+    ;
+    Object.defineProperty(TutorCreateCourseComponent.prototype, "contactFormGroup", {
+        // returns all form groups under contacts
+        get: function () {
+            return this.classSessions.get('contacts');
+        },
+        enumerable: false,
+        configurable: true
+    });
+    TutorCreateCourseComponent.prototype.onResize = function (event) {
+        this.screenSize = event.target.innerWidth;
+        if (this.screenSize <= 768) {
+            $('.fc-today-button').addClass('col-12');
+            $('.mfs').css('display', 'none');
+            $('#monthChangeButtons').css('display', 'block');
+        }
+        else {
+            $('.fc-today-button').removeClass('col-12');
+            //$('#monthChangeButtons').css('display', 'none');
+            $('.mfs').css('display', 'block');
+        }
+        if (this.screenSize >= 1300) {
+            $('.mfs').css('display', 'none');
+            // $('.fc-today-button').addClass('col-12');
+        }
+        else {
+            // $('.fc-today-button').removeClass('col-12');
+            $('.mfs').css('display', 'block');
+        }
+    };
+    TutorCreateCourseComponent.prototype.getScreenSize = function (event) {
+        this.scrHeight = window.innerHeight;
+        this.scrWidth = window.innerWidth;
+        if (this.scrWidth <= 1025) {
+            setTimeout(function () {
+                $('tr.fc-scrollgrid-section-body').eq(0).hide();
+                $('.mfs').css('display', 'none');
+                $('#monthChangeButtons').css('display', 'block');
+            }, 300);
+        }
+        else {
+            //$('#monthChangeButtons').css('display', 'none');
+            $('.mfs').css('display', 'block');
+        }
+        if (this.scrWidth >= 1350) {
+            setTimeout(function () {
+                $('.mfs').css('display', 'block');
+            }, 300);
+        }
+        if (this.scrWidth <= 768) {
+            setTimeout(function () {
+                $('.fc-today-button').addClass('col-12');
+                $('button.fc-today-button.fc-button.fc-button-primary.col-12').css('margin-left', '0');
+            }, 300);
+        }
+        else {
+            setTimeout(function () {
+                $('.fc-today-button').removeClass('col-12');
+            }, 300);
+        }
+    };
+    TutorCreateCourseComponent.prototype.ngOnInit = function () {
+        var _this = this;
+        $('.loading').show();
+        this.getScreenSize();
+        this.isCardExist = alertMessage.isCardExist;
+        //this.getMyCard();
+        if (localStorage.getItem('origin')) {
+            this.isUpdateAndFinished = true;
+        }
+        //this.subjectStudyLevelSetupService.getUserType()
+        //    .subscribe(success => {
+        //        this.userType = success;
+        //        if (this.userType == 'CompanyTutor') {
+        //            this.pricePerPersonEditAllowed = false;
+        //        }
+        //    }, error => {
+        //    });
+        this.selectedTutorId = null; ///change by dynamic tutor id
+        this.getAllSubject();
+        this.getTutorAvailability(this.selectedTutorId);
+        this.CompanyCourseForm = this.fb.group({
+            isUnder18: [false, [forms_1.Validators.required]],
+            courseType: ['0', [forms_1.Validators.required]],
+            startDate: [],
+            endDate: [],
+            requiresGoogleAccount: [false],
+            name: ['', [forms_1.Validators.required, forms_1.Validators.maxLength(60)]],
+            description: ['', [forms_1.Validators.maxLength(999)]],
+            subjectId: ['', [forms_1.Validators.required]],
+            subjectCategoryId: ['9df87a2b-c750-4870-8fd7-0a9360429098'],
+            studyLevelId: ['', [forms_1.Validators.required]],
+            maxClassSize: [1, [forms_1.Validators.required]],
+            pricePerPerson: [this.pricePerPerson, [forms_1.Validators.required, forms_1.Validators.min(this.minLessonPrice)]],
+            //pricePerPerson: [15, [Validators.required, Validators.min(5)]],
+            started: [false],
+            completed: [false],
+            cancelled: [false],
+            published: [true],
+            //companyId: [this.companyId],
+            classSessions: this.fb.array([])
+        });
+        // set classSessions to this field
+        this.classSessions = this.CompanyCourseForm.get('classSessions');
+        //to set empyt  from arry initially
+        ///this.classSessions.removeAt(0);
+        if (localStorage.getItem('courseId')) {
+            this.courseId = localStorage.getItem('courseId');
+            this.onCourseEdit(this.courseId);
+        }
+        else {
+            localStorage.clear();
+        }
+        this.currentStep = localStorage.getItem("currentStep") ? parseInt(localStorage.getItem("currentStep")) : 1;
+        this.stepMove = localStorage.getItem("stepMove") ? parseInt(localStorage.getItem("stepMove")) : 0;
+        this.isFinished = localStorage.getItem("isFinished") ? localStorage.getItem("isFinished") : "No";
+        if (this.currentStep == 9) {
+            $('body').css('background-image', "url('/')");
+        }
+        this.tutorsService.getSubScriptionFeatureByTutor().subscribe(function (res) {
+            //this.CompanyCourseForm.controls['maxClassSize'].setValue(res.tutorDashboard_CreateLesson_Session_MaxPersons);
+            //this.isUnder18Allowed = res.tutorDashboard_CreateCourse_Under18;
+            /*if(this.isUnder18Allowed){
+                this.CompanyCourseForm.controls.isUnder18.disable();
+
+            }*/
+            //this.isUnder18Allowed = false;
+            //this.maxSizeOfClass = 5;
+            _this.minLessonPrice = res.course_Lesson_MinLessonPrice;
+            _this.maxSizeOfClass = res.tutorDashboard_CreateLesson_Session_MaxPersons;
+            _this.allowedPrivateLesson = res.tutorDashboard_CreateCourse_PrivateLessonCount;
+            _this.allowedPublicLesson = res.tutorDashboard_CreateCourse_PublicLessonCount;
+        }, function (err) {
+        });
+        var courseId = new URL(location.href).searchParams.get("courseId");
+        this.timeTableLessionId = new URL(location.href).searchParams.get("lessonId");
+        //if (courseId) {
+        //    this.onCourseEdit(courseId);
+        //}
+    };
+    TutorCreateCourseComponent.prototype.ngAfterViewInit = function () {
+        var _a, _b;
+        if (alertMessage.paymentType == "Free") {
+            (_a = this.CompanyCourseForm.get('isUnder18')) === null || _a === void 0 ? void 0 : _a.disable();
+            (_b = document.querySelector('.free-sub')) === null || _b === void 0 ? void 0 : _b.classList.add('disabled-switch');
+        }
+        //if (this.currentStep == 5) {
+        //    this.calendarRef.addLessonButton();
+        //}
+    };
+    TutorCreateCourseComponent.prototype.ngAfterViewChecked = function () {
+        this.cdref.detectChanges();
+    };
+    // contact formgroup
+    TutorCreateCourseComponent.prototype.createContact = function (data, mode) {
+        if (mode === void 0) { mode = 'created'; }
+        var classSize;
+        var subjectCategoryId;
+        var subjectId;
+        var isUnder18;
+        var courseType;
+        var defValues = {
+            name: '',
+            subjectCategoryId: null,
+            requiresGoogleAccount: false,
+            lessonDescriptionBody: '',
+            classSessionId: null,
+            baseTutorDirectoryId: null,
+            sessionDirectoryName: null,
+            sessionDirectoryId: null,
+            baseStudentDirectoryId: null,
+            sharedStudentDirectoryId: null,
+            masterStudentDirectoryName: null,
+            masterStudentDirectoryId: null,
+        };
+        if (data && mode == 'created') {
+            var date = data._def.extendedProps.custom.date;
+            var time = data._def.title;
+            defValues.name = 'Lesson-' + date + '(' + time + ')',
+                classSize = parseInt(this.CompanyCourseForm.value.maxClassSize);
+            //this.selectedSubjectCategoryId = this.CompanyCourseForm.value.subjectCategoryId;
+            this.selectedSubjectId = this.CompanyCourseForm.value.subjectId;
+            isUnder18 = this.CompanyCourseForm.value.isUnder18;
+            courseType = this.CompanyCourseForm.value.courseType;
+            this.selectedLevelId = this.CompanyCourseForm.value.studyLevelId;
+            //this.getPricePerPerson(subjectId, this.selectedLevelId)
+        }
+        if (mode == 'edited') {
+            //data.startDate = this.utilities.getDateByTimeZone(data.startDate); //bb
+            //data.endDate = this.utilities.getDateByTimeZone(data.endDate); //bb
+            var tmpStartDate = data.startDate.split("T");
+            var tmpStartTime = tmpStartDate[1].split(":");
+            var tmpEndTime = (data.endDate.split("T")[1]).split(":");
+            date = tmpStartDate[0];
+            time = tmpStartTime[0] + ':' + tmpStartTime[1] + "-" + tmpEndTime[0] + ":" + tmpEndTime[1];
+            defValues = {
+                name: data.name,
+                subjectCategoryId: data.subjectCategoryId,
+                requiresGoogleAccount: data.requiresGoogleAccount ? data.requiresGoogleAccount : false,
+                lessonDescriptionBody: data.lessonDescriptionBody,
+                baseTutorDirectoryId: data.baseTutorDirectoryId,
+                sessionDirectoryName: data.sessionDirectoryName,
+                sessionDirectoryId: data.sessionDirectoryId,
+                baseStudentDirectoryId: data.baseStudentDirectoryId,
+                sharedStudentDirectoryId: data.sharedStudentDirectoryId,
+                masterStudentDirectoryName: data.masterStudentDirectoryName,
+                masterStudentDirectoryId: data.masterStudentDirectoryId,
+                classSessionId: data.classSessionId,
+            };
+            this.pricePerPerson = data.pricePerPerson;
+            classSize = this.editedCourse.maxClassSize;
+            //this.selectedSubjectCategoryId = this.editedCourse.subjectCategoryId;
+            this.selectedSubjectId = this.editedCourse.subjectId;
+            isUnder18 = this.editedCourse.isUnder18;
+            courseType = this.editedCourse.courseType;
+            this.selectedLevelId = this.editedCourse.studyLevelId;
+            this.selectedSubjectText = this.editedCourse.subjectName;
+            this.selectedLevelText = this.editedCourse.studyLevelName;
+        }
+        return this.fb.group({
+            name: [defValues.name, forms_1.Validators.compose([forms_1.Validators.required, forms_1.Validators.maxLength(60)])],
+            startDate: [date],
+            endDate: [date],
+            complete: [false],
+            masterFilesCopied: [false],
+            readMessagesTutor: [1],
+            ended: [false],
+            started: [false],
+            chatActive: [false],
+            hasEmailAttachment: [false],
+            maxPersons: [classSize],
+            pricePerPerson: [this.pricePerPerson, [forms_1.Validators.required, forms_1.Validators.min(this.minLessonPrice)]],
+            studyLevelId: [this.selectedLevelId],
+            subjectId: [this.selectedSubjectId],
+            subjectCategoryId: [defValues.subjectCategoryId],
+            isUnder16: [isUnder18 ? isUnder18 : false],
+            type: [courseType ? courseType : 0],
+            requiresGoogleAccount: [defValues.requiresGoogleAccount, forms_1.Validators.compose([forms_1.Validators.required])],
+            lessonDescriptionBody: [defValues.lessonDescriptionBody, [forms_1.Validators.maxLength(499)]],
+            baseTutorDirectoryId: [defValues.baseTutorDirectoryId],
+            sessionDirectoryName: [defValues.sessionDirectoryName],
+            sessionDirectoryId: [defValues.sessionDirectoryId],
+            baseStudentDirectoryId: [defValues.baseStudentDirectoryId],
+            sharedStudentDirectoryId: [defValues.sharedStudentDirectoryId],
+            masterStudentDirectoryName: [defValues.masterStudentDirectoryName],
+            masterStudentDirectoryId: [defValues.masterStudentDirectoryId],
+            leassonSubject: [this.selectedSubjectText],
+            leassonLevel: [this.selectedLevelText],
+            leassonTopic: [''],
+            leassonTime: [time],
+            startTime: [new Date(date + " " + time.split('-')[0])],
+            //leassonTime: [date],
+            classSessionId: [defValues.classSessionId]
+        });
+    };
+    // add a contact form group
+    TutorCreateCourseComponent.prototype.addContact = function (data) {
+        this.classSessions.push(this.createContact(data));
+    };
+    // remove contact from group
+    TutorCreateCourseComponent.prototype.removeContact = function (index) {
+        this.classSessions.removeAt(index);
+    };
+    // get the formgroup under contacts form array
+    TutorCreateCourseComponent.prototype.getContactsFormGroup = function (index) {
+        var formGroup = this.classSessions.controls[index];
+        return formGroup;
+    };
+    TutorCreateCourseComponent.prototype.setActive = function (day, status) {
+        this.daysArray.forEach(function (object) {
+            if (object.day == day.day) {
+                if (day.status == true) {
+                    day.status = false;
+                }
+                else {
+                    day.status = true;
+                }
+            }
+        });
+    };
+    //GetMyCreditCard
+    TutorCreateCourseComponent.prototype.getMyCard = function () {
+        var _this = this;
+        this.coursesService.getMyCard()
+            .subscribe(function (success) {
+            debugger;
+            _this.isCardExist = success;
+        }, function (error) {
+            console.log(error);
+        });
+    };
+    ;
+    //get all subjects list
+    TutorCreateCourseComponent.prototype.getAllSubject = function () {
+        var _this = this;
+        //this.subjectService.get()
+        this.subjectService.getTutorCompanysubjects()
+            .subscribe(function (success) {
+            _this.subjectData = success;
+            $('.loading').hide();
+        }, function (error) {
+        });
+    };
+    //get all study levels
+    //getStudyLevels() {
+    //    //this.StudyLevelsService.get()
+    //    this.StudyLevelsService.getTutorCompanyLevels()
+    //        .subscribe(success => {
+    //            this.StudyLevels = success;
+    //            $('.loading').hide();
+    //        }, error => {
+    //        });
+    //}
+    //get study levels on subject change
+    TutorCreateCourseComponent.prototype.getStudyLevels = function (id) {
+        var _this = this;
+        //this.StudyLevelsService.get()
+        this.StudyLevelsService.getTutorCompanyLevelsBySubject(id)
+            .subscribe(function (success) {
+            _this.StudyLevels = success;
+            $('.loading').hide();
+        }, function (error) {
+        });
+    };
+    //get class sessions (level)
+    TutorCreateCourseComponent.prototype.getPaged = function () {
+        var _this = this;
+        this.coursesService.getPaged(1)
+            .subscribe(function (success) {
+            _this.classSessionsData = success;
+            $('.loading').hide();
+        }, function (error) {
+            _this.classSessionsData = [];
+        });
+    };
+    TutorCreateCourseComponent.prototype.getEventsOnSidebar = function (eventObj, action) {
+        if (action === void 0) { action = "add"; }
+        if (action == 'add') {
+            var msg = '';
+            if (this.CompanyCourseForm.controls['subjectId'].value == "") {
+                this.currentStep = 3;
+                msg = 'Please select Subject!';
+                this.toastr.error(msg);
+                return;
+            }
+            else if (this.CompanyCourseForm.controls['studyLevelId'].value == "") {
+                this.currentStep = 4;
+                msg = 'Please select Level!';
+                this.toastr.error(msg);
+                return;
+            }
+        }
+        //let lessonType = this.CompanyCourseForm.controls['courseType'].value;
+        //if (lessonType == 1 && this.allowedPrivateLesson == this.classSessions.length && action == 'add') {
+        //    this.toastr.error('Over sequence limit for private lessons.');
+        //    return;
+        //}
+        //if (lessonType == 0 && this.allowedPublicLesson == this.classSessions.length && action == 'add') {
+        //    this.toastr.error('Over sequence limit for public lessons.');
+        //    return;
+        //}
+        var event = action == 'add' ? eventObj.event : eventObj;
+        if (event) {
+            var tmpChk = void 0;
+            tmpChk = this.selectedEvent.some(function (p, i) {
+                if (p.extendedProps.custom.date == event.extendedProps.custom.date &&
+                    p.title == event.title) {
+                    return true;
+                }
+            });
+            if (tmpChk) {
+                if (action == 'add') {
+                    this.toastr.warning('This event already selected!');
+                }
+                return;
+            }
+            if (action == 'add') {
+                this.calendarRef.newChange = true;
+                //this.incompleteStep = 5;
+                // this.addContact(event);
+                //var subjectId = this.CompanyCourseForm.value.subjectId;
+                //var studyLevelId = this.CompanyCourseForm.value.studyLevelId;
+                //set price per person
+                //this.getPricePerPerson(subjectId, studyLevelId, event);
+                this.addContact(event);
+                event.typeOfEvent = 'add';
+                this.isChangeDetected = true;
+            }
+            ;
+            event.newStDate = new Date(event.extendedProps.custom.date + " " + event.title.split('-')[0]);
+            this.selectedEvent.push(event);
+            //if (localStorage.getItem('courseId') && action == 'add') { 
+            //    //this.incompleteStep = 5;
+            //    //this.submitCompanyCourseForm(5);
+            //}
+            //if(action=='edit'){
+            this.sortLessonForm(action);
+            //}
+        }
+    };
+    TutorCreateCourseComponent.prototype.submitCompanyCourseForm = function (step) {
+        var _this = this;
+        if (this.incompleteStep != null) {
+            this.showErrorMessages(this.incompleteStep);
+            return;
+        }
+        //let d = new Date();
+        //let n = d.getTimezoneOffset() * -1;
+        //let offsetStr = Math.floor(n / 60) + ':' + n % 60;
+        var d = new Date();
+        //let n = d.getTimezoneOffset() * -1;
+        //let c: any = Math.floor(n / 60);
+        //if (c <= -10) {
+        //    c = Math.abs(c);
+        //} else {
+        //    c = (c < 10 ? '0' : '') + Math.abs(c);
+        //}
+        ////let offsetStr = c + ':' + n % 60;
+        //let ms: any = n % 60;
+        //ms = (ms < 10 ? '0' : '') + ms;
+        //let offsetStr = n < 0 ? '-' : '+';
+        //offsetStr += c + ':' + ms;
+        //var offset = new Date().getTimezoneOffset(), o = Math.abs(offset);
+        //var offsetStr = (offset < 0 ? "+" : "-") + ("00" + Math.floor(o / 60)).slice(-2) + ":" + ("00" + (o % 60)).slice(-2);
+        var offsetStr = this.utilities.getOffsetOfTimezone();
+        //let offsetStr = c + ':' + ms;
+        //let lessonType = this.CompanyCourseForm.controls['courseType'].value;
+        //if (lessonType == 1 && this.classSessions.length > this.allowedPrivateLesson ) {
+        //    this.toastr.error('Over sequence limit for private lessons.');
+        //    return;
+        //}
+        //if (lessonType == 0 && this.classSessions.length > this.allowedPublicLesson) {
+        //    this.toastr.error('Over sequence limit for public lessons.');
+        //    return;
+        //}
+        this.CompanyCourseForm.value.courseId;
+        this.CompanycompanyCourseFormSubmitted = true;
+        if (this.CompanyCourseForm.valid) {
+            var obj = __assign({}, this.CompanyCourseForm.getRawValue());
+            obj.creatorUserId = this.selectedTutorsData["userId"];
+            if (this.courseId) {
+                obj.courseId = this.courseId;
+            }
+            //obj.classSessions = obj.classSessions.map(c => {
+            //    let tt = c.leassonTime.split("-");
+            //    c.startDate = c.startDate + "T" + tt[0] + ":00+" + offsetStr;
+            //    c.endDate = c.endDate + "T" + tt[1] + ":00+" + offsetStr;
+            //    let d1: any = new Date(c.startDate);
+            //    let d2: any = new Date(c.endDate);
+            //    let diffMs = Math.abs(d2 - d1); // milliseconds between now & Christmas
+            //    let diffMins = Math.floor((diffMs / 1000) / 60); // minutes
+            //    
+            //    c.detailsDuration = diffMins;
+            //    return c;
+            //})
+            //lesson setup
+            var subjectId_1 = this.CompanyCourseForm.get('subjectId').value;
+            var studyLevelId_1 = this.CompanyCourseForm.get('studyLevelId').value;
+            var isFolderExistsCount_1 = 0;
+            var i_1 = 1;
+            obj.classSessions = obj.classSessions.map(function (c) {
+                c.name = _this.selectedSubjectText + '-' + _this.selectedLevelText + '-' + i_1;
+                i_1++;
+                var tt = c.leassonTime.split("-");
+                c.startDate = c.startDate + "T" + tt[0] + ":00";
+                c.endDate = c.endDate + "T" + tt[1] + ":00";
+                var d1 = new Date(c.startDate);
+                var d2 = new Date(c.endDate);
+                //let n = d1.getTimezoneOffset() * -1;
+                //let c1: any = Math.floor(n / 60);
+                //if (c1 <= -10) {
+                //    c1 = Math.abs(c1);
+                //} else {
+                //    c1 = (c1 < 10 ? '0' : '') +  Math.abs(c1);
+                //}
+                ////c1 = (c1 < 10 ? '0' : '') + c1;
+                ////let offsetStr = c + ':' + n % 60;
+                //let ms: any = n % 60;
+                //ms = (ms < 10 ? '0' : '') + ms;
+                ////let offsetStr = '+' + c1 + ':' + ms;
+                //let offsetStr = n < 0 ? '-' : '+';
+                //offsetStr += c1 + ':' + ms;
+                //var offset = new Date().getTimezoneOffset(), o = Math.abs(offset);
+                //var offsetStr = (offset < 0 ? "+" : "-") + ("00" + Math.floor(o / 60)).slice(-2) + ":" + ("00" + (o % 60)).slice(-2);
+                var offsetStr = _this.utilities.getOffsetOfTimezone(d1);
+                c.startDate = c.startDate + offsetStr;
+                c.endDate = c.endDate + offsetStr;
+                var diffMs = Math.abs(d2 - d1); // milliseconds between now & Christmas
+                var diffMins = Math.floor((diffMs / 1000) / 60); // minutes
+                c.detailsDuration = diffMins;
+                c.requiresGoogleAccount = _this.CompanyCourseForm.controls['requiresGoogleAccount'].value;
+                c.isUnder16 = _this.CompanyCourseForm.controls['isUnder18'].value;
+                c.ownerId = _this.selectedTutorsData["userId"];
+                c.subjectId = subjectId_1;
+                c.studyLevelId = studyLevelId_1;
+                if (!c.baseTutorDirectoryId) {
+                    isFolderExistsCount_1++;
+                }
+                return c;
+            });
+            if (obj.classSessions.length > 0 && isFolderExistsCount_1 > 0 && this.CompanyCourseForm.controls['requiresGoogleAccount'].value) {
+                $('#drive-loding').show();
+            }
+            else {
+                $('.loading').show();
+            }
+            if (obj.courseId) {
+                this.unsubScribeChanges();
+                this.isChangeDetected = false;
+                this.isUpdated = true;
+                this.companyService.updateCompanyCourse(obj)
+                    .subscribe(function (success) {
+                    //if any of slots has been used by any other users
+                    if (success.isClassSessionExist) {
+                        _this.classSessions.clear();
+                        _this.selectedEvent = [];
+                        _this.onCourseEdit(_this.courseId);
+                        _this.setCurrentStep(5);
+                        _this.toastr.warning('Some of your selected slots have already been taken! Please select available slots!');
+                        $('.loading').hide();
+                        return;
+                    }
+                    _this.CompanyCourseForm.reset();
+                    (_this.classSessions).clear();
+                    _this.setCourseForm(success);
+                    _this.editedCourse = success;
+                    _this.courseId = success.courseId;
+                    success.classSessions.sort(function (a, b) {
+                        return new Date(a.startDate).getTime() - new Date(b.startDate).getTime();
+                    });
+                    success.classSessions.map(function (c, i) {
+                        _this.sessionMediaCount[c.classSessionId] = c.sessionMediaCount > 0 ? true : false;
+                        _this.classSessions.push(_this.createContact(c, 'edited'));
+                        var tmpStartDate = c.startDate.split("T");
+                        var tmpStartTime = tmpStartDate[1].split(":");
+                        var tmpEndTime = (c.endDate.split("T")[1]).split(":");
+                        var ev = {
+                            start: new Date(c.startDate),
+                            title: tmpStartTime[0] + ':' + tmpStartTime[1] + "-" + tmpEndTime[0] + ":" + tmpEndTime[1],
+                            extendedProps: {
+                                custom: {
+                                    date: tmpStartDate[0]
+                                }
+                            }
+                        };
+                        _this.getEventsOnSidebar(ev, 'edit');
+                    });
+                    $('.loading').hide();
+                    $('#drive-loding').hide();
+                    _this.isUpdated = false;
+                    if (step == 12) {
+                        _this.toastr.success('Course updated successfully!');
+                        _this.coursesService.clearData();
+                        window.location.href = "/tutor/courses";
+                    }
+                    //this.onCourseEdit(obj.courseId);  
+                    //location.reload();
+                    //this.CompanyCourseForm.reset();
+                    //(async () => {
+                    //    await Promise.all(promises).then(resp => {
+                    //        this.isChangeDetected = false;
+                    //        this.preventChangeDetected = false;
+                    //        $('.loading').hide();
+                    //        $('#drive-loding').hide();
+                    //    }).catch(err => {
+                    //        $('.loading').hide();
+                    //        $('#drive-loding').hide();
+                    //    })
+                    //})();
+                }, function (error) {
+                    $('.loading').hide();
+                    $('#drive-loding').hide();
+                });
+            }
+            else {
+                this.companyService.saveCompanyCourse(obj)
+                    .subscribe(function (success) {
+                    //if any of slots has been used by any other users
+                    if (success.isClassSessionExist) {
+                        _this.classSessions.clear();
+                        _this.selectedEvent = [];
+                        _this.setCurrentStep(5);
+                        _this.toastr.warning('Some of your selected slots have already been taken! Please select available slots!');
+                        $('.loading').hide();
+                        return;
+                    }
+                    (_this.classSessions).clear();
+                    _this.editedCourse = success;
+                    _this.courseId = success.courseId;
+                    localStorage.setItem('courseId', _this.courseId);
+                    var promises = success.classSessions.map(function (c, i) {
+                        _this.sessionMediaCount[c.classSessionId] = c.sessionMediaCount > 0 ? true : false;
+                        _this.classSessions.push(_this.createContact(c, 'edited'));
+                        var tmpStartDate = c.startDate.split("T");
+                        var tmpStartTime = tmpStartDate[1].split(":");
+                        var tmpEndTime = (c.endDate.split("T")[1]).split(":");
+                        var ev = {
+                            start: new Date(c.startDate),
+                            title: tmpStartTime[0] + ':' + tmpStartTime[1] + "-" + tmpEndTime[0] + ":" + tmpEndTime[1],
+                            extendedProps: {
+                                custom: {
+                                    date: tmpStartDate[0]
+                                }
+                            }
+                        };
+                        _this.getEventsOnSidebar(ev, 'edit');
+                    });
+                    Promise.all(promises).then(function (resp) {
+                        $('.loading').hide();
+                        $('#drive-loding').hide();
+                    }).catch(function (err) {
+                        $('.loading').hide();
+                        $('#drive-loding').hide();
+                    });
+                    //let courseId = success;
+                    //this.onCourseEdit(courseId);
+                    //this.CompanyCourseForm.reset();
+                    if (step == 12) {
+                        _this.toastr.success('Course created successfully!');
+                        _this.coursesService.clearData();
+                        window.location.href = "/tutor/courses";
+                    }
+                }, function (error) {
+                    $('.loading').hide();
+                    $('#drive-loding').hide();
+                });
+            }
+        }
+    };
+    //lesson delete
+    TutorCreateCourseComponent.prototype.deletSelectedEvent = function (event, index, sortingType) {
+        var _this = this;
+        if (sortingType === void 0) { sortingType = 'yes'; }
+        if (!event) {
+            event = this.selectedEvent[index];
+        }
+        $('.loading').show();
+        var id = event.extendedProps.custom.date + "-" + event.title;
+        var ev = this.calendarRef.calendarApi.getEventById(id);
+        if (ev) {
+            //this.isChangeDetected = true;
+            var csp = ev.extendedProps.custom;
+            var custom = {
+                date: csp.date,
+                fromTime: csp.fromTime,
+                toTime: csp.toTime,
+                type: csp.type,
+                slotType: csp.slotType,
+                titleClass: 'ava-slot'
+            };
+            if (ev.extendedProps.custom.type == 'weekEvent') {
+                custom = {
+                    date: csp.date,
+                    fromTime: csp.fromTime,
+                    toTime: csp.toTime,
+                    type: 'weekEvent',
+                    selectedWeekIndex: csp.selectedWeekIndex,
+                    repeatedDays: csp.repeatedDays,
+                    noOfWeek: csp.noOfWeek,
+                    recurStart: csp.recurStart,
+                    slotType: 0,
+                    titleClass: 'ava-slot',
+                    originDate: csp.originDate
+                };
+            }
+            var event_1 = {
+                title: ev.title,
+                start: ev.start,
+                end: ev.end,
+                allday: false,
+                editable: false,
+                custom: custom,
+                id: ev.id
+            };
+            ev.remove();
+            this.calendarRef.calendarApi.addEvent(event_1);
+        }
+        //let classSessioId = this.getContactsFormGroup(index).controls['classSessionId'];
+        var classSessioId = this.getContactsFormGroup(index);
+        if (classSessioId) {
+            classSessioId = classSessioId.controls['classSessionId'];
+        }
+        if (classSessioId && classSessioId.value) {
+            this.coursesService.deleteLesson(classSessioId.value)
+                .subscribe(function (success) {
+                _this.submitCompanyCourseForm(_this.currentStep);
+                // $('.loading').hide();
+            }, function (error) {
+                $('.loading').hide();
+            });
+            this.toastr.success('Event deleted successfully!');
+        }
+        else {
+            $('.loading').hide();
+            this.toastr.success('Event deleted successfully!');
+        }
+        this.removeContact(index);
+        this.selectedEvent.splice(index, 1); //remove the mached object from the original array
+        if (this.selectedEvent.length == 0) {
+            //this.incompleteStep = 5;
+            this.calendarRef.newChange = true;
+            this.setCurrentStep(5);
+            setTimeout(function () {
+                _this.calendarRef.calendarApi.render();
+            }, 200);
+        }
+        if (sortingType == 'yes') {
+            this.sortLessonForm('delete');
+        }
+    };
+    TutorCreateCourseComponent.prototype.onSubjectChange = function ($event) {
+        if ($event) {
+            this.isChangeDetected = true;
+            //set incomplete step
+            if (localStorage.getItem('courseId')) {
+                this.incompleteStep = 4;
+            }
+            else {
+                this.incompleteStep = null;
+            }
+            this.selectedSubjectText = $event.target.options[$event.target.options.selectedIndex].text;
+            var id = $event.target.options[$event.target.options.selectedIndex].value;
+            this.getSubjectCategory(id);
+            if (id != this.selectedSubjectId) {
+                this.CompanyCourseForm.patchValue({ "studyLevelId": "" });
+                this.selectedSubjectId = id;
+                this.getStudyLevels(id);
+            }
+        }
+        else {
+            this.selectedSubjectText = this.editedCourse.subjectName;
+            this.getStudyLevels(this.editedCourse.subjectId);
+            this.getSubjectCategory(this.selectedSubjectId);
+        }
+        //this.getPricePerPersonOnClassSizeChange(this.selectedSubjectId, this.selectedLevelId, this.selectedClassSizeValue)
+        //to get the price for leasson
+        //let text, id;
+        //if ($event) {
+        //    text = $event.target.options[$event.target.options.selectedIndex].text;
+        //    id = $event.target.options[$event.target.options.selectedIndex].value;
+        //    this.selectedSubjectText = text;
+        //} else {
+        //    id = this.editedCourse.subjectId;
+        //}
+        //this.selectedSubjectText = text;
+        // this.selectedSubjectId = id;
+        //this.SubjectCategoriesService.getOptionsFiltered(id)
+        //    .subscribe(success => {
+        //        if (success != null) {
+        //            this.selectedSubjectId = id;
+        //            this.subjectCategories = success;
+        //        }
+        //    }, error => {
+        //    });
+        //this.currentStep = 4;
+        //this.getStudyLevels(id)
+    };
+    TutorCreateCourseComponent.prototype.onLevelChange = function (levelText, levelId) {
+        //this.isChangeDetected = true;
+        this.incompleteStep = null;
+        this.selectedLevelId = levelId;
+        this.selectedLevelText = levelText;
+        this.getPricePerPersonOnClassSizeChange(this.selectedSubjectId, this.selectedLevelId, this.selectedClassSizeValue);
+        //to get the price for leasson
+        //let levelText = $event.target.options[$event.target.options.selectedIndex].text;
+        //let levelId = $event.target.options[$event.target.options.selectedIndex].value;
+        //this.selectedLevelText = levelText;
+        //this.selectedLevelId = levelId;
+    };
+    TutorCreateCourseComponent.prototype.onClassSizeChange = function ($event) {
+        //to get the price for leasson
+        var text, id;
+        if ($event) {
+            //text = $event.target.options[$event.target.options.selectedIndex].text;
+            //this.selectedClassSizeValue = $event.target.options[$event.target.options.selectedIndex].value;
+            //this.selectedClassSizeValue = this.CompanyCourseForm.get('maxClassSize').value;
+            this.selectedClassSizeValue = $event._value;
+            this.getPricePerPersonOnClassSizeChange(this.selectedSubjectId, this.selectedLevelId, this.selectedClassSizeValue);
+            this.selectedClassSizeValue = $event.value;
+            this.CompanyCourseForm.patchValue({ 'maxClassSize': this.selectedClassSizeValue });
+            this.CompanyCourseForm.controls['maxClassSize'].markAsDirty();
+            this.isChangeDetected = true;
+        }
+    };
+    //get price per person
+    //getPricePerPerson(subjectId, studyLevelId, event) {
+    //    $('.loading').show();
+    //    this.getPriceObjectIds = {
+    //        //'CompanyId': this.companyId,
+    //        'SubjectId': subjectId,
+    //        'StudyLevelId': studyLevelId
+    //    };
+    //    this.companyService.getPricePerPerson(this.getPriceObjectIds)
+    //        .subscribe(success => {
+    //            this.pricePerPerson = success.pricePerPerson;
+    //        }, err => {
+    //        });
+    //}
+    // Get Subject Cagetory by Subject
+    TutorCreateCourseComponent.prototype.getSubjectCategory = function (id) {
+        var _this = this;
+        this.SubjectCategoriesService.getOptionsFiltered(id)
+            .subscribe(function (success) {
+            if (success != null) {
+                //this.selectedSubjectId = id;
+                _this.subjectCategories = success;
+            }
+        }, function (error) {
+        });
+    };
+    //get price per person
+    TutorCreateCourseComponent.prototype.getPricePerPerson = function (subjectId, studyLevelId, event) {
+        var _this = this;
+        $('.loading').show();
+        this.getPriceObjectIds = {
+            'SubjectId': subjectId,
+            'StudyLevelId': studyLevelId
+        };
+        this.companyService.getPricePerPerson(this.getPriceObjectIds)
+            .subscribe(function (success) {
+            $('.loading').hide();
+            if (_this.CompanyCourseForm.value.maxClassSize > 1) {
+                _this.pricePerPerson = success.groupPricePerPerson;
+            }
+            else {
+                _this.pricePerPerson = success.pricePerPerson;
+            }
+            //this.pricePerPerson = success.pricePerPerson;
+            _this.CompanyCourseForm.controls["pricePerPerson"].setValue(_this.pricePerPerson);
+            _this.addContact(event);
+            _this.sortLessonForm('edit');
+        }, function (err) {
+            $('.loading').hide();
+            _this.toastr.warning('Please select subject and level to get the price per person!');
+            return false;
+        });
+    };
+    //get price per person
+    TutorCreateCourseComponent.prototype.getPricePerPersonOnClassSizeChange = function (subjectId, studyLevelId, classSize) {
+        var _this = this;
+        if (this.selectedSubjectId && this.selectedLevelId) {
+            $('.loading').show();
+            this.getPriceObjectIds = {
+                'SubjectId': subjectId,
+                'StudyLevelId': studyLevelId
+            };
+            this.companyService.getPricePerPerson(this.getPriceObjectIds)
+                .subscribe(function (success) {
+                $('.loading').hide();
+                if (classSize > 1) {
+                    _this.pricePerPerson = success.groupPricePerPerson;
+                }
+                else {
+                    _this.pricePerPerson = success.pricePerPerson;
+                }
+                _this.CompanyCourseForm.controls["pricePerPerson"].setValue(_this.pricePerPerson);
+                _this.classSessions.controls.map(function (ev) {
+                    ev.patchValue({ "pricePerPerson": _this.pricePerPerson });
+                });
+            }, function (err) {
+                $('.loading').hide();
+                //this.toastr.warning('Please select subject and level to get the price per person!');
+                //return false;
+            });
+        }
+    };
+    //onTutorSelection($event) {
+    //    this.tutorAvailable = true;
+    //    $('.loading').show();
+    //    let id = $event.target.options[$event.target.options.selectedIndex].value;
+    //    this.selectedTutorId = id;
+    //    this.companyService.getTutorAvailabilities(id)
+    //        .subscribe(success => {
+    //            if (success != null) {
+    //                this.selectedTutorsData = success;
+    //                $('.loading').hide();
+    //            }
+    //        }, error => {
+    //        });
+    //}
+    //onTutorSelectionFromSearch(id) {
+    //    this.tutorAvailable = true;
+    //    $('.loading').show();
+    //    this.selectedTutorId = id;
+    //    this.companyService.getTutorAvailabilities(id)
+    //        .subscribe(success => {
+    //            if (success != null) {
+    //                this.selectedTutorsData = success;
+    //                $('.loading').hide();
+    //            }
+    //        }, error => {
+    //        });
+    //}
+    TutorCreateCourseComponent.prototype.getTutorAvailability = function (id) {
+        var _this = this;
+        this.tutorAvailable = true;
+        $('.loading').show();
+        this.selectedTutorId = id;
+        this.companyService.getTutorAvailabilities(id)
+            .subscribe(function (success) {
+            if (success != null) {
+                _this.selectedTutorsData = success;
+                _this.selectedTutorId = _this.selectedTutorsData.tutorId;
+                _this.dbsApprovalStatus = _this.selectedTutorsData['dbsApprovalStatus'];
+                if (_this.dbsApprovalStatus == 'Approved') {
+                    _this.isUnder18Allowed = true;
+                    //this.CompanyCourseForm.controls["isUnder18"].setValue(true);
+                }
+                else {
+                    _this.isUnder18Allowed = false;
+                    //this.CompanyCourseForm.controls["isUnder18"].setValue(false);
+                }
+                //set profileApprovalStatus
+                _this.profileApprovalStatus = _this.selectedTutorsData["profileApprovalStatus"];
+                _this.hasGoogleAccountLinked = _this.selectedTutorsData['hasGoogleAccountLinked'];
+                if (_this.hasGoogleAccountLinked) {
+                    //this.CompanyCourseForm.patchValue({ "requiresGoogleAccount": true });
+                    localStorage.removeItem('hasGoogleAccountLinked');
+                }
+                else {
+                    //this.CompanyCourseForm.patchValue({ "requiresGoogleAccount": false });
+                    localStorage.removeItem('hasGoogleAccountLinked');
+                }
+                //$('.loading').hide();
+            }
+        }, function (error) {
+        });
+    };
+    TutorCreateCourseComponent.prototype.onFileSelect = function (event) {
+        this.selectedFile = event.target.files[0];
+    };
+    TutorCreateCourseComponent.prototype.onKeyCourseTime = function (courseTime) {
+        this.courseTime = courseTime;
+    };
+    TutorCreateCourseComponent.prototype.onKeyWeeks = function (courseWeeks) {
+        this.searchCourseWeeks = courseWeeks;
+    };
+    TutorCreateCourseComponent.prototype.searchTutors = function () {
+        var _this = this;
+        this.selectedDays = [];
+        this.daysArray.forEach(function (object) {
+            if (object.status == true) {
+                _this.selectedDays.push(object.day);
+            }
+        });
+        this.searchParams = {
+            'selectedDays': this.selectedDays.toString(),
+            'courseTime': '0001-01-01T' + this.courseTime + 'Z',
+            'weeks': this.searchCourseWeeks
+        };
+        if (this.selectedDays && this.courseTime && this.searchCourseWeeks) {
+            $('.loading').show();
+            this.companyService.getAvailableCompanyTutors(this.searchParams)
+                .subscribe(function (success) {
+                if (success != null) {
+                    $('.loading').hide();
+                    _this.gotTutors = true;
+                    _this.tutorsGetFromSearch = success;
+                    $('.loading').hide();
+                }
+            }, function (error) {
+            });
+        }
+        else {
+            this.toastr.warning('Please select days, time and weeks');
+            return false;
+        }
+    };
+    //showCourseForm() {
+    //    if (Object.keys(this.selectedTutorsData).length == 0) {
+    //        this.toastr.warning('Your profile or dbs status not approved');
+    //        this.isCourseFormVisible = false;
+    //        return false;
+    //    }
+    //    let profileApprovalStatus = this.selectedTutorsData["profileApprovalStatus"];
+    //    let dbsApprovalStatus = this.selectedTutorsData["dbsApprovalStatus"]
+    //    if ((profileApprovalStatus == "Pending" && dbsApprovalStatus == "Pending")
+    //        || (profileApprovalStatus == "Pending" && dbsApprovalStatus == "Approved")
+    //        || (profileApprovalStatus == "Pending" && dbsApprovalStatus == "NotRequired")) {
+    //        this.toastr.warning('You are not allow to create a course');
+    //        this.isCourseFormVisible = false;
+    //        return false;
+    //    }
+    //    if ((profileApprovalStatus == "Approved" && dbsApprovalStatus == "Pending")) {
+    //        //under-18=false and over-18=true
+    //        this.isUnder18Allowed = false;
+    //        this.isOver18Allowed = true;
+    //    }
+    //    if ((profileApprovalStatus == "Approved" && dbsApprovalStatus == "Approved")) {
+    //        //under-18=true and over-18=true
+    //        this.isUnder18Allowed = true;
+    //        this.isOver18Allowed = true;
+    //    }
+    //    if ((profileApprovalStatus == "NotRequired" && dbsApprovalStatus == "NotRequired")) {
+    //        //under-18=false and over-18=true
+    //        this.isUnder18Allowed = false;
+    //        this.isOver18Allowed = true;
+    //    }
+    //    if ((profileApprovalStatus == "Approved" && dbsApprovalStatus == "NotRequired")) {
+    //        //under-18=false and over-18=true
+    //        this.isUnder18Allowed = false;
+    //        this.isOver18Allowed = true;
+    //    }
+    //    this.courseId = '';
+    //    let tutorAvailabilities = this.selectedTutorsData['tutorAvailabilities'];
+    //    this.selectedTutorsData['tutorAvailabilities'] = tutorAvailabilities;
+    //    this.isCourseFormVisible = true;
+    //    this.editedCourse = {};
+    //    this.selectedEvent = [];
+    //    (this.classSessions).clear();
+    //    //this.CompanyCourseForm.reset();
+    //    this.isUploadGreenBtn = {};
+    //}
+    TutorCreateCourseComponent.prototype.setCourseForm = function (res) {
+        var cType = {
+            'Public': 1,
+            'Private': 0
+        };
+        this.isCourseFormVisible = true;
+        this.editedCourse = res;
+        this.selectedEvent = [];
+        this.pricePerPerson = res.pricePerPerson;
+        this.CompanyCourseForm.patchValue({
+            name: res.name,
+            description: res.description,
+            isUnder18: res.isUnder18,
+            subjectId: res.subjectId,
+            subjectCategoryId: res.subjectCategoryId,
+            studyLevelId: res.studyLevelId,
+            maxClassSize: res.maxClassSize,
+            courseType: cType[res.courseType],
+            requiresGoogleAccount: res.requiresGoogleAccount,
+            pricePerPerson: res.pricePerPerson,
+            started: false,
+            completed: false,
+            cancelled: false,
+            published: true,
+        });
+        this.dbsApprovalStatus = res.dbsApprovalStatus;
+        this.isUnder18CheckForInvite = res.isUnder18;
+        this.selectedTutorId = res.tutorId;
+        this.selectedClassSizeValue = res.maxClassSize;
+        this.selectedSubjectId = res.subjectId;
+        this.selectedLevelId = res.studyLevelId;
+        this.onSubjectChange('');
+        this.subScribeChanges();
+    };
+    TutorCreateCourseComponent.prototype.onCourseEdit = function (courseId) {
+        var _this = this;
+        $('.loading').show();
+        (this.classSessions).clear();
+        this.isUploadGreenBtn = {};
+        this.courseId = courseId;
+        this.coursesService.getEditedCourse(courseId).subscribe(function (res) {
+            _this.setCourseForm(res);
+            //this.getSubjectCategory(this.selectedSubjectId); 
+            if (res.classSessions.length == 0) {
+                _this.calendarRef.newChange = false;
+                _this.setCurrentStep(5);
+                setTimeout(function () {
+                    _this.calendarRef.calendarApi.render();
+                }, 200);
+            }
+            res.classSessions.sort(function (a, b) {
+                return new Date(a.startDate).getTime() - new Date(b.startDate).getTime();
+            });
+            var pad = function (n) { return n < 10 ? ('0' + n) : n; };
+            res.classSessions.map(function (c, i) {
+                var stLength = c.startDate.length;
+                var edLength = c.endDate.length;
+                var stDateStr = c.startDate.substring(0, stLength - 6);
+                var edDateStr = c.endDate.substring(0, edLength - 6);
+                var currTimeZone = _this.utilities.getOffset() * 60;
+                var dateTimeZone = _this.utilities.getTimeZoneOfDate(c.startDate);
+                var stDate = new Date(stDateStr);
+                var edDate = new Date(edDateStr);
+                stDate.setTime(stDate.getTime() + ((currTimeZone - dateTimeZone) * 60000));
+                edDate.setTime(edDate.getTime() + ((currTimeZone - dateTimeZone) * 60000));
+                _this.utilities.adjustBookingTime(stDate, edDate);
+                var fromTime = pad(stDate.getHours()) + ":" + pad(stDate.getMinutes());
+                var toTime = pad(edDate.getHours()) + ":" + pad(edDate.getMinutes());
+                var dtStr = stDate.getFullYear() + '-' + pad(stDate.getMonth() + 1) + '-' + pad(stDate.getDate());
+                c.startDate = dtStr + "T" + fromTime;
+                c.endDate = dtStr + "T" + toTime;
+                _this.sessionMediaCount[c.classSessionId] = c.sessionMediaCount > 0 ? true : false;
+                _this.classSessions.push(_this.createContact(c, 'edited'));
+                //let tmpStartDate = c.startDate.split("T");
+                //let tmpStartTime = tmpStartDate[1].split(":");
+                //let tmpEndTime = (c.endDate.split("T")[1]).split(":");
+                //let dddd = c.startDate.length;
+                //let dateTimeZone = this.utilities.getTimeZoneOfDate(dddd);
+                //alert(this.utilities.getOffset());
+                var ev = {
+                    start: new Date(c.startDate),
+                    /*title: tmpStartTime[0] + ':' + tmpStartTime[1] + "-" + tmpEndTime[0] + ":" + tmpEndTime[1],*/
+                    title: fromTime + "-" + toTime,
+                    id: dtStr + "-" + fromTime + "-" + toTime,
+                    /*id: tmpStartDate[0] + '-' + tmpStartTime[0] + ':' + tmpStartTime[1] + "-" + tmpEndTime[0] + ":" + tmpEndTime[1],*/
+                    extendedProps: {
+                        custom: {
+                            //date: tmpStartDate[0]
+                            date: dtStr
+                        }
+                    }
+                };
+                _this.getEventsOnSidebar(ev, 'edit');
+            });
+            //this.CompanyCourseForm.valueChanges.subscribe(() => {
+            //    
+            //    for (const field in this.CompanyCourseForm.controls) {
+            //        if (this.CompanyCourseForm.controls[field].dirty && !this.isUpdated) {
+            //            this.isChangeDetected = true;
+            //        } 
+            //    }  
+            //});
+            if (_this.timeTableLessionId) {
+                _this.scrollTo(_this.timeTableLessionId);
+            }
+            $('.loading').hide();
+        }, function (err) {
+            $('.loading').hide();
+        });
+    };
+    TutorCreateCourseComponent.prototype.getFileUploadWindow = function (classSessionId, index) {
+        var _this = this;
+        {
+            var dialogRef = this.dialog.open(course_upload_dialog_component_1.CourseUploadDialogComponent, {
+                maxWidth: '90vw',
+                maxHeight: '85%',
+                //width: '100%',
+                panelClass: ["my-dialog", "myClass"],
+                autoFocus: false,
+                data: {
+                    classSessionId: classSessionId,
+                    selectedTutorId: this.selectedTutorId
+                }
+            });
+            dialogRef.componentInstance.passData.subscribe(function (classSessionRef) {
+                _this.isUploadGreenBtn[index] = classSessionRef.sessionMedias.length > 0 ? true : false;
+            });
+        }
+    };
+    //to update and create folders on drive if hasgoogleaccount true and on checked
+    TutorCreateCourseComponent.prototype.googleDriverFolderCreation = function (classSessionId, status, index) {
+        var _this = this;
+        if (classSessionId) {
+            $('.loading').show();
+            var googleRequiredParam = {
+                'classSessionId': classSessionId,
+                'status': status
+            };
+            this.coursesService.checkAndCreateGoogleDriverFolders(googleRequiredParam)
+                .subscribe(function (success) {
+                _this.getContactsFormGroup(index).controls['baseTutorDirectoryId'].setValue(success.baseTutorDirectoryId);
+                _this.getContactsFormGroup(index).controls['sessionDirectoryName'].setValue(success.sessionDirectoryName);
+                _this.getContactsFormGroup(index).controls['sessionDirectoryId'].setValue(success.sessionDirectoryId);
+                _this.getContactsFormGroup(index).controls['baseStudentDirectoryId'].setValue(success.baseStudentDirectoryId);
+                _this.getContactsFormGroup(index).controls['sharedStudentDirectoryId'].setValue(success.sharedStudentDirectoryId);
+                _this.getContactsFormGroup(index).controls['masterStudentDirectoryName'].setValue(success.masterStudentDirectoryName);
+                _this.getContactsFormGroup(index).controls['masterStudentDirectoryId'].setValue(success.masterStudentDirectoryId);
+                $('.loading').hide();
+            }, function (error) {
+                $('.loading').hide();
+            });
+        }
+    };
+    //get invite sutdents
+    TutorCreateCourseComponent.prototype.getInviteStudentsWindow = function ($event) {
+        if (!$event.target.checked) {
+            return;
+        }
+        var allowAccess;
+        if (this.editedCourse.companyId != null && this.editedCourse.companyStripeConnectAccountId != null && this.editedCourse.companyIDVerificationtStatus == "Approved") {
+            allowAccess = true;
+        }
+        else if (this.editedCourse.stripeConnectAccountId && this.editedCourse.tutorIDVerificationtStatus == "Approved") {
+            allowAccess = true;
+        }
+        else if (alertMessage.paymentType == "Free") {
+            allowAccess = true;
+        }
+        else {
+            allowAccess = false;
+        }
+        if ((this.editedCourse.started || this.editedCourse.published) && allowAccess && this.classSessions.controls.length > 0) {
+            localStorage.setItem('clasSize', this.maxSizeOfClass.toString());
+            var dialogRef = this.dialog.open(invite_student_dialog_component_1.InviteStudentDialogComponent, {
+                maxWidth: '80vw',
+                maxHeight: '90%',
+                width: '55%',
+                panelClass: ['myClass'],
+                data: {
+                    classSessionId: this.classSessions.controls[0].get('classSessionId').value,
+                    selectedTutorId: this.selectedTutorId,
+                    courseId: this.editedCourse.courseId,
+                    classSize: this.editedCourse.maxClassSize
+                }
+            });
+            dialogRef.afterClosed().subscribe(function () {
+                $event.target.checked = false;
+                localStorage.removeItem('clasSize');
+            });
+        }
+        else {
+            this.toastr.error('To invite students please complete your payouts details in the settings area.');
+            $event.target.checked = false;
+            return false;
+        }
+        //if (this.classSessions.controls.length > 0) {
+        //    localStorage.setItem('clasSize', this.maxSizeOfClass.toString());
+        //    const dialogRef = this.dialog.open(InviteStudentDialogComponent, {
+        //        maxWidth: '55vw',
+        //        width: '100%',
+        //        panelClass: ['myClass'],
+        //        data: {
+        //            classSessionId: this.classSessions.controls[0].get('classSessionId').value,
+        //            selectedTutorId: this.selectedTutorId
+        //        }
+        //    });
+        //    dialogRef.afterClosed().subscribe(() => {
+        //        $event.target.checked = false;
+        //        localStorage.removeItem('clasSize');
+        //    });
+        //}
+    };
+    TutorCreateCourseComponent.prototype.counterMaxSize = function (i) {
+        return new Array(i);
+    };
+    TutorCreateCourseComponent.prototype.sortLessonForm = function (action) {
+        this.selectedEvent.sort(function (a, b) {
+            return (a.start).getTime() - (b.start).getTime();
+        });
+        if (action == 'add' || action == 'delete') {
+            this.arrangeSerialNumberOnEvent();
+        }
+        //let tempFormArr = this.classSessions.value;
+        //tempFormArr.sort((a, b) => {
+        //    let fDate = new Date(a.startDate + " "+ a.leassonTime.split('-')[0]);
+        //    let sDate = new Date(b.startDate + " "+b.leassonTime.split('-')[0]);
+        //    return fDate.getTime() - sDate.getTime();
+        //});  
+        //this.classSessions.patchValue(tempFormArr);
+    };
+    TutorCreateCourseComponent.prototype.scrollTo = function (id) {
+        setTimeout(function () {
+            var elementList = document.getElementById(id);
+            var element = elementList;
+            element.scrollIntoView({ behavior: 'smooth' });
+        }, 500);
+    };
+    TutorCreateCourseComponent.prototype.finish = function () {
+        window.location.href = "/tutor/courses";
+    };
+    //----------------------------------------------------------new implements----------------------------------------------------
+    TutorCreateCourseComponent.prototype.setCurrentStep = function (step, moveNext, isSubmit) {
+        var _this = this;
+        if (moveNext === void 0) { moveNext = 'Y'; }
+        if (isSubmit === void 0) { isSubmit = true; }
+        debugger;
+        if (!this.isCardExist) {
+            this.toastr.error("Please complete card payment setup before proceeding!");
+            return;
+        }
+        var $container = $("html,body");
+        var $scrollTo = $('#scroolHere');
+        //$container.animate({ scrollTop: $scrollTo.offset().top - $container.offset().top + $container.scrollTop(), scrollLeft: 0 }, 300); 
+        $container.animate({ scrollTop: $scrollTo.offset().top - 10, scrollLeft: 0 }, 300);
+        //if (this.scrWidth >= 768) {
+        //    window.scrollTo(0, 0);
+        //    window.scrollTo(0, 0);
+        //}
+        $('body').css('background-image', "url('/images/oval-left.svg')");
+        if (this.currentStep == 5 && step != 5 && this.selectedEvent.length == 0) {
+            this.toastr.error("Please select at least one slot!");
+            return;
+        }
+        if (this.incompleteStep != null) {
+            step = this.incompleteStep;
+            this.currentStep = step;
+            this.showErrorMessages(this.incompleteStep);
+            //this.incompleteStep == null;
+            return;
+        }
+        if (this.calendarRef.newChange) {
+            if (this.currentStep == 5 && !isSubmit) {
+                this.toastr.error("Please save calendar data!");
+                return;
+            }
+            this.saveAvailability();
+            this.incompleteStep = null;
+            if (this.CompanyCourseForm.get("name").value) {
+                this.submitCompanyCourseForm(step);
+            }
+            ;
+            //this.toastr.error("Please save calendar data!");
+            //return;
+        }
+        if (step > this.currentStep && moveNext == 'N')
+            return;
+        switch (step) {
+            case 4:
+                {
+                    if (!this.checkSubject()) {
+                        return;
+                    }
+                    this.currentStep = step;
+                    break;
+                }
+            case 5:
+                {
+                    this.getScreenSize();
+                    if (!this.checkSubjectLevel()) {
+                        return;
+                    }
+                    setTimeout(function () {
+                        _this.calendarRef.calendarApi.render();
+                        /*this.calendarRef.addLessonButton();*/
+                    }, 200);
+                    this.currentStep = step;
+                    break;
+                }
+            case 6:
+                {
+                    if (isSubmit) {
+                        if (this.classSessions.controls.length == 0) {
+                            this.toastr.error("Please select at least one slot!");
+                            return;
+                        }
+                    }
+                    this.currentStep = step;
+                    break;
+                }
+            case 7:
+                {
+                    if (!this.checkCourseName()) {
+                        return;
+                    }
+                    if (isSubmit) {
+                        this.submitCompanyCourseForm(step);
+                    }
+                    this.currentStep = step;
+                    break;
+                }
+            case 8:
+                {
+                    if (isSubmit) {
+                        this.submitCompanyCourseForm(step);
+                    }
+                    sweetalert2_1.default.fire({
+                        title: "Confirm Lesson Price",
+                        html: "\n                                    <div style=\"text-align: left; line-height: 1.6;\">\n                                        <p>Please check the lesson price before continuing.</p>\n\n                                        <p>\n                                            <strong>If you are taking payment externally?</strong><br>\n                                            Click <strong>Edit Price</strong> and set the lesson price to <strong>" + stripeCountry.currencySymbol + "0</strong>.\n                                        </p>\n\n                                        <p>\n                                            <strong>If you are taking payment through 2utoring?</strong><br>\n                                            Check that the displayed price is correct. If it is, click\n                                            <strong>Continue</strong>. If you need to change it, click\n                                            <strong>Edit Price</strong>.\n                                        </p>\n                                    </div>\n                                ",
+                        icon: "info",
+                        position: "top-end",
+                        showCancelButton: true,
+                        confirmButtonText: "Edit Price",
+                        cancelButtonText: "Continue",
+                        confirmButtonColor: "#3085d6",
+                        cancelButtonColor: "#d33"
+                    }).then(function (result) {
+                        if (result.isConfirmed) {
+                            _this.pricePerPersonEditAllowed = true;
+                            setTimeout(function () {
+                                if (_this.pricePerPersonInput) {
+                                    _this.pricePerPersonInput.nativeElement.focus();
+                                    _this.pricePerPersonInput.nativeElement.select();
+                                }
+                            }, 100);
+                        }
+                    });
+                    this.currentStep = step;
+                    break;
+                }
+            case 9:
+                {
+                    if (!this.checkLessonDetails()) {
+                        return;
+                    }
+                    $('body').css('background-image', "url('/')");
+                    if (isSubmit) {
+                        this.submitCompanyCourseForm(step);
+                    }
+                    //if (this.classSessions.controls.length > 1 && this.profileApprovalStatus == 'Approved') {
+                    //    this.currentStep = step;
+                    //} else {
+                    //    this.toastr.error("At least two class sessions and profile approval required!");
+                    //    this.currentStep = 10;
+                    //}
+                    this.currentStep = step;
+                    break;
+                }
+            case 11: {
+                this.isFinished = "Yes";
+                localStorage.setItem("isFinished", this.isFinished);
+                this.currentStep = step;
+                break;
+            }
+            case 12:
+                {
+                    if (isSubmit) {
+                        this.emailObj = JSON.parse(localStorage.getItem('inviteEmailArray'));
+                        this.sendInviteEmail(this.emailObj);
+                        this.submitCompanyCourseForm(step);
+                        return;
+                    }
+                    break;
+                }
+            default:
+                this.currentStep = step;
+        }
+        if (step - 1 > this.stepMove) {
+            this.stepMove = step - 1;
+        }
+        if (step != 12) {
+            localStorage.setItem("currentStep", this.currentStep.toString());
+            localStorage.setItem("stepMove", this.stepMove.toString());
+        }
+    };
+    //popup for google link
+    TutorCreateCourseComponent.prototype.googleLink = function ($event) {
+        var _this = this;
+        if ($event.target.checked) {
+            if (!this.hasGoogleAccountLinked) {
+                localStorage.setItem('hasGoogleAccountLinked', '1');
+                var dialogRef = this.dialog.open(google_link_modal_1.GoogleLinkModal, {
+                    maxWidth: '50vw',
+                    //width: '100%',
+                    panelClass: ["myClass"],
+                    hasBackdrop: false,
+                    data: {
+                        'id': ''
+                    }
+                });
+                dialogRef.afterClosed().subscribe(function (showSnackBar) {
+                    if (showSnackBar) {
+                        $event.target.checked = false;
+                        _this.CompanyCourseForm.patchValue({ "requiresGoogleAccount": false });
+                        localStorage.removeItem('hasGoogleAccountLinked');
+                    }
+                });
+            }
+            else {
+                $('.loading').show();
+                this.coursesService.googleDrivePermission(this.selectedTutorId).subscribe(function (success) {
+                    if (!success) {
+                        $event.target.checked = false;
+                        _this.CompanyCourseForm.patchValue({ "requiresGoogleAccount": false });
+                        /*this.toastr.error('Permissions issue: Please logout and login back in with your linked gmail account, then when you will see the "See, edit, create, and delete all of your Google Drive files pop up" option. Please click on checkbox to give 2utoring permission.');*/
+                        _this.toastr.error('Permissions Issue. Please log out and log back in using sign in with google and your linked gmail account. When you see the pop up "2utoring wants additional access to your Google Account" click on continue or tick the check box to give 2utoring permission to "See, edit, create, and delete files.');
+                        $('.loading').hide();
+                    }
+                    else {
+                        $('.loading').hide();
+                    }
+                });
+            }
+        }
+    };
+    //send invite email at the time of create new course
+    TutorCreateCourseComponent.prototype.sendInviteEmail = function (sessionInvitesNew) {
+        this.sessionInvitesService.createMultiple(sessionInvitesNew)
+            .subscribe(function (success) {
+            //if (success != '') {
+            //    this.toastr.success('Invitation sent successfully!.');
+            //} else {
+            //    this.toastr.warning('No new invitation sent!');
+            //}
+            $('.loading').hide();
+        }, function (error) { });
+    };
+    //to open popup window add subject price
+    TutorCreateCourseComponent.prototype.addPriceForSubjects = function () {
+        var _this = this;
+        var dialogRef = this.dialog.open(subject_studylevel_create_dialog_component_1.SubjectStudylevelCreateDialogComponent, {
+            maxWidth: '60vw',
+            //width: '100%',
+            //height: '72%',
+            panelClass: ["myClass"],
+            autoFocus: false,
+            data: { 'minLessonPrice': this.minLessonPrice }
+        });
+        dialogRef.afterClosed().subscribe(function (showSnackBar) {
+            if (showSnackBar) {
+                _this.getAllSubject();
+            }
+        });
+    };
+    TutorCreateCourseComponent.prototype.addPriceForLevels = function () {
+        var _this = this;
+        var dialogRef = this.dialog.open(subject_studylevel_create_dialog_component_1.SubjectStudylevelCreateDialogComponent, {
+            maxWidth: '60vw',
+            //width: '100%',
+            //height: '72%',
+            panelClass: ["myClass"],
+            autoFocus: false,
+            data: {
+                'subjectId': this.selectedSubjectId,
+                'minLessonPrice': this.minLessonPrice
+            }
+        });
+        dialogRef.afterClosed().subscribe(function (showSnackBar) {
+            if (showSnackBar) {
+                _this.getAllSubject();
+                _this.getStudyLevels(_this.selectedSubjectId);
+                //this.CompanyCourseForm.controls.subjectId.setValue(this.selectedSubjectId);
+                _this.CompanyCourseForm.controls["subjectId"].setValue(_this.selectedSubjectId);
+            }
+        });
+    };
+    TutorCreateCourseComponent.prototype.checkSubject = function () {
+        var subjectId = this.CompanyCourseForm.get("subjectId").value;
+        if (!subjectId) {
+            this.toastr.error("Please select subject");
+            return false;
+        }
+        return true;
+        //if (subjectId != this.selectedSubjectId) {
+        //    this.CompanyCourseForm.patchValue({ "studyLevelId": "" });
+        //    this.selectedSubjectId = subjectId;
+        //    this.getStudyLevels(subjectId);
+        //}
+        //return true;
+        //if (this.currentStep - 1 > this.stepMove) {
+        //    this.stepMove = this.currentStep - 1
+        //}
+    };
+    TutorCreateCourseComponent.prototype.checkSubjectLevel = function () {
+        var studyLevelId = this.CompanyCourseForm.get("studyLevelId").value;
+        if (!studyLevelId) {
+            this.toastr.error("Please select level");
+            return false;
+        }
+        this.selectedLevelId = studyLevelId;
+        this.getPricePerPersonOnClassSizeChange(this.selectedSubjectId, this.selectedLevelId, this.selectedClassSizeValue);
+        return true;
+    };
+    TutorCreateCourseComponent.prototype.checkCourseName = function () {
+        var courseName = this.CompanyCourseForm.get("name").value;
+        if (!courseName) {
+            this.toastr.error("Please enter course name!");
+            return false;
+        }
+        else {
+            return true;
+        }
+    };
+    TutorCreateCourseComponent.prototype.checkLessonDetails = function () {
+        if (this.classSessions.valid) {
+            return true;
+        }
+        else {
+            this.toastr.error("Please enter lesson details!");
+            return false;
+        }
+    };
+    TutorCreateCourseComponent.prototype.setCourseType = function ($event) {
+        this.isChangeDetected = true;
+        if ($event.target.checked) {
+            //public =1
+            this.CompanyCourseForm.patchValue({ "courseType": 1 });
+            this.classSessions.controls.map(function (ev) {
+                ev.patchValue({ "type": 1 });
+            });
+        }
+        else {
+            //private =0
+            this.CompanyCourseForm.patchValue({ "courseType": 0 });
+            this.classSessions.controls.map(function (ev) {
+                ev.patchValue({ "type": 0 });
+            });
+        }
+    };
+    TutorCreateCourseComponent.prototype.getStartDate = function () {
+        if (this.classSessions.controls[0]) {
+            var sDate = this.classSessions.controls[0].get('startDate').value;
+            this.CompanyCourseForm.patchValue({ 'startDate': this.createCourseDate(new Date(sDate)) });
+            sDate = sDate.split('-').reverse().join('/');
+            return sDate;
+        }
+        else {
+            return '';
+        }
+    };
+    TutorCreateCourseComponent.prototype.getEndDate = function () {
+        if (this.classSessions.controls[this.classSessions.length - 1]) {
+            var eDate = this.classSessions.controls[this.classSessions.length - 1].get('endDate').value;
+            this.CompanyCourseForm.patchValue({ 'endDate': this.createCourseDate(new Date(eDate)) });
+            eDate = eDate.split('-').reverse().join('/');
+            return eDate;
+        }
+        else {
+            return '';
+        }
+    };
+    TutorCreateCourseComponent.prototype.getTotleLessonPrice = function () {
+        var totalPrice = 0;
+        this.classSessions.controls.map(function (ev) {
+            totalPrice = totalPrice + ev.get("pricePerPerson").value;
+        });
+        return totalPrice;
+    };
+    TutorCreateCourseComponent.prototype.createCourseDate = function (dt) {
+        var tzo = -dt.getTimezoneOffset(), dif = tzo >= 0 ? '+' : '-', pad = function (num) {
+            var norm = Math.floor(Math.abs(num));
+            return (norm < 10 ? '0' : '') + norm;
+        };
+        return dt.getFullYear() +
+            '-' + pad(dt.getMonth() + 1) +
+            '-' + pad(dt.getDate()) +
+            'T' + pad(dt.getHours()) +
+            ':' + pad(dt.getMinutes()) +
+            ':' + pad(dt.getSeconds()) +
+            dif + pad(tzo / 60) +
+            ':' + pad(tzo % 60);
+    };
+    TutorCreateCourseComponent.prototype.saveAvailability = function () {
+        var _this = this;
+        var obj = this.calendarRef.addedEvents;
+        if (this.calendarRef.deletedEvents.length > 0) {
+            Array.prototype.push.apply(obj, this.calendarRef.deletedEvents);
+        }
+        this.tutorsService.saveAvailability(obj).subscribe(function (success) {
+            //$('.loading').hide();
+            _this.calendarRef.newChange = false;
+        }, function (error) {
+            //$('.loading').hide();
+        });
+    };
+    TutorCreateCourseComponent.prototype.checkCourseNameOnBlur = function () {
+        var courseName = this.CompanyCourseForm.get("name").value;
+        if (!courseName) {
+            this.incompleteStep = 6;
+            return false;
+        }
+        else {
+            this.incompleteStep = null;
+            return true;
+        }
+    };
+    TutorCreateCourseComponent.prototype.checkLessonDetailsOnBlur = function () {
+        if (this.classSessions.valid) {
+            this.incompleteStep = null;
+            return true;
+        }
+        else {
+            this.incompleteStep = 8;
+            return false;
+        }
+    };
+    TutorCreateCourseComponent.prototype.setAgeRange = function ($event) {
+        if ($event.target.checked) {
+            this.CompanyCourseForm.controls["isUnder18"].setValue(true);
+        }
+        else {
+            this.CompanyCourseForm.controls["isUnder18"].setValue(false);
+        }
+    };
+    TutorCreateCourseComponent.prototype.showErrorMessages = function (nonCompleteStep) {
+        var _this = this;
+        this.errorObj.map(function (item) {
+            if (item.key == nonCompleteStep) {
+                _this.toastr.error(item.value);
+            }
+            ;
+        });
+    };
+    TutorCreateCourseComponent.prototype.addMoreLessons = function (stepCount) {
+        var _this = this;
+        this.setCurrentStep(stepCount);
+        setTimeout(function () {
+            _this.calendarRef.calendarApi.render();
+        }, 200);
+    };
+    TutorCreateCourseComponent.prototype.arrangeSerialNumberOnEvent = function () {
+        var _this = this;
+        if (localStorage.getItem('courseId') && !this.editedCourse) {
+            setTimeout(function () {
+                _this.arrangeSerialNumberOnEvent();
+            }, 1000);
+        }
+        var calendarNumber = {};
+        this.selectedEvent.forEach(function (s, i) {
+            var id = s.extendedProps.custom.date + "-" + s.title;
+            calendarNumber[id] = { serialNumber: i + 1, titleClass: 'ava-slot slot-active' };
+            var ev = _this.calendarRef.calendarApi.getEventById(id);
+            if (ev) {
+                var event_2 = ev.extendedProps.custom.type == 'dateEvent' ? _this.getSingleEvent(ev, i) : _this.getPatternEvent(ev, i);
+                ev.remove();
+                _this.calendarRef.calendarApi.addEvent(event_2);
+            }
+        });
+        localStorage.setItem('calendarSerialNumbar', JSON.stringify(calendarNumber));
+        this.calendarRef.calendarApi.render();
+    };
+    TutorCreateCourseComponent.prototype.getSingleEvent = function (ev, i) {
+        var event = {
+            title: ev.title,
+            start: ev.start,
+            end: ev.end,
+            allday: false,
+            editable: false,
+            custom: {
+                date: ev.extendedProps.custom.date,
+                fromTime: ev.extendedProps.custom.fromTime,
+                toTime: ev.extendedProps.custom.toTime,
+                type: 'dateEvent',
+                slotType: 2,
+                titleClass: 'ava-slot slot-active',
+                serialNumber: i + 1
+            },
+            id: ev.id
+        };
+        return event;
+    };
+    TutorCreateCourseComponent.prototype.getPatternEvent = function (ev, i) {
+        var event = {
+            title: ev.title,
+            start: ev.start,
+            end: ev.end,
+            allday: false,
+            editable: false,
+            id: ev.id,
+            custom: {
+                date: ev.extendedProps.custom.date,
+                fromTime: ev.extendedProps.custom.fromTime,
+                toTime: ev.extendedProps.custom.toTime,
+                type: 'weekEvent',
+                selectedWeekIndex: ev.extendedProps.custom.selectedWeekIndex,
+                repeatedDays: ev.extendedProps.custom.repeatedDays,
+                noOfWeek: ev.extendedProps.custom.noOfWeek,
+                recurStart: ev.extendedProps.custom.recurStart,
+                slotType: 0,
+                titleClass: 'ava-slot slot-active',
+                originDate: ev.extendedProps.custom,
+                serialNumber: i + 1
+            }
+        };
+        return event;
+    };
+    TutorCreateCourseComponent.prototype.exitCourse = function () {
+        var _this = this;
+        if (!this.isChangeDetected) {
+            window.location.href = "/tutor/courses";
+            return;
+        }
+        var dialogRef = this.dialog.open(save_confirm_dialog_component_1.SaveConfirmDialog, {
+            hasBackdrop: false,
+            data: {}
+        });
+        dialogRef.afterClosed().subscribe(function (showSnackBar) {
+            if (showSnackBar) {
+                _this.submitCompanyCourseForm(12);
+            }
+            else {
+                window.location.href = "/tutor/courses";
+            }
+        });
+    };
+    TutorCreateCourseComponent.prototype.unsubScribeChanges = function () {
+    };
+    TutorCreateCourseComponent.prototype.subScribeChanges = function () {
+        var _this = this;
+        this.subscription = this.CompanyCourseForm.valueChanges.subscribe(function () {
+            for (var field in _this.CompanyCourseForm.controls) {
+                if (_this.CompanyCourseForm.controls[field].dirty && !_this.isUpdated) {
+                    _this.isChangeDetected = true;
+                }
+            }
+        });
+    };
+    TutorCreateCourseComponent.prototype.resetCalendar = function () {
+        //
+        var temp = __spreadArray([], this.selectedEvent);
+        for (var i = temp.length - 1; i >= 0; i--) {
+            var a = temp[i];
+            if (a.typeOfEvent == 'add') {
+                this.deletSelectedEvent(a, i, 'no');
+            }
+        }
+        this.sortLessonForm('delete');
+    };
+    __decorate([
+        core_1.ViewChild('calendarRef', { static: false }),
+        __metadata("design:type", calender_scheduler_component_1.CalenderSchedulerComponent)
+    ], TutorCreateCourseComponent.prototype, "calendarRef", void 0);
+    __decorate([
+        core_1.ViewChild('pricePerPersonInput'),
+        __metadata("design:type", core_1.ElementRef)
+    ], TutorCreateCourseComponent.prototype, "pricePerPersonInput", void 0);
+    __decorate([
+        core_1.HostListener('window:resize', ['$event']),
+        __metadata("design:type", Function),
+        __metadata("design:paramtypes", [Object]),
+        __metadata("design:returntype", void 0)
+    ], TutorCreateCourseComponent.prototype, "onResize", null);
+    TutorCreateCourseComponent = __decorate([
+        core_1.Component({
+            selector: 'app-tutor-create-course',
+            templateUrl: './tutor-create-course.component.html',
+            styleUrls: ['./tutor-create-course.component.css']
+        }),
+        __metadata("design:paramtypes", [services_1.SubjectStudyLevelSetupService,
+            services_1.TutorsService,
+            dialog_1.MatDialog,
+            services_1.CoursesService,
+            services_1.CompanyService,
+            ngx_toastr_1.ToastrService,
+            forms_1.FormBuilder,
+            services_1.SubjectsService,
+            services_1.ClassSessionsService,
+            services_1.StudyLevelsService,
+            services_1.SubjectCategoriesService,
+            services_1.SessionInvitesService,
+            core_1.ChangeDetectorRef,
+            helpers_1.UtilitiesHelper])
+    ], TutorCreateCourseComponent);
+    return TutorCreateCourseComponent;
+}());
+exports.TutorCreateCourseComponent = TutorCreateCourseComponent;
+//# sourceMappingURL=tutor-create-course.component.js.map

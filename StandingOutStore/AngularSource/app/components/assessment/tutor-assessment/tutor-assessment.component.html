@@ -1,0 +1,293 @@
+﻿<div class="form-row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-start mt-14 mb-14 mb-lg-28">
+            <h1>All Assessments</h1>
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="filters">
+            <div class="col-12 col-lg-auto mb-14 mb-lg-0 d-flex align-items-center" style="margin-left: 53px;">
+                <label class="mb-0">Filter by ....</label>
+            </div>
+            <div class="col-12 col-lg-auto mb-14 mb-lg-0">
+                <input class="form-control" id="courseName" name="courseName" [(ngModel)]="searchModel.courseName" placeholder="Course Name" autocomplete="off" />
+            </div>
+            <div class="col-12 col-lg-auto mb-14 mb-lg-0">
+                <input class="form-control" id="level" name="level" [(ngModel)]="searchModel.studyLevelName" placeholder="Level" autocomplete="off" />
+            </div>
+            <div class="col-12 col-lg-auto mb-14 mb-lg-0">
+                <input class="form-control" id="startDate" name="startDate" [(ngModel)]="searchModel.startDate" placeholder="Start Date" [owlDateTimeTrigger]="xDate" [owlDateTime]="xDate" autocomplete="off" />
+                <owl-date-time #xDate></owl-date-time>
+            </div>
+            <div class="col-12 col-lg-auto mb-14 mb-lg-0">
+                <input class="form-control" id="student" name="student" [(ngModel)]="searchModel.studentName" placeholder="Student" autocomplete="off" />
+            </div>
+            <div class="col-12 col-lg-auto mb-14 mb-lg-0">
+                <input class="form-control" id="status" name="status" [(ngModel)]="searchModel.assessmentStatus" placeholder="Status" autocomplete="off" />
+            </div>
+            <div class="col-12 col-lg-auto mb-14 mb-lg-0">
+                <button class="btn btn-lg btn-success d-flex align-items-center justify-content-center w-100 w-lg-auto" type="button" id="button-search" (click)="reloadData()" style="height: calc(1.5em + 2rem + -3px)"><span class="w-100" style="margin-top: -3px">Search</span></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12">
+        <div class="table-overflow">
+            <table class="styled">
+                <thead>
+                    <tr>
+                        <th style="background-color: white;border-bottom: none;border-left: none;border-right: none;border-top: none;">
+
+                        </th>
+                        <th scope="col" *ngIf="area == 'Admin'">
+                            <span (click)="alterOrder('CourseName')">
+                                Course Name
+                                <span [hidden]="!(searchModel.sortType == 'CourseName' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                <span [hidden]="!(searchModel.sortType == 'CourseName' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                            </span>
+                        </th>
+                        <th scope="col">
+                            <span (click)="alterOrder('StudyLevelName')">
+                                Level
+                                <span [hidden]="!(searchModel.sortType == 'StudyLevelName' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                <span [hidden]="!(searchModel.sortType == 'StudyLevelName' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                            </span>
+                        </th>
+                        <th scope="col">
+                            <span (click)="alterOrder('SessionName')">
+                                Session
+                                <span [hidden]="!(searchModel.sortType == 'SessionName' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                <span [hidden]="!(searchModel.sortType == 'SessionName' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                            </span>
+                        </th>
+                        <th scope="col">
+                            <span (click)="alterOrder('StartDate')">
+                                Date &amp; Time
+                                <span [hidden]="!(searchModel.sortType == 'StartDate' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                <span [hidden]="!(searchModel.sortType == 'StartDate' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                            </span>
+                        </th>
+                        <th scope="col">
+                            <span (click)="alterOrder('StudentName')">
+                                Student
+                                <span [hidden]="!(searchModel.sortType == 'StudentName' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                <span [hidden]="!(searchModel.sortType == 'StudentName' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                            </span>
+                        </th>
+                        <th scope="col">
+                            <span (click)="alterOrder('Assessment')">
+                                Assessment
+                                <span [hidden]="!(searchModel.sortType == 'Assessment' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                <span [hidden]="!(searchModel.sortType == 'Assessment' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                            </span>
+                        </th>
+                        <th scope="col">
+                            <span (click)="alterOrder('SubmitedDate')">
+                                Submited date
+                                <span [hidden]="!(searchModel.sortType == 'SubmitedDate' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                <span [hidden]="!(searchModel.sortType == 'SubmitedDate' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                            </span>
+                        </th>
+                        <th scope="col">
+                            <span (click)="alterOrder('AssessmentStatus')">
+                                Status
+                                <span [hidden]="!(searchModel.sortType == 'AssessmentStatus' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                <span [hidden]="!(searchModel.sortType == 'AssessmentStatus' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                            </span>
+                        </th>
+                        <th scope="col">
+                            <span (click)="alterOrder('Grade')">
+                                Grade
+                                <span [hidden]="!(searchModel.sortType == 'Grade' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                <span [hidden]="!(searchModel.sortType == 'Grade' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                            </span>
+                        </th>
+                        <th scope="col">
+                            <span (click)="alterOrder('Mark')">
+                                Mark
+                                <span [hidden]="!(searchModel.sortType == 'Mark' && searchModel.order == 'DESC')" class="fas fa-caret-down"></span>
+                                <span [hidden]="!(searchModel.sortType == 'Mark' && searchModel.order != 'DESC')" class="fas fa-caret-up"></span>
+                            </span>
+                        </th>
+                        <th scope="col">
+                            <span>
+                                Action
+                            </span>
+                        </th>
+                        <th scope="col">
+                            <span>
+                                View
+                            </span>
+                        </th>
+                        <th scope="col">
+                            <span>
+                                Edit
+                            </span>
+                        </th>
+                        <th scope="col">
+                            <span>
+                                Download
+                            </span>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of results.data">
+                        <td style="background-color: white;border-bottom: none;border-left: none;border-right: none;border-top: none;">
+                            <i (click)="showAssessmentInfoBox(assessmentInfoBox,item)" aria-hidden="true" class="fa fa-info-circle" style="cursor: pointer; font-size: 20px; font-weight: normal;"></i>
+                        </td>
+                        <td>{{item.courseName}}</td>
+                        <td>{{item.studyLevelName}}</td>
+                        <td>{{item.sessionName}}</td>
+                        <td>{{item.startDate | date: 'dd/MM/yyyy hh:mma'}}</td>
+                        <td>{{item.studentName}}</td>
+                        <td>{{item.assessmentName}}</td>
+                        <td>{{item.submitedDate | date: 'dd/MM/yyyy hh:mma'}}</td>
+                        <td>{{item.assessmentStatus}}</td>
+
+                        <td>
+                            <span *ngIf="!item.isEdit">{{item.grade}}</span>
+                            <input *ngIf="item.isEdit" type="text" style="width:35px" [(ngModel)]="item.grade">
+                        </td>
+
+                        <td>
+                            <span *ngIf="!item.isEdit">{{item.mark}}%</span>
+                            <div class="mark-box" *ngIf="item.isEdit">
+                                <select [(ngModel)]="item.mark">
+                                    <option *ngFor="let item of [].constructor(101); let i = index"
+                                            [ngValue]="i">
+                                        {{ i }}%
+                                    </option>
+                                </select>
+                            </div>
+                        </td>
+
+                        <td *ngIf="item.assessmentStatus=='Submitted' || item.isEdit" (click)="confirmAssessment(item)"><span class="btn btn-primary btn-sm">Confirm</span></td>
+                        <td *ngIf="item.assessmentStatus=='Marked' && !item.isEdit"><span class="btn btn-info btn-sm">Marked</span></td>
+                        <td *ngIf="item.assessmentStatus=='Pending'"><span class="btn btn-danger btn-sm">Confirm</span></td>
+
+
+
+                        <td><i (click)="getFile(item,'View')" aria-hidden="true" class="fa fa-file" style="cursor: pointer; font-size: 20px; font-weight: normal;"></i></td>
+
+
+                        <!--<td><i (click)="alert('Edit')" aria-hidden="true" class="fa fa-pencil" style="cursor: pointer; font-size: 20px; font-weight: normal;"></i></td>-->
+                        <td>
+
+                            <!--<i *ngIf="item.assessmentStatus=='Pending' || item.assessmentStatus=='Marked' " class="fa fa-pencil no-edit"></i>-->
+                            <i *ngIf="!item.isEdit && item.assessmentStatus=='Marked'" (click)="editAssessment(item)" aria-hidden="true" class="fa fa-pencil" style="cursor: pointer; font-size: 20px; font-weight: normal;"></i>
+                            <i *ngIf="item.isEdit && item.assessmentStatus=='Marked'" (click)="saveAssessment(item)" aria-hidden="true" class="fa fa-check" style="cursor: pointer; font-size: 20px; color: green;"></i>
+                        </td>
+
+
+                        <td> <i (click)="getFile(item,'Download')" aria-hidden="true" class="fa fa-download" style="cursor: pointer; font-size: 20px; font-weight: normal;"></i></td>
+
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center Pagination mt-28" *ngIf="results.paged !== undefined && results.paged != null">
+            <span class="pagination-info">Page {{results.paged.page}} of {{results.paged.totalPages}}</span>
+            <ul class="pagination justify-content-end mb-0">
+                <li [class]="results.paged.page === 1 ? 'page-item disabled' : 'page-item'">
+                    <button (click)="previous()" class="page-link"><i class="fal fa-chevron-left"></i></button>
+                </li>
+                <li class="page-item"><a class="page-link" href="#">{{results.paged.page}}</a></li>
+                <li [class]="results.paged.page >= results.paged.totalPages ? 'page-item disabled' : 'page-item'">
+                    <button (click)="next()" class="page-link"><i class="fal fa-chevron-right"></i></button>
+                </li>
+            </ul>
+        </div>
+
+
+        <ng-template #assessmentInfoBox let-modal>
+
+            <div class="modal-header" style="display: flex; flex-direction: column; align-items: center; padding: 10px; border-bottom: 1px solid gray;">
+                <h5 class="modal-title">Assessment Info </h5>
+            </div>
+            <div class="modal-body">
+
+                <div class="info-container">
+                    <div class="info-row">
+                        <span class="label">Course Title</span>
+                        <span class="colon">:</span>
+                        <span class="value">{{ courseName }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Course Code</span>
+                        <span class="colon">:</span>
+                        <span class="value">{{ courseCode }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Module Leader</span>
+                        <span class="colon">:</span>
+                        <span class="value">{{ tName }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Student Name</span>
+                        <span class="colon">:</span>
+                        <span class="value">{{ sName }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Document Title</span>
+                        <span class="colon">:</span>
+                        <span class="value">{{ docName }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Shared Date</span>
+                        <span class="colon">:</span>
+                        <span class="value">
+                            {{ sharedDate | date: 'dd/MM/yyyy' }}
+                        </span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="label">Completion Date</span>
+                        <span class="colon">:</span>
+                        <span class="value">
+                            {{ completionDate | date: 'dd/MM/yyyy' }}
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; padding: 10px;">
+                <button class="btn btn-danger" (click)="modal.dismiss()">Close</button>
+            </div>
+
+        </ng-template>
+
+
+        
+
+    </div>
+    <!--<div class="col-2">
+        <div class="row mb-21">
+            <div class="card bxs-0 card--toRespond:small">
+                <div class="chat-header">
+                    David Smith
+                </div>
+
+                <div class="chat-body">
+                    <div class="message">
+                        Hello, everyone and welcome to your math's class.
+                    </div>
+
+                    <div class="message">
+                        Please open your whiteboards on the All tab.
+                    </div>
+                </div>
+
+                <div class="chat-footer">
+                    <input type="text" placeholder="Type a message">
+                    <button>Send</button>
+                </div>
+            </div>
+        </div>
+    </div>-->
+
+
+</div>
+

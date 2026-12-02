@@ -1,0 +1,265 @@
+﻿@using System.Text.RegularExpressions;
+@{
+    string OrgName = Context.User.FindFirst("_orgnm")?.Value;
+    string MyName = Context.User.FindFirst("_mynm")?.Value;
+}
+<script>
+    function noPageAlert() {
+        toastr.error('This page isno\'t available right now.');
+    }
+    function clearData() {
+        localStorage.removeItem('courseId');
+        localStorage.removeItem('currentStep');
+        localStorage.removeItem('stepMove');
+        localStorage.removeItem('isFinished');
+        localStorage.removeItem('origin');
+    }
+</script>
+<div class="_2u_header">
+    <header style="border-bottom: 1px solid #e3d7d7;">
+        <nav class="navbar navbar-expand-lg navbar-light">
+            @if (Regex.IsMatch(Context.Request.Path.Value.ToLower(), (@"\bregister\b")))
+            {
+                <a href="javascript:void(0);" class="navbar-brand"><img src="~/images/2utoring-logo.svg" height="47" alt="2utouring Logo" /></a>
+            }
+            else
+            {
+                @if (User.Identity.IsAuthenticated)
+                {
+                    <a asp-controller="Home" asp-action="Index" class="navbar-brand">
+                        <img src="/images/2utoring-logo.svg" height="47" alt="2utouring Logo">
+                    </a>
+                    <div style="width: 15%;">
+                        
+                        <!--<div data-hover="1" data-delay="0" class="_2u_nav-menu-link _2u_dropdown-no-spacing">
+                            <div class="_2u_dropdown-toggle w-dropdown-toggle">
+                                <div class="_2u_icon w-icon-dropdown-toggle"></div>
+                                <a href="javascript:void(0)" class="fs-18 fw-600 cl-dark">@OrgName</a>-->
+                                @*<P>Admin: @MyName</P>*@
+                            <!--</div>
+                            <nav class="_2u_dropdown-list w-dropdown-list">
+
+                            </nav>
+                        </div>-->
+                    </div>
+                    <div class="navbar-collapse">
+
+                        <div data-hover="1" data-delay="0" class="_2u_nav-menu-link _2u_dropdown-no-spacing w-dropdown">
+                            <div class="_2u_dropdown-toggle w-dropdown-toggle">
+                                <a asp-controller="Home" asp-action="Index" class="fs-18 fw-600 cl-dark">Dashboard</a>
+                            </div>
+
+                        </div>
+                        <div data-hover="1" data-delay="0" class="_2u_nav-menu-link _2u_dropdown-no-spacing w-dropdown">
+                            <div class="_2u_dropdown-toggle w-dropdown-toggle">
+                                <div class="_2u_icon w-icon-dropdown-toggle"></div>
+                                <a href="javascript:void(0)" class="fs-18 fw-600 cl-dark">Program Management</a>
+                            </div>
+                            <nav class="_2u_dropdown-list w-dropdown-list">
+                                @*<a asp-controller="Courses" asp-action="manage-course" class="_2u_nav-menu-link  w-dropdown-link">Courses builder</a>*@
+                                <a href="javascript:void(0)" class="_2u_nav-menu-link w-dropdown-link" onclick="clearData(); location.href='@Url.Action("manage-course","Courses")';">
+                                    Courses builder
+                                </a>
+                                <a asp-controller="Courses" asp-action="Index" class="_2u_nav-menu-link  w-dropdown-link">Courses</a>
+                                <a asp-controller="ClassSessions" asp-action="Index" class="_2u_nav-menu-link  w-dropdown-link">Sessions</a>
+                                <a href="javascript:void(0);" onclick="noPageAlert()" style="color: #c7c5c5;" class="_2u_nav-menu-link  w-dropdown-link">Enrolments</a>
+                                <a asp-area="Admin" asp-controller="Prices" asp-action="Index" class="_2u_nav-menu-link w-dropdown-link">Subject Pricing</a>
+
+                            </nav>
+                        </div>
+                        <div data-hover="1" data-delay="0" class="_2u_nav-menu-link _2u_dropdown-no-spacing w-dropdown">
+                            <div class="_2u_dropdown-toggle w-dropdown-toggle">
+                                <div class="_2u_icon w-icon-dropdown-toggle"></div>
+                                <a href="javascript:void(0)" class="fs-18 fw-600 cl-dark">People</a>
+                            </div>
+                            <nav class="_2u_dropdown-list w-dropdown-list">
+                                <a asp-controller="TutorStatus" asp-action="Index" class="_2u_nav-menu-link w-dropdown-link">Tutor Status</a>
+                                <a asp-controller="Tutors" asp-action="Index" class="_2u_nav-menu-link w-dropdown-link">Invite Tutors</a>
+                                <a asp-controller="Students" asp-action="Index" class="_2u_nav-menu-link w-dropdown-link">Invite Students</a>
+                                <a asp-controller="Admins" asp-action="Index" class="_2u_nav-menu-link w-dropdown-link">Admins</a>
+                                <a asp-area="Admin" asp-controller="Home" asp-action="CompanySupportGuides" class="_2u_nav-menu-link w-dropdown-link">Support Guides</a>
+                            </nav>
+                        </div>
+                        <div data-hover="1" data-delay="0" class="_2u_nav-menu-link _2u_dropdown-no-spacing w-dropdown">
+                            <div class="_2u_dropdown-toggle w-dropdown-toggle">
+                                <div class="_2u_icon w-icon-dropdown-toggle"></div>
+                                <a href="javascript:void(0)" class="fs-18 fw-600 cl-dark">Assessment</a>
+                            </div>
+                            <nav class="_2u_dropdown-list w-dropdown-list">
+                                <a asp-controller="Assessment" asp-action="Index" class="_2u_nav-menu-link w-dropdown-link">All Assessments</a>
+                                <a href="javascript:void(0);" onclick="noPageAlert()" style="color: #c7c5c5;" class="_2u_nav-menu-link w-dropdown-link">Live Now</a>
+                                <a href="javascript:void(0);" onclick="noPageAlert()" style="color: #c7c5c5;" class="_2u_nav-menu-link w-dropdown-link">Submissions</a>
+                                <a href="javascript:void(0);" onclick="noPageAlert()" style="color: #c7c5c5;" class="_2u_nav-menu-link w-dropdown-link">Results</a>
+                            </nav>
+                        </div>
+                        <div data-hover="1" data-delay="0" class="_2u_nav-menu-link _2u_dropdown-no-spacing w-dropdown">
+                            <div class="_2u_dropdown-toggle w-dropdown-toggle">
+                                <div class="_2u_icon w-icon-dropdown-toggle"></div>
+                                <a href="javascript:void(0)" class="fs-18 fw-600 cl-dark">Finance</a>
+                            </div>
+                            <nav class="_2u_dropdown-list w-dropdown-list">
+                                <a href="javascript:void(0);" onclick="noPageAlert()" style="color: #c7c5c5;" class="_2u_nav-menu-link w-dropdown-link">Overview</a>
+                                <a href="javascript:void(0);" onclick="noPageAlert()" style="color: #c7c5c5;" class="_2u_nav-menu-link w-dropdown-link">Transactions</a>
+                                <a asp-area="Admin" asp-controller="Settings" asp-action="Payout" class="_2u_nav-menu-link w-dropdown-link">Payouts</a>
+                                <a href="javascript:void(0);" onclick="noPageAlert()" style="color: #c7c5c5;" class="_2u_nav-menu-link w-dropdown-link">Credits</a>
+                                <a asp-controller="Earnings" asp-action="Index" class="_2u_nav-menu-link w-dropdown-link">Earnings</a>
+                            </nav>
+                        </div>
+                        <div data-hover="1" data-delay="0" class="_2u_nav-menu-link _2u_dropdown-no-spacing w-dropdown">
+                            <div class="_2u_dropdown-toggle w-dropdown-toggle">
+                                <div class="_2u_icon w-icon-dropdown-toggle"></div>
+                                <a href="javascript:void(0)" class="fs-18 fw-600 cl-dark">Analytics</a>
+                            </div>
+                            <nav class="_2u_dropdown-list w-dropdown-list">
+                                <a asp-controller="Safeguarding" asp-action="Index" class="_2u_nav-menu-link w-dropdown-link">Safe Guarding Report</a>
+                                <a href="javascript:void(0);" onclick="noPageAlert()" style="color: #c7c5c5;" class="_2u_nav-menu-link w-dropdown-link">Performance</a>
+                                <a href="javascript:void(0);" onclick="noPageAlert()" style="color: #c7c5c5;" class="_2u_nav-menu-link w-dropdown-link">Attendance</a>
+                                <a href="javascript:void(0);" onclick="noPageAlert()" style="color: #c7c5c5;" class="_2u_nav-menu-link w-dropdown-link">Revenue</a>
+                                <a href="javascript:void(0);" onclick="noPageAlert()" style="color: #c7c5c5;" class="_2u_nav-menu-link w-dropdown-link">Course Analytics</a>
+                                
+                            </nav>
+                        </div>
+                        <div data-hover="1" data-delay="0" class="_2u_nav-menu-link _2u_dropdown-no-spacing w-dropdown">
+                            <div class="_2u_dropdown-toggle w-dropdown-toggle">
+                                <div class="_2u_icon w-icon-dropdown-toggle"></div>
+                                <a href="javascript:void(0)" class="fs-18 fw-600 cl-dark">Settings</a>
+                            </div>
+                            <nav class="_2u_dropdown-list w-dropdown-list">
+                                <a href="javascript:void(0);" onclick="noPageAlert()" style="color: #c7c5c5;" class="_2u_nav-menu-link w-dropdown-link">Organisation</a>
+                                <a href="javascript:void(0);" onclick="noPageAlert()" style="color: #c7c5c5;" class="_2u_nav-menu-link w-dropdown-link">Divisions</a>
+                                <a asp-controller="Home" asp-action="CompanyProfile" class="_2u_nav-menu-link w-dropdown-link">Public Profile</a>
+                                <a href="/" class="_2u_nav-menu-link w-dropdown-link">Main website</a>
+                                <a href="javascript:void(0);" onclick="noPageAlert()" style="color: #c7c5c5;" class="_2u_nav-menu-link w-dropdown-link">Integrations (Google workspace)</a>
+                                <a asp-controller="Lms" asp-action="Index" class="_2u_nav-menu-link w-dropdown-link">LMS</a>
+                                <a href="javascript:void(0);" onclick="noPageAlert()" style="color: #c7c5c5;" class="_2u_nav-menu-link w-dropdown-link">Permission</a>
+                                <a asp-area="Admin" asp-controller="Settings" asp-action="Account" class="_2u_nav-menu-link w-dropdown-link">Account</a>
+                                <a asp-area="Admin" asp-controller="Settings" asp-action="Subscription" class="_2u_nav-menu-link w-dropdown-link">Subscription</a>
+                                <a asp-area="Admin" asp-controller="Settings" asp-action="TutorBankDetails" class="_2u_nav-menu-link w-dropdown-link">Tutor Bank Details</a>
+                                <a asp-area="Admin" asp-controller="Settings" asp-action="ChangePassword" class="_2u_nav-menu-link w-dropdown-link">Change Password</a>
+                                <a asp-area="Admin" asp-controller="Settings" asp-action="Cancel" class="_2u_nav-menu-link w-dropdown-link">
+                                    Close your account at 2utoring.com
+                                </a>
+                            </nav>
+                        </div>
+
+                    </div>
+                    @await Component.InvokeAsync("Profile", new { layotType = "Inner" })
+                }
+                else
+                {
+                    <a asp-route="SignIn" class="btn btn-accent btn-lg fs-15 fw-700 py-7 cl-white d-none d-lg-inline-block">Sign in</a>
+                }
+            }
+        </nav>
+    </header>
+</div>
+
+
+
+
+
+
+    @*<header>
+            <nav class="navbar navbar-expand-lg navbar-light">
+                <a class="navbar-brand w--current" href="/admin">
+                    <img src="/images/2utoring-logo.svg" height="47" alt="2utouring Logo">
+                </a>
+
+                <div class="collapse navbar-collapse">
+
+                    <ul class="navbar-nav mx-auto mt-21 mt-lg-0">
+                        <li class="nav-item my-7 my-lg-0 mx-lg-14 pvalid">
+
+                            <a class="nav-link hookup hookup--right fs-18 fw-600 cl-dark w--current" href="javascript:void(0)" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                Dashboard
+                            </a>
+                        </li>
+
+                        <li class="nav-item my-7 my-lg-0 mx-lg-14 pvalid">
+                            <a class="nav-link hookup hookup--right fs-18 fw-600 cl-dark dropdown-toggle" href="javascript:void(0)" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                Program Management
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                                <a class="dropdown-item" asp-controller="StudyLevels" asp-action="Index">Courses builder</a>
+                                <a class="dropdown-item" asp-controller="Subjects" asp-action="Index">Courses</a>
+                                <a class="dropdown-item" asp-controller="SubjectCategories" asp-action="Index">Enrolments</a>
+                                <a class="dropdown-item" asp-controller="SubjectCategories" asp-action="Index">Assessments</a>
+                            </div>
+                        </li>
+
+                        <li class="nav-item my-7 my-lg-0 mx-lg-14 pvalid">
+                            <a class="nav-link hookup hookup--right fs-18 fw-600 dropdown-toggle" href="javascript:void(0)" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                People
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                                <a class="dropdown-item" asp-controller="StudyLevels" asp-action="Index">Tutor Status</a>
+                                <a class="dropdown-item" asp-controller="Subjects" asp-action="Index">Tutors</a>
+                                <a class="dropdown-item" asp-controller="SubjectCategories" asp-action="Index">Students</a>
+                                <a class="dropdown-item" asp-controller="SubjectCategories" asp-action="Index">Admins</a>
+                            </div>
+                        </li>
+
+                        <li class="nav-item my-7 my-lg-0 mx-lg-14 pvalid">
+                            <a class="nav-link hookup hookup--right fs-18 fw-600 dropdown-toggle" href="javascript:void(0)" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                Assessment
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                                <a class="dropdown-item" asp-controller="StudyLevels" asp-action="Index">All Assessments</a>
+                                <a class="dropdown-item" asp-controller="Subjects" asp-action="Index">Live Now</a>
+                                <a class="dropdown-item" asp-controller="SubjectCategories" asp-action="Index">Submissions</a>
+                                <a class="dropdown-item" asp-controller="SubjectCategories" asp-action="Index">Results</a>
+                            </div>
+
+                        </li>
+
+                        <li class="nav-item my-7 my-lg-0 mx-lg-14 pvalid">
+                            <a class="nav-link hookup hookup--right fs-18 fw-600 dropdown-toggle" href="javascript:void(0)" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                Finance
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                                <a class="dropdown-item" asp-controller="StudyLevels" asp-action="Index">Overview</a>
+                                <a class="dropdown-item" asp-controller="Subjects" asp-action="Index">Transactions</a>
+                                <a class="dropdown-item" asp-controller="SubjectCategories" asp-action="Index">Payouts</a>
+                                <a class="dropdown-item" asp-controller="SubjectCategories" asp-action="Index">Credits</a>
+                            </div>
+
+                        </li>
+
+                        <li class="nav-item my-7 my-lg-0 mx-lg-14 pvalid">
+                            <a class="nav-link hookup hookup--right fs-18 fw-600 dropdown-toggle" href="javascript:void(0)" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                Analytics
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                                <a class="dropdown-item" asp-controller="StudyLevels" asp-action="Index">Performance</a>
+                                <a class="dropdown-item" asp-controller="Subjects" asp-action="Index">Attendance</a>
+                                <a class="dropdown-item" asp-controller="SubjectCategories" asp-action="Index">Revenue</a>
+                                <a class="dropdown-item" asp-controller="SubjectCategories" asp-action="Index">Course Analytics</a>
+                            </div>
+                        </li>
+
+                        <li class="nav-item my-7 my-lg-0 mx-lg-14 pvalid">
+                            <a class="nav-link hookup hookup--right fs-18 fw-600 dropdown-toggle" href="javascript:void(0)" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                Settings
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                                <a class="dropdown-item" asp-controller="StudyLevels" asp-action="Index">Organisation</a>
+                                <a class="dropdown-item" asp-controller="Subjects" asp-action="Index">Divisions</a>
+                                <a class="dropdown-item" asp-controller="SubjectCategories" asp-action="Index">Public Profile</a>
+                                <a class="dropdown-item" asp-controller="SubjectCategories" asp-action="Index">Integrations</a>
+                                <a class="dropdown-item" asp-controller="SubjectCategories" asp-action="Index">Permissions</a>
+                            </div>
+
+                        </li>
+
+                    </ul>
+                </div>
+                @if (!User.Identity.IsAuthenticated)
+                {
+                    <a asp-route="SignIn" class="btn btn-accent btn-lg fs-15 fw-700 py-7 cl-white d-none d-lg-inline-block">Sign in</a>
+                }
+                else
+                {
+                    @await Component.InvokeAsync("Profile", new { layotType = "Inner" })
+                }
+            </nav>
+        </header>*@

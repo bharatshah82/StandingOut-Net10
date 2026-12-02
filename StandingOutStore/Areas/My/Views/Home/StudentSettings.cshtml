@@ -1,0 +1,54 @@
+@{
+    ViewData["Title"] = "Settings";
+
+}
+
+@section meta{
+    <meta name="robots" content="noindex">
+    <meta name="title" content="@ViewData["Title"]" />
+    @*<meta name="description" content="[[METAREQUIRED]]" />
+        <meta name="keywords" content="[[METAREQUIRED]]" />*@
+
+}
+
+<app-root id="app-angular" app-mode="user-student-settings"></app-root>
+
+@section scripts{
+
+    <script type="text/javascript" src="https://js.stripe.com/v3/"></script>
+
+    <script type="text/javascript">
+        var title = '@ViewData["Title"]';
+    </script>
+
+    <environment names="Development">
+        <!-- Development versions of Angular (easier to debug) -->
+
+        <script type="text/javascript" src="~/lib/angular/runtime.js?v=@DateTime.Now.Ticks"></script>
+        <script type="text/javascript" src="~/lib/angular/polyfills.js?v=@DateTime.Now.Ticks"></script>
+        <script type="text/javascript" src="~/lib/angular/styles.js?v=@DateTime.Now.Ticks"></script>
+        <script type="text/javascript" src="~/lib/angular/vendor.js?v=@DateTime.Now.Ticks"></script>
+        <script type="text/javascript" src="~/lib/angular/main.js?v=@DateTime.Now.Ticks"></script>
+
+        @*<script  type="text/javascript" src="~/lib/angular/runtime.js?v=@DateTime.Now.Ticks"></script>
+            <script  type="text/javascript" src="~/lib/angular/polyfills.js?v=@DateTime.Now.Ticks"></script>
+            <script  type="text/javascript" src="~/lib/angular/styles.js?v=@DateTime.Now.Ticks"></script>
+            <script  type="text/javascript" src="~/lib/angular/vendor.js?v=@DateTime.Now.Ticks"></script>
+            <script  type="text/javascript" src="~/lib/angular/main.js?v=@DateTime.Now.Ticks"></script>*@
+    </environment>
+
+    <environment names="Staging,Production">
+
+        <script type="text/javascript" src="~/lib/angular/production/runtime.js?v=@DateTime.Now.Ticks"></script>
+        <script type="text/javascript" src="~/lib/angular/production/polyfills.js?v=@DateTime.Now.Ticks"></script>
+        <script type="text/javascript" src="~/lib/angular/production/styles.js?v=@DateTime.Now.Ticks"></script>
+        <script type="text/javascript" src="~/lib/angular/production/main.js?v=@DateTime.Now.Ticks"></script>
+
+
+        @*<script asp-append-version="true" type="text/javascript" src="~/lib/angular/production/runtime.js"></script>
+            <script asp-append-version="true" type="text/javascript" src="~/lib/angular/production/polyfills.js"></script>
+            <script asp-append-version="true" type="text/javascript" src="~/lib/angular/production/styles.js"></script>
+            <script asp-append-version="true" type="text/javascript" src="~/lib/angular/production/main.js"></script>*@
+    </environment>
+
+}

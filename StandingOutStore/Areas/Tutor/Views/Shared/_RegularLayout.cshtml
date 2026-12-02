@@ -1,0 +1,140 @@
+﻿@using System.Text.RegularExpressions;
+<div class="_2u_header">
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light">
+
+            <a asp-controller="Home" asp-action="Index" class="navbar-brand">
+                <img src="~/images/2utoring-logo.svg" height="47" alt="2utouring Logo">
+            </a>
+
+            @if (Regex.IsMatch(Context.Request.Path.Value.ToLower(), (@"\bregister\b")))
+            {
+
+            }
+            else
+            {
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+                        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                @if (!User.Identity.IsAuthenticated)
+                {
+                    <a asp-route="SignIn" class="btn btn-accent btn-lg fs-15 fw-700 py-7 cl-white d-none d-lg-inline-block">Sign in</a>
+                }
+                else
+                {
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav mx-auto mt-21 mt-lg-0">
+                            <li class="nav-item text-lg-center mx-lg-14 pvalid">
+                                <a href="/tutor" class="nav-link cl-dark d-lg-flex flex-column">
+                                    <i class="fs-21 d-none d-lg-block my-lg-7 mx-lg-auto fal fa-calendar-alt"></i>
+                                    <span class="fw-700">Timetable</span>
+                                </a>
+                            </li>
+                            <li class="nav-item text-lg-center mx-lg-14 pvalid">
+                                <a asp-area="Tutor" asp-controller="Students" asp-action="Index" class="nav-link cl-dark d-lg-flex flex-column">
+                                    <i class="fs-21 d-none d-lg-block my-lg-7 mx-lg-auto fal fa-user"></i>
+                                    <span class="fw-700">Students</span>
+                                </a>
+                            </li>
+                            <li class="nav-item text-lg-center mx-lg-14 pvalid">
+                                <a asp-area="Tutor" asp-controller="Courses" asp-action="Index" class="nav-link cl-dark d-lg-flex flex-column">
+                                    <i class="fs-21 d-none d-lg-block my-lg-7 mx-lg-auto fal fa-book"></i>
+                                    <span class="fw-700">Courses</span>
+                                </a>
+                            </li>
+                            @if (ViewBag.LMSUrl != null)
+                            {
+                                <li class="nav-item text-lg-center mx-lg-14 pvalid">
+                                    <a asp-area="Tutor" asp-controller="Lms" asp-action="View" class="nav-link cl-dark d-lg-flex flex-column">
+                                        <img src="~/images/lms.svg" style="padding: 3px; width: 35px;" />
+                                        <span class="fw-700">LMS</span>
+                                    </a>
+                                </li>
+                            }
+                            <li class="nav-item text-lg-center mx-lg-14 pvalid">
+                                <a asp-area="Tutor" asp-controller="Profile" asp-action="View" class="nav-link cl-dark d-lg-flex flex-column">
+                                    <i class="fs-21 d-none d-lg-block my-lg-7 mx-lg-auto fal fa-user-circle"></i>
+                                    <span class="fw-700">Profile</span>
+                                </a>
+                            </li>
+                            <li class="nav-item text-lg-center mx-lg-14 pvalid">
+                                <a asp-area="Tutor" asp-controller="Earnings" asp-action="Index" class="nav-link cl-dark d-lg-flex flex-column">
+                                    <i class="fs-21 d-none d-lg-block my-lg-7 mx-lg-auto fal fa-credit-card"></i>
+                                    <span class="fw-700">Earnings</span>
+                                </a>
+                            </li>
+                            <li class="nav-item text-lg-center mx-lg-14">
+                                <a asp-area="Tutor" asp-controller="Settings" asp-action="Index" class="nav-link cl-dark d-lg-flex flex-column pvalid">
+                                    <i class="fs-21 d-none d-lg-block my-lg-7 mx-lg-auto fal fa-cog"></i>
+                                    <span class="fw-700">Settings</span>
+                                </a>
+                            </li>
+                            <li class="nav-item text-lg-center mx-lg-14 pvalid">
+                                <a href="javascript:void(0)" onclick="DemoLesson()" class="nav-link cl-dark d-lg-flex flex-column">
+                                    <i class="fs-21 d-none d-lg-block my-lg-7 mx-lg-auto fal fa-chalkboard-teacher"></i>
+                                    <span class="fw-700">Demo Lesson</span>
+                                </a>
+                            </li>
+
+                            <li class="nav-item text-lg-center mx-lg-14 pvalid">
+                                <a href="/" class="nav-link cl-dark d-lg-flex flex-column">
+                                    <i class="fs-21 d-none d-lg-block my-lg-7 mx-lg-auto fal fa-arrow-left"></i>
+                                    <span class="fw-700">Back to site</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    @await Component.InvokeAsync("Profile", new { layotType = "Inner" })
+                }
+            }
+
+        </nav>
+    </header>
+    <div class="_2u_wrapper-2-header">
+        <div data-collapse="medium" data-animation="default" data-duration="400" data-doc-height="1" role="banner" class="_2u_navbar-2 w-nav" style="background:white">
+            <div class="_2u_container _2u_header w-container">
+                <a asp-controller="Home" asp-action="Index" class="_2u_brand-2 w-nav-brand"><img src="~/images/2utoring-logo.svg" loading="lazy" alt=""></a>
+
+
+
+                @if (Regex.IsMatch(Context.Request.Path.Value.ToLower(), (@"\bregister\b")))
+                {
+                }
+                else
+                {
+                    <nav role="navigation" class="_2u_nav-menu-3 w-nav-menu" style="background: white;">
+
+                        <div class="_2u_toolbar-links">
+                            <a href="/tutor" class="_2u_nav-menu-link w-nav-link pvalid" style="color: #363638 !important;">Timetable</a>
+                            <a asp-area="Tutor" asp-controller="Students" asp-action="Index" class="_2u_nav-menu-link w-nav-link pvalid" style="color: #363638 !important;">Students</a>
+                            <a asp-area="Tutor" asp-controller="Courses" asp-action="Index" class="_2u_nav-menu-link w-nav-link pvalid" style="color: #363638 !important;">Courses</a>
+                            <a asp-area="Tutor" asp-controller="Profile" asp-action="View" class="_2u_nav-menu-link w-nav-link pvalid" style="color: #363638 !important;">Profile</a>
+                            <a asp-area="Tutor" asp-controller="Earnings" asp-action="Index" class="_2u_nav-menu-link w-nav-link pvalid" style="color: #363638 !important;">Earnings</a>
+                            <a asp-area="Tutor" asp-controller="Settings" asp-action="Index" class="_2u_nav-menu-link w-nav-link pvalid" style="color: #363638 !important;">Settings</a>
+                            <a href="javascript:void(0)" onclick="DemoLesson()" class="_2u_nav-menu-link w-nav-link pvalid" style="color: #363638 !important;">Demo Lesson</a>
+                            <a href="/" class="_2u_nav-menu-link w-nav-link pvalid" style="color: #363638 !important;">Back to site</a>
+                        </div>
+                        <div class="_2u_toolbar-tools-2">
+                            @if (User.Identity.IsAuthenticated)
+                            {
+                                <a asp-route-controller="Account" asp-route-action="Logout" asp-route="default" class="_2u_nav-menu-link _2u_grey _2u_sec w-nav-link">Sign Out</a>
+                            }
+                            else
+                            {
+                                <a asp-route="SignIn" class="_2u_nav-menu-link _2u_grey _2u_sec w-nav-link">Sign In</a>
+                            }
+
+                        </div>
+                    </nav>
+                    @await Component.InvokeAsync("Profile", new { layotType = "Inner" })
+                    <div class="_2u_menu-button w-nav-button" id="mobilViewHeaderAfterLogin">
+                        <div class="w-icon-nav-menu" style="padding-top: 50%;"></div>
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+</div>

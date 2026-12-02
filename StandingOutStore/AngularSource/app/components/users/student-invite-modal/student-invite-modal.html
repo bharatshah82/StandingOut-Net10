@@ -1,0 +1,48 @@
+﻿<div class="modal-body py-35 px-21 px-lg-35">
+    <div class="d-flex align-items-start justify-content-between mb-35">
+        <div>
+            <div class="fs-28 fw-700 mb-7 cl-dark">Invite Students to register</div>
+            <br />
+            <div class="fs-18 fw-700 mb-7 cl-dark">Please select what type of student invite you want to send</div>
+            <div class="radio-item">
+                <input type="radio" id="ritem1" name="ageGroup" value="Over18" [(ngModel)]="selectedAgeGroup">
+                <label for="ritem1"> Student is Over 18</label>
+            </div>
+            <div class="radio-item">
+                <input type="radio" id="ritem2" name="ageGroup" value="Under18" [(ngModel)]="selectedAgeGroup">
+                <label for="ritem2"> Parent/Guardian of student who is under 18 and/or register multiple student from one house hold</label>
+            </div>
+        </div>
+        <button type="button" class="close" (click)="closeModal()">
+            <span>&times;</span>
+        </button>
+    </div>
+    <div>
+        <h3 class="fs-21 fw-700 cl-dark">Add email addresses</h3>
+        <!--<p class="fs-14 fw-500 cl-light">Seperate each email address using a comma</p>-->
+        <div class="d-flex align-items-center justify-content-between">
+            <p class="fs-14 fw-500 cl-light mb-0">
+                Seperate each email address using a comma
+            </p>
+
+            <!-- Upload button -->
+            <button type="button"
+                    class="btn btn-sm btn-primary"
+                    (click)="fileInput.click()">
+                Upload CSV
+            </button>
+
+            <!-- Hidden file input -->
+            <input #fileInput
+                   type="file"
+                   accept=".csv"
+                   style="display:none"
+                   (change)="onFileSelected($event)" />
+        </div>
+        <textarea class="form-control my-21" id="bulkEmailString" name="bulkEmailString" [(ngModel)]="bulkEmailString" rows="5" placeholder="Add emails, seperate each email address using a comma"></textarea>
+    </div>
+    <div class="d-flex align-items-start justify-content-between">
+        <a (click)="closeModal()" class="link-grey">Cancel</a>
+        <button type="button" (click)="submit()" class="btn btn-success btn-lg">Invite</button>
+    </div>
+</div>

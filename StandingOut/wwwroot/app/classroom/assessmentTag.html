@@ -1,0 +1,89 @@
+﻿
+<div class="popup-overlay" id="fileUploadPopup">
+    <div id="group" name="group" class="Modal Modal--upload" ng-init>
+        <div class="Modal__Header">
+            <button type="button" class="Modal__Close" ng-click="cancel()"><i class="fal fa-times-circle"></i></button>
+            <h2>Assessment</h2>
+        </div>
+        <div class="Modal__Content">
+         
+            <!--ng-style="submitted && !assessment.documentTitle ? {'background':'#f3f3f3'} : {'background':'#00800012'}"-->
+
+            <div class="grid-container">
+                <div class="grid-x">
+                    <div class="large-12 cell">
+
+                        <section class="form">
+
+                            <div class="grid-x grid-margin-x">
+                                <div class="large-12 cell" style="margin-bottom:20px;">
+                                    <label>Document Title:</label>
+                                    <span style=" color: red; font-size: 13px;padding-left: 10px;" ng-if="submitted && !assessment.documentTitle">
+                                        Document Title is required!
+                                    </span>
+                                    <input type="text" name="documenttitle" class="form-control" ng-model="assessment.documentTitle">
+
+                                </div>
+                                <div class="large-12 cell" style="margin-bottom:20px;">
+                                    <label class="form-label">Course Code:</label>
+                                    <span style=" color: red; font-size: 13px; padding-left: 10px;" ng-if="submitted && !assessment.courseCode">
+                                        Course Code is required!
+                                    </span>
+                                    <input type="text" name="coursecode"  class="form-control" ng-model="assessment.courseCode" />
+
+                                </div>
+                                <div class="large-12 cell" style="margin-bottom:20px;">
+                                    <label class="form-label">Module Leader:</label>
+                                    <span style=" color: red; font-size: 13px; padding-left: 10px;" ng-if="submitted && !assessment.moduleLeader">
+                                        Module Leader is required!
+                                    </span>
+                                    <input type="text" name="moduleleader" class="form-control" ng-model="assessment.moduleLeader" disabled style="cursor: not-allowed; background: #faf9f9; " />
+                                </div>
+
+                            </div>
+                            <div class="grid-x grid-margin-x">
+                                <div class="large-6 cell">
+                                    <label>Shared date:</label>
+                                    <input type="date" name="sharedate" class="form-control" ng-model="assessment.sharedDate" disabled style="background: #faf9f9; cursor: not-allowed; " />
+                                </div>
+                                <div class="large-6 cell">
+                                    <label>Completion date:</label>
+                                    <span style=" color: red; font-size: 13px; padding-left: 10px;" ng-if="submitted && !assessment.completionDate">
+                                        Completion date is required!
+                                    </span>
+                                    <input type="date" name="completiondate" class="form-control"  ng-model="assessment.completionDate" min="{{assessment.sharedDate}}" />
+
+                                </div>
+
+                            </div>
+                        </section>
+
+                    </div>
+
+                </div>
+            </div>
+
+
+
+
+
+
+
+
+
+        </div>
+
+        <div class="Modal__Footer">
+            <div class="Footer__Buttons">
+                <button class="button button--tertiary" type="button" ng-click="cancel()">Cancel</button>
+                <button class="button button--success" type="button" ng-click="submitAssessment()">Submit</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+
+
+

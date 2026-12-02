@@ -1,0 +1,38 @@
+﻿<div class="modal-body py-35 px-21 px-lg-35">
+    <div class="d-flex align-items-start justify-content-between mb-35">
+        <div>
+            <div class="fs-28 fw-700 mb-7 cl-dark">Invite Tutors</div>
+        </div>
+        <button type="button" class="close" (click)="closeModal()">
+            <span>&times;</span>
+        </button>
+    </div>
+    <div>
+        <h3 class="fs-21 fw-700 cl-dark">Add email addresses</h3>
+        <!--<p class="fs-14 fw-500 cl-light">Seperate each email address using a comma</p>-->
+        <div class="d-flex align-items-center justify-content-between">
+            <p class="fs-14 fw-500 cl-light mb-0">
+                Seperate each email address using a comma
+            </p>
+
+            <!-- Upload button -->
+            <button type="button"
+                    class="btn btn-sm btn-primary"
+                    (click)="fileInput.click()">
+                Upload CSV
+            </button>
+
+            <!-- Hidden file input -->
+            <input #fileInput
+                   type="file"
+                   accept=".csv"
+                   style="display:none"
+                   (change)="onFileSelected($event)" />
+        </div>
+        <textarea class="form-control my-21" id="bulkEmailString" name="bulkEmailString" [(ngModel)]="bulkEmailString" rows="5" placeholder="Add emails, separate each email address using a comma, click invite when you have finished. An email will be sent to each tutor from your company inviting them to register with you. To monitor their registration go to your Dashboard menu-People-Tutor Status"></textarea>
+    </div>
+    <div class="d-flex align-items-start justify-content-between">
+        <a (click)="closeModal()" class="link-grey">Cancel</a>
+        <button type="button" (click)="submit()" class="btn btn-success btn-lg">Invite</button>
+    </div>
+</div>

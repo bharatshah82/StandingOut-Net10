@@ -18,6 +18,10 @@
           "builder": "@angular-devkit/build-angular:browser",
           "showCircularDependencies": false,
           "options": {
+            "allowedCommonJsDependencies": [
+              "jquery",
+              "sweetalert2"
+            ],
             "outputPath": "wwwroot/lib/angular",
             "index": "./AngularSource/index.html",
             "main": "AngularSource/main.ts",

@@ -1,0 +1,50 @@
+Files moved to UnUsedFiles (classroom project: StandingOut)
+Format: original path (relative to StandingOut\)  ->  new path (relative to StandingOut\UnUsedFiles\)
+Total: 41 files, moved on Thursday, Dec 3, 2026
+
+HTML files (20)
+wwwroot\app\classroom\calculator.html  ->  wwwroot\app\classroom\calculator.html
+wwwroot\app\classroom\webcam.html  ->  wwwroot\app\classroom\webcam.html
+wwwroot\app\classroom\webcamPane.html  ->  wwwroot\app\classroom\webcamPane.html
+wwwroot\app\classroom\webcamV2-WidescreenMods.html  ->  wwwroot\app\classroom\webcamV2-WidescreenMods.html
+wwwroot\app\classroom\whiteboard_old.html  ->  wwwroot\app\classroom\whiteboard_old.html
+wwwroot\app\classroom\media1.html  ->  wwwroot\app\classroom\media1.html
+wwwroot\app\classroom\lms.html  ->  wwwroot\app\classroom\lms.html
+wwwroot\app\classroom\userguide.html  ->  wwwroot\app\classroom\userguide.html
+wwwroot\app\classroom\tutorCommand.html.bak  ->  wwwroot\app\classroom\tutorCommand.html.bak
+wwwroot\app\userGuides\student_classroom_guides.html  ->  wwwroot\app\userGuides\student_classroom_guides.html
+wwwroot\app\userGuides\tutor_classroom_guides.html  ->  wwwroot\app\userGuides\tutor_classroom_guides.html
+wwwroot\app\companys\company.html  ->  wwwroot\app\companys\company.html
+wwwroot\app\search\search.html  ->  wwwroot\app\search\search.html
+wwwroot\app\sessionSetup\setupDocuments.html  ->  wwwroot\app\sessionSetup\setupDocuments.html
+wwwroot\app\sessionSetup\setupGroups.html  ->  wwwroot\app\sessionSetup\setupGroups.html
+wwwroot\app\sessionSetup\setupMedia.html  ->  wwwroot\app\sessionSetup\setupMedia.html
+wwwroot\app\sessionMedia\sessionMediaModal-old.html  ->  wwwroot\app\sessionMedia\sessionMediaModal-old.html
+wwwroot\app\my\familyLinkAddModal.html  ->  wwwroot\app\my\familyLinkAddModal.html
+wwwroot\app\sessionGroup\sessionGroupModal.html  ->  wwwroot\app\sessionGroup\sessionGroupModal.html
+wwwroot\app\sessionSetup\documentPermissionsModal.html  ->  wwwroot\app\sessionSetup\documentPermissionsModal.html
+
+JavaScript and backup files (20)
+wwwroot\app\classroom\paneWebCam.controller.js  ->  wwwroot\app\classroom\paneWebCam.controller.js
+wwwroot\app\classroom\tutorCommand.controller.js.bak  ->  wwwroot\app\classroom\tutorCommand.controller.js.bak
+wwwroot\app\common\ioTabs.js  ->  wwwroot\app\common\ioTabs.js
+wwwroot\app\common\jquery.blink.js  ->  wwwroot\app\common\jquery.blink.js
+wwwroot\app\companys\company.controller.js  ->  wwwroot\app\companys\company.controller.js
+wwwroot\app\managementInfo\managementInfo.controller.js  ->  wwwroot\app\managementInfo\managementInfo.controller.js
+wwwroot\app\my\familyLinkAddModal.controller.js  ->  wwwroot\app\my\familyLinkAddModal.controller.js
+wwwroot\app\search\search.controller.js  ->  wwwroot\app\search\search.controller.js
+wwwroot\app\sessions\sessionIndex.controller.js  ->  wwwroot\app\sessions\sessionIndex.controller.js
+wwwroot\app\sessionGroup\sessionGroupModal.controller.js  ->  wwwroot\app\sessionGroup\sessionGroupModal.controller.js
+wwwroot\app\sessionSetup\documentPermissionsModal.controller.js  ->  wwwroot\app\sessionSetup\documentPermissionsModal.controller.js
+wwwroot\app\sessionSetup\setupDocuments.controller.js  ->  wwwroot\app\sessionSetup\setupDocuments.controller.js
+wwwroot\app\sessionSetup\setupGroups.controller.js  ->  wwwroot\app\sessionSetup\setupGroups.controller.js
+wwwroot\app\sessionSetup\setupMedia.controller.js  ->  wwwroot\app\sessionSetup\setupMedia.controller.js
+wwwroot\app\services\companys.service.js  ->  wwwroot\app\services\companys.service.js
+wwwroot\app\services\companyTutors.service.js  ->  wwwroot\app\services\companyTutors.service.js
+wwwroot\app\services\familyLinks.service.js  ->  wwwroot\app\services\familyLinks.service.js
+wwwroot\app\services\managementInfos.service.js  ->  wwwroot\app\services\managementInfos.service.js
+wwwroot\app\services\search.service.js  ->  wwwroot\app\services\search.service.js
+wwwroot\app\services\tutors.service.js  ->  wwwroot\app\services\tutors.service.js
+
+Other (1)
+wwwroot\js\app.min.js  ->  wwwroot\js\app.min.js

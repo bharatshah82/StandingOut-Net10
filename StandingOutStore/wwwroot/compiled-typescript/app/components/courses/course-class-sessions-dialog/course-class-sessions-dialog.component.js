@@ -20,7 +20,7 @@ var $ = require("jquery");
 var environment_1 = require("../../../../environments/environment");
 var ngx_toastr_1 = require("ngx-toastr");
 var dialog_1 = require("@angular/material/dialog");
-var __1 = require("../..");
+var class_sessions_register_component_1 = require("../../class-sessions/class-sessions-register/class-sessions-register.component");
 var course_upload_dialog_component_1 = require("../course-upload-dialog/course-upload-dialog.component");
 var lesson_time_update_dialog_component_1 = require("../lesson-time-update-dialog/lesson-time-update-dialog.component");
 var session_groups_modal_component_1 = require("../../session-groups/session-groups-modal.component");
@@ -70,7 +70,7 @@ var CourseClassSessionsDialogComponent = /** @class */ (function () {
     CourseClassSessionsDialogComponent.prototype.openClassSessionDetail = function (items) {
         //if (!items.started && items.sessionAttendeesCount > 0) {
         if (items.sessionAttendeesCount > 0) {
-            var dialogRef = this.dialog.open(__1.ClassSessionsRegisterComponent, {
+            var dialogRef = this.dialog.open(class_sessions_register_component_1.ClassSessionsRegisterComponent, {
                 width: '60vw',
                 panelClass: 'myClass',
                 autoFocus: false,
@@ -84,7 +84,7 @@ var CourseClassSessionsDialogComponent = /** @class */ (function () {
     };
     CourseClassSessionsDialogComponent.prototype.openClassSessionAndAddGroup = function (items) {
         if (!items.started && items.sessionAttendeesCount > 1) {
-            var dialogRef = this.dialog.open(__1.ClassSessionsRegisterComponent, {
+            var dialogRef = this.dialog.open(class_sessions_register_component_1.ClassSessionsRegisterComponent, {
                 width: '60vw',
                 panelClass: 'myClass',
                 autoFocus: false,

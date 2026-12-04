@@ -25,7 +25,9 @@ var core_1 = require("@angular/core");
 var index_1 = require("../../../services/index");
 var forms_1 = require("@angular/forms");
 var helpers_1 = require("../../../helpers");
-var partials_1 = require("../../../partials");
+var lesson_enroll_modal_1 = require("../../../partials/lesson-enroll-modal/lesson-enroll-modal");
+var lesson_enroll_linked_account_modal_1 = require("../../../partials/lesson-enroll-linked-account-modal/lesson-enroll-linked-account-modal");
+var tick_modal_1 = require("../../../partials/tick-modal/tick-modal");
 var ng_bootstrap_1 = require("@ng-bootstrap/ng-bootstrap");
 var StudentEnrollComponent = /** @class */ (function () {
     function StudentEnrollComponent(coursesService, classSessionsService, usersService, enumsService, formBuilder, utilities, modalService, settingsService) {
@@ -258,13 +260,13 @@ var StudentEnrollComponent = /** @class */ (function () {
     };
     StudentEnrollComponent.prototype.checkGoogleAccount = function () {
         if (this.course != undefined && this.course.requiresGoogleAccount == true && this.user != undefined && this.user.hasGoogleAccountLinked == false) {
-            var modalRef = this.modalService.open(partials_1.LessonEnrollModal, { size: 'lg' });
+            var modalRef = this.modalService.open(lesson_enroll_modal_1.LessonEnrollModal, { size: 'lg' });
             modalRef.result.then(function (result) {
             }, function (reason) {
             });
         }
         else if (this.course != undefined && this.user != undefined && this.cameFromLinkAccount == 'True' && this.user.hasGoogleAccountLinked == true) {
-            var modalRef = this.modalService.open(partials_1.LessonEnrollLinkedAccountModal, { size: 'md' });
+            var modalRef = this.modalService.open(lesson_enroll_linked_account_modal_1.LessonEnrollLinkedAccountModal, { size: 'md' });
             modalRef.result.then(function (result) {
             }, function (reason) {
             });
@@ -289,7 +291,7 @@ var StudentEnrollComponent = /** @class */ (function () {
         this.coursesService.addSessionAttendee(courseId).subscribe(function (success) {
             $('.loading').hide();
             var navTo = '/my/timetable';
-            var modalRef = _this.modalService.open(partials_1.TickModal, { size: 'md' });
+            var modalRef = _this.modalService.open(tick_modal_1.TickModal, { size: 'md' });
             modalRef.componentInstance.title = 'Lesson purchased!';
             modalRef.componentInstance.navTo = '/my/timetable';
             modalRef.componentInstance.button = 'View your timetable';

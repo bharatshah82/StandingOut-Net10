@@ -2,7 +2,9 @@
 import { LessonCard, UserDetail, UserGuardianDetail, GuardianRegistrationStep, EnumOption } from '../../../models/index';
 import { ClassSessionsService, UsersService, CoursesService, EnumsService, SettingsService } from '../../../services/index';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
-import { LessonEnrollModal, LessonEnrollLinkedAccountModal, TickModal } from '../../../partials';
+import { LessonEnrollModal } from '../../../partials/lesson-enroll-modal/lesson-enroll-modal';
+import { LessonEnrollLinkedAccountModal } from '../../../partials/lesson-enroll-linked-account-modal/lesson-enroll-linked-account-modal';
+import { TickModal } from '../../../partials/tick-modal/tick-modal';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { UtilitiesHelper } from '../../../helpers';
 

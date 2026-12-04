@@ -7,7 +7,9 @@ import { MatDialog } from '@angular/material/dialog';
 import { TutorInviteModalComponent } from '../tutor-invite-modal/tutor-invite-modal';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
-import { TutorInfoDialogComponent, TutorProfileViewComponent, UtilitiesAlertModal } from '../..';
+import { TutorInfoDialogComponent } from '../tutors-index/tutor-info-dialog.component';
+import { TutorProfileViewComponent } from '../tutor-profile-view/tutor-profile-view.component';
+import { UtilitiesAlertModal } from '../../utilities/utilities-alert-modal/utilities-alert-modal';
 
 
 

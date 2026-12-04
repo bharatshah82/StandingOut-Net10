@@ -5,7 +5,8 @@ import { FileUploader, ParsedResponseHeaders } from "ng2-file-upload";
 import { ServiceHelper } from "../../helpers";
 import { ToastrService } from "ngx-toastr";
 import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
-import { DocumentPermissionModalComponent, DocumentAssessmentModalComponent } from "../../components";
+import { DocumentPermissionModalComponent } from "../../components/documents/document-permission-modal/document-permission-modal.component";
+import { DocumentAssessmentModalComponent } from "../../components/documents/document-assessment-modal/document-assessment-modal.component";
 import { HttpClient } from '@angular/common/http';
 import { forkJoin } from 'rxjs';
 

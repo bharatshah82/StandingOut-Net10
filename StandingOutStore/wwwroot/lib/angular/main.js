@@ -11681,7 +11681,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _environments_environment__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../environments/environment */ "./AngularSource/environments/environment.ts");
 /* harmony import */ var ngx_toastr__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ngx-toastr */ "./node_modules/ngx-toastr/__ivy_ngcc__/fesm2015/ngx-toastr.js");
 /* harmony import */ var _angular_material_dialog__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @angular/material/dialog */ "./node_modules/@angular/material/__ivy_ngcc__/fesm2015/dialog.js");
-/* harmony import */ var ___WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../.. */ "./AngularSource/app/components/index.ts");
+/* harmony import */ var _class_sessions_class_sessions_register_class_sessions_register_component__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../class-sessions/class-sessions-register/class-sessions-register.component */ "./AngularSource/app/components/class-sessions/class-sessions-register/class-sessions-register.component.ts");
 /* harmony import */ var _course_upload_dialog_course_upload_dialog_component__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../course-upload-dialog/course-upload-dialog.component */ "./AngularSource/app/components/courses/course-upload-dialog/course-upload-dialog.component.ts");
 /* harmony import */ var _lesson_time_update_dialog_lesson_time_update_dialog_component__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../lesson-time-update-dialog/lesson-time-update-dialog.component */ "./AngularSource/app/components/courses/lesson-time-update-dialog/lesson-time-update-dialog.component.ts");
 /* harmony import */ var _session_groups_session_groups_modal_component__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../session-groups/session-groups-modal.component */ "./AngularSource/app/components/session-groups/session-groups-modal.component.ts");
@@ -11756,7 +11756,7 @@ var CourseClassSessionsDialogComponent = /** @class */ (function () {
     CourseClassSessionsDialogComponent.prototype.openClassSessionDetail = function (items) {
         //if (!items.started && items.sessionAttendeesCount > 0) {
         if (items.sessionAttendeesCount > 0) {
-            var dialogRef = this.dialog.open(___WEBPACK_IMPORTED_MODULE_7__["ClassSessionsRegisterComponent"], {
+            var dialogRef = this.dialog.open(_class_sessions_class_sessions_register_class_sessions_register_component__WEBPACK_IMPORTED_MODULE_7__["ClassSessionsRegisterComponent"], {
                 width: '60vw',
                 panelClass: 'myClass',
                 autoFocus: false,
@@ -11770,7 +11770,7 @@ var CourseClassSessionsDialogComponent = /** @class */ (function () {
     };
     CourseClassSessionsDialogComponent.prototype.openClassSessionAndAddGroup = function (items) {
         if (!items.started && items.sessionAttendeesCount > 1) {
-            var dialogRef = this.dialog.open(___WEBPACK_IMPORTED_MODULE_7__["ClassSessionsRegisterComponent"], {
+            var dialogRef = this.dialog.open(_class_sessions_class_sessions_register_class_sessions_register_component__WEBPACK_IMPORTED_MODULE_7__["ClassSessionsRegisterComponent"], {
                 width: '60vw',
                 panelClass: 'myClass',
                 autoFocus: false,
@@ -14170,9 +14170,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _models_index__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../models/index */ "./AngularSource/app/models/index.ts");
 /* harmony import */ var _services_index__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../services/index */ "./AngularSource/app/services/index.ts");
 /* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @angular/forms */ "./node_modules/@angular/forms/__ivy_ngcc__/fesm2015/forms.js");
-/* harmony import */ var _partials__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../partials */ "./AngularSource/app/partials/index.ts");
-/* harmony import */ var _ng_bootstrap_ng_bootstrap__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ng-bootstrap/ng-bootstrap */ "./node_modules/@ng-bootstrap/ng-bootstrap/__ivy_ngcc__/fesm2015/ng-bootstrap.js");
-/* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../helpers */ "./AngularSource/app/helpers/index.ts");
+/* harmony import */ var _partials_lesson_enroll_modal_lesson_enroll_modal__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../partials/lesson-enroll-modal/lesson-enroll-modal */ "./AngularSource/app/partials/lesson-enroll-modal/lesson-enroll-modal.ts");
+/* harmony import */ var _partials_lesson_enroll_linked_account_modal_lesson_enroll_linked_account_modal__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../partials/lesson-enroll-linked-account-modal/lesson-enroll-linked-account-modal */ "./AngularSource/app/partials/lesson-enroll-linked-account-modal/lesson-enroll-linked-account-modal.ts");
+/* harmony import */ var _partials_tick_modal_tick_modal__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../partials/tick-modal/tick-modal */ "./AngularSource/app/partials/tick-modal/tick-modal.ts");
+/* harmony import */ var _ng_bootstrap_ng_bootstrap__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @ng-bootstrap/ng-bootstrap */ "./node_modules/@ng-bootstrap/ng-bootstrap/__ivy_ngcc__/fesm2015/ng-bootstrap.js");
+/* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../helpers */ "./AngularSource/app/helpers/index.ts");
 var __assign = (undefined && undefined.__assign) || function () {
     __assign = Object.assign || function(t) {
         for (var s, i = 1, n = arguments.length; i < n; i++) {
@@ -14196,6 +14198,8 @@ var __metadata = (undefined && undefined.__metadata) || function (k, v) {
 var __importDefault = (undefined && undefined.__importDefault) || function (mod) {
   return (mod && mod.__esModule) ? mod : { "default": mod };
 };
+
+
 
 
 
@@ -14509,13 +14513,13 @@ var GuardianEnrollComponent = /** @class */ (function () {
     };
     GuardianEnrollComponent.prototype.checkGoogleAccount = function () {
         if (this.course != undefined && this.course.requiresGoogleAccount == true && this.user != undefined && this.user.hasGoogleAccountLinked == false) {
-            var modalRef = this.modalService.open(_partials__WEBPACK_IMPORTED_MODULE_4__["LessonEnrollModal"], { size: 'lg' });
+            var modalRef = this.modalService.open(_partials_lesson_enroll_modal_lesson_enroll_modal__WEBPACK_IMPORTED_MODULE_4__["LessonEnrollModal"], { size: 'lg' });
             modalRef.result.then(function (result) {
             }, function (reason) {
             });
         }
         else if (this.cameFromLinkAccount == 'True' && this.user.hasGoogleAccountLinked == true) {
-            var modalRef = this.modalService.open(_partials__WEBPACK_IMPORTED_MODULE_4__["LessonEnrollLinkedAccountModal"], { size: 'md' });
+            var modalRef = this.modalService.open(_partials_lesson_enroll_linked_account_modal_lesson_enroll_linked_account_modal__WEBPACK_IMPORTED_MODULE_5__["LessonEnrollLinkedAccountModal"], { size: 'md' });
             modalRef.result.then(function (result) {
             }, function (reason) {
             });
@@ -14528,7 +14532,7 @@ var GuardianEnrollComponent = /** @class */ (function () {
         this.coursesService.addSessionAttendee(courseId).subscribe(function (success) {
             $('.loading').hide();
             var navTo = '/my/timetable';
-            var modalRef = _this.modalService.open(_partials__WEBPACK_IMPORTED_MODULE_4__["TickModal"], { size: 'md' });
+            var modalRef = _this.modalService.open(_partials_tick_modal_tick_modal__WEBPACK_IMPORTED_MODULE_6__["TickModal"], { size: 'md' });
             modalRef.componentInstance.title = 'Lesson purchased!';
             modalRef.componentInstance.navTo = '/my/timetable';
             modalRef.componentInstance.button = 'View your timetable';
@@ -14545,9 +14549,9 @@ var GuardianEnrollComponent = /** @class */ (function () {
         { type: _services_index__WEBPACK_IMPORTED_MODULE_2__["UsersService"] },
         { type: _services_index__WEBPACK_IMPORTED_MODULE_2__["EnumsService"] },
         { type: _angular_forms__WEBPACK_IMPORTED_MODULE_3__["FormBuilder"] },
-        { type: _ng_bootstrap_ng_bootstrap__WEBPACK_IMPORTED_MODULE_5__["NgbModal"] },
+        { type: _ng_bootstrap_ng_bootstrap__WEBPACK_IMPORTED_MODULE_7__["NgbModal"] },
         { type: _services_index__WEBPACK_IMPORTED_MODULE_2__["SettingsService"] },
-        { type: _helpers__WEBPACK_IMPORTED_MODULE_6__["UtilitiesHelper"] }
+        { type: _helpers__WEBPACK_IMPORTED_MODULE_8__["UtilitiesHelper"] }
     ]; };
     GuardianEnrollComponent = __decorate([
         Object(_angular_core__WEBPACK_IMPORTED_MODULE_0__["Component"])({
@@ -14555,7 +14559,7 @@ var GuardianEnrollComponent = /** @class */ (function () {
             template: __importDefault(__webpack_require__(/*! raw-loader!./guardian-enroll.component.html */ "./node_modules/raw-loader/dist/cjs.js!./AngularSource/app/components/lessons/guardian-enroll/guardian-enroll.component.html")).default
         }),
         __metadata("design:paramtypes", [_services_index__WEBPACK_IMPORTED_MODULE_2__["CoursesService"], _services_index__WEBPACK_IMPORTED_MODULE_2__["ClassSessionsService"], _services_index__WEBPACK_IMPORTED_MODULE_2__["UsersService"], _services_index__WEBPACK_IMPORTED_MODULE_2__["EnumsService"],
-            _angular_forms__WEBPACK_IMPORTED_MODULE_3__["FormBuilder"], _ng_bootstrap_ng_bootstrap__WEBPACK_IMPORTED_MODULE_5__["NgbModal"], _services_index__WEBPACK_IMPORTED_MODULE_2__["SettingsService"], _helpers__WEBPACK_IMPORTED_MODULE_6__["UtilitiesHelper"]])
+            _angular_forms__WEBPACK_IMPORTED_MODULE_3__["FormBuilder"], _ng_bootstrap_ng_bootstrap__WEBPACK_IMPORTED_MODULE_7__["NgbModal"], _services_index__WEBPACK_IMPORTED_MODULE_2__["SettingsService"], _helpers__WEBPACK_IMPORTED_MODULE_8__["UtilitiesHelper"]])
     ], GuardianEnrollComponent);
     return GuardianEnrollComponent;
 }());
@@ -15183,8 +15187,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _services_index__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../services/index */ "./AngularSource/app/services/index.ts");
 /* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/forms */ "./node_modules/@angular/forms/__ivy_ngcc__/fesm2015/forms.js");
 /* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../helpers */ "./AngularSource/app/helpers/index.ts");
-/* harmony import */ var _partials__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../partials */ "./AngularSource/app/partials/index.ts");
-/* harmony import */ var _ng_bootstrap_ng_bootstrap__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ng-bootstrap/ng-bootstrap */ "./node_modules/@ng-bootstrap/ng-bootstrap/__ivy_ngcc__/fesm2015/ng-bootstrap.js");
+/* harmony import */ var _partials_lesson_enroll_modal_lesson_enroll_modal__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../partials/lesson-enroll-modal/lesson-enroll-modal */ "./AngularSource/app/partials/lesson-enroll-modal/lesson-enroll-modal.ts");
+/* harmony import */ var _partials_lesson_enroll_linked_account_modal_lesson_enroll_linked_account_modal__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../partials/lesson-enroll-linked-account-modal/lesson-enroll-linked-account-modal */ "./AngularSource/app/partials/lesson-enroll-linked-account-modal/lesson-enroll-linked-account-modal.ts");
+/* harmony import */ var _partials_tick_modal_tick_modal__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../partials/tick-modal/tick-modal */ "./AngularSource/app/partials/tick-modal/tick-modal.ts");
+/* harmony import */ var _ng_bootstrap_ng_bootstrap__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @ng-bootstrap/ng-bootstrap */ "./node_modules/@ng-bootstrap/ng-bootstrap/__ivy_ngcc__/fesm2015/ng-bootstrap.js");
 var __assign = (undefined && undefined.__assign) || function () {
     __assign = Object.assign || function(t) {
         for (var s, i = 1, n = arguments.length; i < n; i++) {
@@ -15208,6 +15214,8 @@ var __metadata = (undefined && undefined.__metadata) || function (k, v) {
 var __importDefault = (undefined && undefined.__importDefault) || function (mod) {
   return (mod && mod.__esModule) ? mod : { "default": mod };
 };
+
+
 
 
 
@@ -15445,13 +15453,13 @@ var StudentEnrollComponent = /** @class */ (function () {
     };
     StudentEnrollComponent.prototype.checkGoogleAccount = function () {
         if (this.course != undefined && this.course.requiresGoogleAccount == true && this.user != undefined && this.user.hasGoogleAccountLinked == false) {
-            var modalRef = this.modalService.open(_partials__WEBPACK_IMPORTED_MODULE_4__["LessonEnrollModal"], { size: 'lg' });
+            var modalRef = this.modalService.open(_partials_lesson_enroll_modal_lesson_enroll_modal__WEBPACK_IMPORTED_MODULE_4__["LessonEnrollModal"], { size: 'lg' });
             modalRef.result.then(function (result) {
             }, function (reason) {
             });
         }
         else if (this.course != undefined && this.user != undefined && this.cameFromLinkAccount == 'True' && this.user.hasGoogleAccountLinked == true) {
-            var modalRef = this.modalService.open(_partials__WEBPACK_IMPORTED_MODULE_4__["LessonEnrollLinkedAccountModal"], { size: 'md' });
+            var modalRef = this.modalService.open(_partials_lesson_enroll_linked_account_modal_lesson_enroll_linked_account_modal__WEBPACK_IMPORTED_MODULE_5__["LessonEnrollLinkedAccountModal"], { size: 'md' });
             modalRef.result.then(function (result) {
             }, function (reason) {
             });
@@ -15476,7 +15484,7 @@ var StudentEnrollComponent = /** @class */ (function () {
         this.coursesService.addSessionAttendee(courseId).subscribe(function (success) {
             $('.loading').hide();
             var navTo = '/my/timetable';
-            var modalRef = _this.modalService.open(_partials__WEBPACK_IMPORTED_MODULE_4__["TickModal"], { size: 'md' });
+            var modalRef = _this.modalService.open(_partials_tick_modal_tick_modal__WEBPACK_IMPORTED_MODULE_6__["TickModal"], { size: 'md' });
             modalRef.componentInstance.title = 'Lesson purchased!';
             modalRef.componentInstance.navTo = '/my/timetable';
             modalRef.componentInstance.button = 'View your timetable';
@@ -15494,7 +15502,7 @@ var StudentEnrollComponent = /** @class */ (function () {
         { type: _services_index__WEBPACK_IMPORTED_MODULE_1__["EnumsService"] },
         { type: _angular_forms__WEBPACK_IMPORTED_MODULE_2__["FormBuilder"] },
         { type: _helpers__WEBPACK_IMPORTED_MODULE_3__["UtilitiesHelper"] },
-        { type: _ng_bootstrap_ng_bootstrap__WEBPACK_IMPORTED_MODULE_5__["NgbModal"] },
+        { type: _ng_bootstrap_ng_bootstrap__WEBPACK_IMPORTED_MODULE_7__["NgbModal"] },
         { type: _services_index__WEBPACK_IMPORTED_MODULE_1__["SettingsService"] }
     ]; };
     StudentEnrollComponent = __decorate([
@@ -15502,7 +15510,7 @@ var StudentEnrollComponent = /** @class */ (function () {
             selector: 'app-student-enroll',
             template: __importDefault(__webpack_require__(/*! raw-loader!./student-enroll.component.html */ "./node_modules/raw-loader/dist/cjs.js!./AngularSource/app/components/lessons/student-enroll/student-enroll.component.html")).default
         }),
-        __metadata("design:paramtypes", [_services_index__WEBPACK_IMPORTED_MODULE_1__["CoursesService"], _services_index__WEBPACK_IMPORTED_MODULE_1__["ClassSessionsService"], _services_index__WEBPACK_IMPORTED_MODULE_1__["UsersService"], _services_index__WEBPACK_IMPORTED_MODULE_1__["EnumsService"], _angular_forms__WEBPACK_IMPORTED_MODULE_2__["FormBuilder"], _helpers__WEBPACK_IMPORTED_MODULE_3__["UtilitiesHelper"], _ng_bootstrap_ng_bootstrap__WEBPACK_IMPORTED_MODULE_5__["NgbModal"], _services_index__WEBPACK_IMPORTED_MODULE_1__["SettingsService"]])
+        __metadata("design:paramtypes", [_services_index__WEBPACK_IMPORTED_MODULE_1__["CoursesService"], _services_index__WEBPACK_IMPORTED_MODULE_1__["ClassSessionsService"], _services_index__WEBPACK_IMPORTED_MODULE_1__["UsersService"], _services_index__WEBPACK_IMPORTED_MODULE_1__["EnumsService"], _angular_forms__WEBPACK_IMPORTED_MODULE_2__["FormBuilder"], _helpers__WEBPACK_IMPORTED_MODULE_3__["UtilitiesHelper"], _ng_bootstrap_ng_bootstrap__WEBPACK_IMPORTED_MODULE_7__["NgbModal"], _services_index__WEBPACK_IMPORTED_MODULE_1__["SettingsService"]])
     ], StudentEnrollComponent);
     return StudentEnrollComponent;
 }());
@@ -25088,7 +25096,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _ng_bootstrap_ng_bootstrap__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ng-bootstrap/ng-bootstrap */ "./node_modules/@ng-bootstrap/ng-bootstrap/__ivy_ngcc__/fesm2015/ng-bootstrap.js");
 /* harmony import */ var ngx_toastr__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ngx-toastr */ "./node_modules/ngx-toastr/__ivy_ngcc__/fesm2015/ngx-toastr.js");
 /* harmony import */ var _utilities_utilities_alert_modal_utilities_alert_modal__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../utilities/utilities-alert-modal/utilities-alert-modal */ "./AngularSource/app/components/utilities/utilities-alert-modal/utilities-alert-modal.ts");
-/* harmony import */ var ___WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../.. */ "./AngularSource/app/components/index.ts");
+/* harmony import */ var _tutor_profile_view_tutor_profile_view_component__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../tutor-profile-view/tutor-profile-view.component */ "./AngularSource/app/components/tutor/tutor-profile-view/tutor-profile-view.component.ts");
 /* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! rxjs */ "./node_modules/rxjs/_esm2015/index.js");
 var __decorate = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
@@ -28308,7 +28316,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _angular_material_dialog__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @angular/material/dialog */ "./node_modules/@angular/material/__ivy_ngcc__/fesm2015/dialog.js");
 /* harmony import */ var _ng_bootstrap_ng_bootstrap__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ng-bootstrap/ng-bootstrap */ "./node_modules/@ng-bootstrap/ng-bootstrap/__ivy_ngcc__/fesm2015/ng-bootstrap.js");
 /* harmony import */ var ngx_toastr__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ngx-toastr */ "./node_modules/ngx-toastr/__ivy_ngcc__/fesm2015/ngx-toastr.js");
-/* harmony import */ var ___WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../.. */ "./AngularSource/app/components/index.ts");
+/* harmony import */ var _utilities_utilities_alert_modal_utilities_alert_modal__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../utilities/utilities-alert-modal/utilities-alert-modal */ "./AngularSource/app/components/utilities/utilities-alert-modal/utilities-alert-modal.ts");
 var __decorate = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -28429,7 +28437,7 @@ var TutorStatusComponent = /** @class */ (function () {
     ;
     TutorStatusComponent.prototype.approveProfileConfirm = function (tutorId) {
         var _this = this;
-        var modalRef = this.modalService.open(___WEBPACK_IMPORTED_MODULE_7__["UtilitiesAlertModal"], { size: 'md' });
+        var modalRef = this.modalService.open(_utilities_utilities_alert_modal_utilities_alert_modal__WEBPACK_IMPORTED_MODULE_7__["UtilitiesAlertModal"], { size: 'md' });
         //set any variables
         modalRef.componentInstance.confirmButtons = true;
         modalRef.componentInstance.title = 'Approve Profile Confirmation';
@@ -28450,7 +28458,7 @@ var TutorStatusComponent = /** @class */ (function () {
     ;
     TutorStatusComponent.prototype.rejectProfileConfirm = function (tutorId) {
         var _this = this;
-        var modalRef = this.modalService.open(___WEBPACK_IMPORTED_MODULE_7__["UtilitiesAlertModal"], { size: 'md' });
+        var modalRef = this.modalService.open(_utilities_utilities_alert_modal_utilities_alert_modal__WEBPACK_IMPORTED_MODULE_7__["UtilitiesAlertModal"], { size: 'md' });
         //set any variables
         modalRef.componentInstance.confirmButtons = true;
         modalRef.componentInstance.title = 'Reject Profile Confirmation';
@@ -28471,7 +28479,7 @@ var TutorStatusComponent = /** @class */ (function () {
     ;
     TutorStatusComponent.prototype.approveDBSConfirm = function (tutorId) {
         var _this = this;
-        var modalRef = this.modalService.open(___WEBPACK_IMPORTED_MODULE_7__["UtilitiesAlertModal"], { size: 'md' });
+        var modalRef = this.modalService.open(_utilities_utilities_alert_modal_utilities_alert_modal__WEBPACK_IMPORTED_MODULE_7__["UtilitiesAlertModal"], { size: 'md' });
         //set any variables
         modalRef.componentInstance.confirmButtons = true;
         modalRef.componentInstance.title = 'Approve DBS Certificate Confirmation';
@@ -28492,7 +28500,7 @@ var TutorStatusComponent = /** @class */ (function () {
     ;
     TutorStatusComponent.prototype.rejectDBSConfirm = function (tutorId) {
         var _this = this;
-        var modalRef = this.modalService.open(___WEBPACK_IMPORTED_MODULE_7__["UtilitiesAlertModal"], { size: 'md' });
+        var modalRef = this.modalService.open(_utilities_utilities_alert_modal_utilities_alert_modal__WEBPACK_IMPORTED_MODULE_7__["UtilitiesAlertModal"], { size: 'md' });
         //set any variables
         modalRef.componentInstance.confirmButtons = true;
         modalRef.componentInstance.title = 'Reject DBS Certificate Confirmation';
@@ -30436,7 +30444,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _angular_material_dialog__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @angular/material/dialog */ "./node_modules/@angular/material/__ivy_ngcc__/fesm2015/dialog.js");
 /* harmony import */ var ngx_toastr__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ngx-toastr */ "./node_modules/ngx-toastr/__ivy_ngcc__/fesm2015/ngx-toastr.js");
 /* harmony import */ var _ng_bootstrap_ng_bootstrap__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @ng-bootstrap/ng-bootstrap */ "./node_modules/@ng-bootstrap/ng-bootstrap/__ivy_ngcc__/fesm2015/ng-bootstrap.js");
-/* harmony import */ var ___WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../.. */ "./AngularSource/app/components/index.ts");
+/* harmony import */ var _student_invite_modal_student_invite_modal__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../student-invite-modal/student-invite-modal */ "./AngularSource/app/components/users/student-invite-modal/student-invite-modal.ts");
 var __decorate = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -30617,7 +30625,7 @@ var UsersIndexComponent = /** @class */ (function () {
     };
     UsersIndexComponent.prototype.inviteStudent = function () {
         var _this = this;
-        var modalRef = this.modalService.open(___WEBPACK_IMPORTED_MODULE_7__["StudentInviteModalComponent"], { size: 'lg' });
+        var modalRef = this.modalService.open(_student_invite_modal_student_invite_modal__WEBPACK_IMPORTED_MODULE_7__["StudentInviteModalComponent"], { size: 'lg' });
         modalRef.result.then(function (result) {
             jquery__WEBPACK_IMPORTED_MODULE_2__('.loading').show();
             _this.usersService.sendInvitesToStudent(result).subscribe(function (success) {
@@ -33411,9 +33419,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../helpers */ "./AngularSource/app/helpers/index.ts");
 /* harmony import */ var ngx_toastr__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ngx-toastr */ "./node_modules/ngx-toastr/__ivy_ngcc__/fesm2015/ngx-toastr.js");
 /* harmony import */ var _ng_bootstrap_ng_bootstrap__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ng-bootstrap/ng-bootstrap */ "./node_modules/@ng-bootstrap/ng-bootstrap/__ivy_ngcc__/fesm2015/ng-bootstrap.js");
-/* harmony import */ var _components__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../components */ "./AngularSource/app/components/index.ts");
-/* harmony import */ var _angular_common_http__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @angular/common/http */ "./node_modules/@angular/common/__ivy_ngcc__/fesm2015/http.js");
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! rxjs */ "./node_modules/rxjs/_esm2015/index.js");
+/* harmony import */ var _components_documents_document_permission_modal_document_permission_modal_component__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../components/documents/document-permission-modal/document-permission-modal.component */ "./AngularSource/app/components/documents/document-permission-modal/document-permission-modal.component.ts");
+/* harmony import */ var _components_documents_document_assessment_modal_document_assessment_modal_component__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../components/documents/document-assessment-modal/document-assessment-modal.component */ "./AngularSource/app/components/documents/document-assessment-modal/document-assessment-modal.component.ts");
+/* harmony import */ var _angular_common_http__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @angular/common/http */ "./node_modules/@angular/common/__ivy_ngcc__/fesm2015/http.js");
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! rxjs */ "./node_modules/rxjs/_esm2015/index.js");
 var __decorate = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -33426,6 +33435,7 @@ var __metadata = (undefined && undefined.__metadata) || function (k, v) {
 var __importDefault = (undefined && undefined.__importDefault) || function (mod) {
   return (mod && mod.__esModule) ? mod : { "default": mod };
 };
+
 
 
 
@@ -33461,7 +33471,7 @@ var ClassSessionMaterialUploaderComponent = /** @class */ (function () {
             this.serviceHelper.baseApi +
                 ("/api/sessionDocuments/" + this.type + "/upload/") +
                 this.classSessionId;
-        Object(rxjs__WEBPACK_IMPORTED_MODULE_8__["forkJoin"])({
+        Object(rxjs__WEBPACK_IMPORTED_MODULE_9__["forkJoin"])({
             files: this.sessionDocumentsService.getFiles(this.classSessionId, this.type),
             tags: this.assessmentService.getAssessmentTag(this.classSessionId, this.type)
         }).subscribe({
@@ -33530,7 +33540,7 @@ var ClassSessionMaterialUploaderComponent = /** @class */ (function () {
     ClassSessionMaterialUploaderComponent.prototype.setPermissions = function (sessionDocument) {
         var _this = this;
         debugger;
-        var modalRef = this.modalService.open(_components__WEBPACK_IMPORTED_MODULE_6__["DocumentPermissionModalComponent"], { size: 'lg' });
+        var modalRef = this.modalService.open(_components_documents_document_permission_modal_document_permission_modal_component__WEBPACK_IMPORTED_MODULE_6__["DocumentPermissionModalComponent"], { size: 'lg' });
         //set any variables
         modalRef.componentInstance.fileIds = [sessionDocument.id];
         modalRef.componentInstance.type = this.type;
@@ -33547,7 +33557,7 @@ var ClassSessionMaterialUploaderComponent = /** @class */ (function () {
         var _this = this;
         debugger;
         if (event.target.checked) {
-            var modalRef = this.modalService.open(_components__WEBPACK_IMPORTED_MODULE_6__["DocumentAssessmentModalComponent"], { size: 'lg' });
+            var modalRef = this.modalService.open(_components_documents_document_assessment_modal_document_assessment_modal_component__WEBPACK_IMPORTED_MODULE_7__["DocumentAssessmentModalComponent"], { size: 'lg' });
             modalRef.componentInstance.documentTitle = this.truncateFileName(sessionDocument.name, "Master");
             modalRef.componentInstance.tutorName = this.tutorName;
             modalRef.componentInstance.shareDate = this.sessionStartDate;
@@ -33610,7 +33620,7 @@ var ClassSessionMaterialUploaderComponent = /** @class */ (function () {
         { type: _services__WEBPACK_IMPORTED_MODULE_1__["AssessmentService"] },
         { type: ngx_toastr__WEBPACK_IMPORTED_MODULE_4__["ToastrService"] },
         { type: _ng_bootstrap_ng_bootstrap__WEBPACK_IMPORTED_MODULE_5__["NgbModal"] },
-        { type: _angular_common_http__WEBPACK_IMPORTED_MODULE_7__["HttpClient"] }
+        { type: _angular_common_http__WEBPACK_IMPORTED_MODULE_8__["HttpClient"] }
     ]; };
     ClassSessionMaterialUploaderComponent.propDecorators = {
         isOne2One: [{ type: _angular_core__WEBPACK_IMPORTED_MODULE_0__["Input"] }],
@@ -33630,7 +33640,7 @@ var ClassSessionMaterialUploaderComponent = /** @class */ (function () {
             template: __importDefault(__webpack_require__(/*! raw-loader!./class-session-material-uploader.component.html */ "./node_modules/raw-loader/dist/cjs.js!./AngularSource/app/partials/class-session-material-uploader/class-session-material-uploader.component.html")).default,
             styles: [__importDefault(__webpack_require__(/*! ./class-session-material-uploader.component.scss */ "./AngularSource/app/partials/class-session-material-uploader/class-session-material-uploader.component.scss")).default]
         }),
-        __metadata("design:paramtypes", [_services__WEBPACK_IMPORTED_MODULE_1__["SessionDocumentsService"], _services__WEBPACK_IMPORTED_MODULE_1__["AssessmentService"], ngx_toastr__WEBPACK_IMPORTED_MODULE_4__["ToastrService"], _ng_bootstrap_ng_bootstrap__WEBPACK_IMPORTED_MODULE_5__["NgbModal"], _angular_common_http__WEBPACK_IMPORTED_MODULE_7__["HttpClient"]])
+        __metadata("design:paramtypes", [_services__WEBPACK_IMPORTED_MODULE_1__["SessionDocumentsService"], _services__WEBPACK_IMPORTED_MODULE_1__["AssessmentService"], ngx_toastr__WEBPACK_IMPORTED_MODULE_4__["ToastrService"], _ng_bootstrap_ng_bootstrap__WEBPACK_IMPORTED_MODULE_5__["NgbModal"], _angular_common_http__WEBPACK_IMPORTED_MODULE_8__["HttpClient"]])
     ], ClassSessionMaterialUploaderComponent);
     return ClassSessionMaterialUploaderComponent;
 }());
@@ -38260,8 +38270,8 @@ __webpack_require__.r(__webpack_exports__);
 var environment = {
     production: false,
     staging: false,
-    baseUrl: 'https://localhost:44307',
-    classroomUrl: 'https://classroom-ageubbh7ckgta5hp.westus3-01.azurewebsites.net',
+    baseUrl: 'https://devtest.2utoring.com',
+    classroomUrl: 'https://devclassroom.2utoring.com',
     baseApiUrl: '',
     indexPageAnchoringEnabled: true,
     smoothScroll: false,
@@ -39825,7 +39835,7 @@ __webpack_require__.r(__webpack_exports__);
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! C:\DevSO\standing-out\StandingOutStore\AngularSource\main.ts */"./AngularSource/main.ts");
+module.exports = __webpack_require__(/*! C:\DevSO\StandingOut-Net10\StandingOutStore\AngularSource\main.ts */"./AngularSource/main.ts");
 
 
 /***/ })

@@ -423,7 +423,7 @@ module.exports = function (list, options) {
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! C:\DevSO\standing-out\StandingOutStore\AngularSource\styles.scss */"./AngularSource/styles.scss");
+module.exports = __webpack_require__(/*! C:\DevSO\StandingOut-Net10\StandingOutStore\AngularSource\styles.scss */"./AngularSource/styles.scss");
 
 
 /***/ })

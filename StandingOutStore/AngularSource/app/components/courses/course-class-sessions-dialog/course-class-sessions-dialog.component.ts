@@ -7,7 +7,7 @@ import { ToastrService } from 'ngx-toastr';
 import { Observable } from 'rxjs';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { LessonDialogData } from '../LessonDialogData';
-import { ClassSessionsRegisterComponent } from '../..';
+import { ClassSessionsRegisterComponent } from '../../class-sessions/class-sessions-register/class-sessions-register.component';
 import { CourseUploadDialogComponent } from '../course-upload-dialog/course-upload-dialog.component';
 import { LessonTimeUpdateDialogComponent } from '../lesson-time-update-dialog/lesson-time-update-dialog.component';
 import { SessionGroupsModalComponent } from '../../session-groups/session-groups-modal.component';

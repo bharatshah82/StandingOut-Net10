@@ -16,7 +16,8 @@ var ng2_file_upload_1 = require("ng2-file-upload");
 var helpers_1 = require("../../helpers");
 var ngx_toastr_1 = require("ngx-toastr");
 var ng_bootstrap_1 = require("@ng-bootstrap/ng-bootstrap");
-var components_1 = require("../../components");
+var document_permission_modal_component_1 = require("../../components/documents/document-permission-modal/document-permission-modal.component");
+var document_assessment_modal_component_1 = require("../../components/documents/document-assessment-modal/document-assessment-modal.component");
 var http_1 = require("@angular/common/http");
 var rxjs_1 = require("rxjs");
 var ClassSessionMaterialUploaderComponent = /** @class */ (function () {
@@ -114,7 +115,7 @@ var ClassSessionMaterialUploaderComponent = /** @class */ (function () {
     ClassSessionMaterialUploaderComponent.prototype.setPermissions = function (sessionDocument) {
         var _this = this;
         debugger;
-        var modalRef = this.modalService.open(components_1.DocumentPermissionModalComponent, { size: 'lg' });
+        var modalRef = this.modalService.open(document_permission_modal_component_1.DocumentPermissionModalComponent, { size: 'lg' });
         //set any variables
         modalRef.componentInstance.fileIds = [sessionDocument.id];
         modalRef.componentInstance.type = this.type;
@@ -131,7 +132,7 @@ var ClassSessionMaterialUploaderComponent = /** @class */ (function () {
         var _this = this;
         debugger;
         if (event.target.checked) {
-            var modalRef = this.modalService.open(components_1.DocumentAssessmentModalComponent, { size: 'lg' });
+            var modalRef = this.modalService.open(document_assessment_modal_component_1.DocumentAssessmentModalComponent, { size: 'lg' });
             modalRef.componentInstance.documentTitle = this.truncateFileName(sessionDocument.name, "Master");
             modalRef.componentInstance.tutorName = this.tutorName;
             modalRef.componentInstance.shareDate = this.sessionStartDate;

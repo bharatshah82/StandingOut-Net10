@@ -6,7 +6,7 @@ import { environment } from '../../../../environments/environment';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { ToastrService } from 'ngx-toastr';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { StudentInviteModalComponent } from '../..';
+import { StudentInviteModalComponent } from '../student-invite-modal/student-invite-modal';
 
 declare let title: string;
 declare let userType: string;

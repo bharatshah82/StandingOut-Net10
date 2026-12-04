@@ -17,7 +17,7 @@ var environment_1 = require("../../../../environments/environment");
 var dialog_1 = require("@angular/material/dialog");
 var ng_bootstrap_1 = require("@ng-bootstrap/ng-bootstrap");
 var ngx_toastr_1 = require("ngx-toastr");
-var __1 = require("../..");
+var utilities_alert_modal_1 = require("../../utilities/utilities-alert-modal/utilities-alert-modal");
 var TutorStatusComponent = /** @class */ (function () {
     function TutorStatusComponent(modalService, dialog, tutorsService, toastr, usersService) {
         this.modalService = modalService;
@@ -118,7 +118,7 @@ var TutorStatusComponent = /** @class */ (function () {
     ;
     TutorStatusComponent.prototype.approveProfileConfirm = function (tutorId) {
         var _this = this;
-        var modalRef = this.modalService.open(__1.UtilitiesAlertModal, { size: 'md' });
+        var modalRef = this.modalService.open(utilities_alert_modal_1.UtilitiesAlertModal, { size: 'md' });
         //set any variables
         modalRef.componentInstance.confirmButtons = true;
         modalRef.componentInstance.title = 'Approve Profile Confirmation';
@@ -139,7 +139,7 @@ var TutorStatusComponent = /** @class */ (function () {
     ;
     TutorStatusComponent.prototype.rejectProfileConfirm = function (tutorId) {
         var _this = this;
-        var modalRef = this.modalService.open(__1.UtilitiesAlertModal, { size: 'md' });
+        var modalRef = this.modalService.open(utilities_alert_modal_1.UtilitiesAlertModal, { size: 'md' });
         //set any variables
         modalRef.componentInstance.confirmButtons = true;
         modalRef.componentInstance.title = 'Reject Profile Confirmation';
@@ -160,7 +160,7 @@ var TutorStatusComponent = /** @class */ (function () {
     ;
     TutorStatusComponent.prototype.approveDBSConfirm = function (tutorId) {
         var _this = this;
-        var modalRef = this.modalService.open(__1.UtilitiesAlertModal, { size: 'md' });
+        var modalRef = this.modalService.open(utilities_alert_modal_1.UtilitiesAlertModal, { size: 'md' });
         //set any variables
         modalRef.componentInstance.confirmButtons = true;
         modalRef.componentInstance.title = 'Approve DBS Certificate Confirmation';
@@ -181,7 +181,7 @@ var TutorStatusComponent = /** @class */ (function () {
     ;
     TutorStatusComponent.prototype.rejectDBSConfirm = function (tutorId) {
         var _this = this;
-        var modalRef = this.modalService.open(__1.UtilitiesAlertModal, { size: 'md' });
+        var modalRef = this.modalService.open(utilities_alert_modal_1.UtilitiesAlertModal, { size: 'md' });
         //set any variables
         modalRef.componentInstance.confirmButtons = true;
         modalRef.componentInstance.title = 'Reject DBS Certificate Confirmation';

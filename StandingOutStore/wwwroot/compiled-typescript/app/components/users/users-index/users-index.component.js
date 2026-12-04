@@ -17,7 +17,7 @@ var environment_1 = require("../../../../environments/environment");
 var dialog_1 = require("@angular/material/dialog");
 var ngx_toastr_1 = require("ngx-toastr");
 var ng_bootstrap_1 = require("@ng-bootstrap/ng-bootstrap");
-var __1 = require("../..");
+var student_invite_modal_1 = require("../student-invite-modal/student-invite-modal");
 var UsersIndexComponent = /** @class */ (function () {
     function UsersIndexComponent(usersService, toastr, modalService, dialog, dialogRef) {
         this.usersService = usersService;
@@ -178,7 +178,7 @@ var UsersIndexComponent = /** @class */ (function () {
     };
     UsersIndexComponent.prototype.inviteStudent = function () {
         var _this = this;
-        var modalRef = this.modalService.open(__1.StudentInviteModalComponent, { size: 'lg' });
+        var modalRef = this.modalService.open(student_invite_modal_1.StudentInviteModalComponent, { size: 'lg' });
         modalRef.result.then(function (result) {
             $('.loading').show();
             _this.usersService.sendInvitesToStudent(result).subscribe(function (success) {

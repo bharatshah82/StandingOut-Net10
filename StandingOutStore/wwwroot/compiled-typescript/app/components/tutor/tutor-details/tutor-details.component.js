@@ -17,7 +17,7 @@ var $ = require("jquery");
 var ng_bootstrap_1 = require("@ng-bootstrap/ng-bootstrap");
 var ngx_toastr_1 = require("ngx-toastr");
 var utilities_alert_modal_1 = require("../../utilities/utilities-alert-modal/utilities-alert-modal");
-var __1 = require("../..");
+var tutor_profile_view_component_1 = require("../tutor-profile-view/tutor-profile-view.component");
 var rxjs_1 = require("rxjs");
 var TutorDetailsComponent = /** @class */ (function () {
     function TutorDetailsComponent(tutorsService, toastr, modalService, classSessionFeaturesService) {
@@ -250,7 +250,7 @@ var TutorDetailsComponent = /** @class */ (function () {
     };
     __decorate([
         core_1.ViewChild('tutorProfileRef'),
-        __metadata("design:type", __1.TutorProfileViewComponent)
+        __metadata("design:type", tutor_profile_view_component_1.TutorProfileViewComponent)
     ], TutorDetailsComponent.prototype, "tutorProfileRef", void 0);
     TutorDetailsComponent = __decorate([
         core_1.Component({
